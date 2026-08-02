@@ -1,0 +1,11 @@
+{
+  "input": "给 RPG 游戏森林探索场景写个 Suno prompt,要神秘但不恐怖,适合长时间循环。",
+  "output": {
+    "style": "ambient fantasy, celtic folk, neoclassical, 90s game soundtrack",
+    "mood_energy": {"mood": "mysterious, curious", "energy": "low-medium", "quadrant": "hopeful偏神秘"},
+    "instruments": ["fingerstyle acoustic guitar", "pizzicato violin", "soft flute", "subtle pad"],
+    "structure_suno": "[Intro] gentle guitar\n[Verse] add flute\n[Chorus] full ensemble swell\n[Outro] fade to pad",
+    "tips": "加 'loopable, no jarring transitions' 确保循环;能量保持低-中避免战斗感"
+  },
+  "ab_variant": "变体B:把 flute 换成 harp,pad 加 choir,更空灵"
+}

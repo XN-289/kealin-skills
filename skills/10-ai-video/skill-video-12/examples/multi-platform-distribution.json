@@ -1,0 +1,13 @@
+{
+  "input": "把一个产品视频分发到抖音、小红书、YouTube 三个平台。",
+  "output": {
+    "platform_adaptation": {
+      "douyin": {"factor_focus": "完播率+重播率", "duration": "30s版", "aspect": "9:16", "title": "痛点钩子+话题标签", "hook": "前3秒强冲突"},
+      "xiaohongshu": {"factor_focus": "收藏率+点赞率", "duration": "60s版", "aspect": "3:4", "title": "种草+干货关键词", "cover": "高对比大字封面"},
+      "youtube": {"factor_focus": "点击率+观看时长", "duration": "8min深度版", "aspect": "16:9", "title": "关键词+情绪+数字", "thumbnail": "高对比情绪面孔缩略图"}
+    },
+    "publishing": {"timing": "各平台活跃时段", "frequency": "稳定更新"},
+    "notes": "同源内容做3个差异化版本，不一稿多发。"
+  },
+  "notes": "平台算法因子不同，必须差异化适配。"
+}

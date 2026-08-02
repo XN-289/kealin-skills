@@ -1,0 +1,10 @@
+{
+  "scenario": "设计购物车结算流程的原型与交互",
+  "input": { "task": "购物车→结算→支付成功" },
+  "output_summary": {
+    "pages": ["购物车", "结算确认", "支付", "支付结果"],
+    "states_per_page": ["空", "加载中", "错误", "无权限"],
+    "state_machine": "订单: 待支付→支付中→已支付|支付失败",
+    "closed_loop": true
+  }
+}

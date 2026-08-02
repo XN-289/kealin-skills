@@ -1,0 +1,1 @@
+{"input":"清洗一份销售 CSV，有重复订单号、金额有空值和负数、日期是字符串","output":{"steps":["drop_duplicates(subset=order_id)","amount: clip 负数为 0，空值按客户均值填","date: pd.to_datetime","assert amount>=0 and order_id unique"],"export":"sales_clean_20260803.parquet"}}

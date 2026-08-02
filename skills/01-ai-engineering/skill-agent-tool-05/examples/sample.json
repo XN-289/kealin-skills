@@ -1,0 +1,9 @@
+{
+  "input":"给客服 Agent 配置查询订单和退款两个工具",
+  "output":{
+    "tools":[
+      {"name":"query_order","description":"按订单号查订单状态。当用户提供订单号查进度时用。不要用于修改订单。","parameters":{"order_id":{"type":"string","required":true}}},
+      {"name":"submit_refund","description":"提交退款申请。当用户明确要退款且订单符合退款条件时用。需先 query_order 确认。","parameters":{"order_id":{"type":"string","required":true},"reason":{"type":"string"}}}
+    ]
+  }
+}

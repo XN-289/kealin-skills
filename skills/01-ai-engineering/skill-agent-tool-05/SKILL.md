@@ -1,152 +1,73 @@
-# Agent工具链编排
+---
+name: agent-tool-orchestration
+description: 为 AI Agent 设计和管理工具集：Function Calling、MCP、工具注册、工具描述。当用户要给 Agent 加工具、写工具描述、做 Function Call、集成 MCP，或提到工具链 / 工具注册 / 工具描述时使用。配合 agent-architecture-design 使用。不用于 Agent 整体架构设计。
+license: MIT
+metadata:
+  domain: 01-ai-engineering
+  skill_id: "01-05"
+  version: "2.0"
+  author: kealin
+---
 
-## 全局唯一编号
-`01-05`
+# Agent 工具链编排
 
-## 技能中文名称
-Agent工具链编排
+目标是给 Agent 一组"它能选对、用对"的工具。工具设计的好坏直接决定 Agent 成败——工具描述不清，Agent 必然用错。
 
-## 英文标识
-agent-tool-05
+## 核心约束
 
-## 触发关键词
-工具链、编排、Function Call、MCP、Tool Use、工具注册、工具描述
-
-## 适用场景
-- 需要为Agent定义和注册可调用的工具集
-- 设计工具之间的依赖关系和调用顺序
-- 实现MCP（Model Context Protocol）服务器
-- 优化工具描述以提升LLM的工具选择准确率
-
-### 不适用场景
-- 超出本技能专业领域范围的任务
-- 需要实时数据或外部API访问的场景
-- 涉及个人隐私或敏感信息的处理
+1. **工具描述是第一生产力。** Agent 靠 description 决定何时用哪个工具，描述模糊或重叠 → 选错。每个工具描述要说清：做什么、何时用、何时不该用。
+2. **参数 schema 要严。** 用 JSON Schema 明确每个参数的类型、是否必填、取值范围；模糊的参数导致幻觉填值。
+3. **工具命名顾名思义。** `search_web` 好，`tool1` 灾难。
+4. **错误信息要可恢复。** 工具失败时返回结构化错误（什么错了、怎么改），让 Agent 能自我修正，而不是抛异常崩掉。
 
 ## 执行步骤
-### 第一步：工具清单定义
-列出Agent需要的所有工具，明确每个工具的功能边界、输入输出格式。
 
-### 第二步：工具Schema编写
-为每个工具编写JSON Schema，包含：name、description、parameters（类型、必填、枚举值）。
-参考 [OpenAI Function Calling](https://platform.openai.com/docs/guides/function-calling) 规范。
+### 1. 梳理工具清单
+从任务目标反推需要哪些原子能力，每个能力一个工具，避免一个工具干多件事。
 
-### 第三步：工具描述优化
-工具描述直接影响LLM的选择准确率。关键原则：
-- 描述要具体，避免"处理数据"这种模糊表述
-- 列出典型使用场景
-- 说明参数的取值范围和默认值
+### 2. 编写工具定义
+每个工具：name（动词_名词）、description（做什么+何时用+边界）、parameters（JSON Schema）、returns（结构）。
 
-### 第四步：调用链编排
-设计工具调用的依赖关系：串行（A→B→C）、并行（A||B→C）、条件（if A then B else C）。
+### 3. 选择集成方式
+- Function Calling：模型原生支持，最直接。
+- MCP：标准化协议，跨模型/平台复用，适合多 Agent 共享工具。
 
-### 第五步：错误处理与重试
-每个工具调用需有：超时设置、重试策略（指数退避）、降级方案。
+### 4. 测试工具选择准确率
+准备一批"该用哪个工具"的测试 query，测 Agent 是否选对工具、填对参数。
 
-## 最佳实践
-> 参考仓库：modelcontextprotocol/specification、ComposioHQ/composio (15k⭐)、anthropics/anthropic-sdk-python (3k⭐)
+### 5. 迭代优化描述
+针对选错/填错的 case 改进 description 和 schema，必要时加 few-shot 示例。
 
-### 行业标准流程
-1. 工具定义：每个工具一个函数，职责单一
-2. Schema规范：使用JSON Schema Draft-07定义参数
-3. 描述优化：动词开头 + 具体场景 + 参数说明
-4. 调用编排：使用DAG（有向无环图）管理依赖
-5. 错误处理：每个工具有独立的超时和重试配置
+## 高频踩坑点
 
-### 产出规范
-- 每个工具必须有：name、description、parameters Schema
-- 工具描述长度：50-200字符，包含典型使用场景
-- 必须有工具调用的日志记录
-- 支持工具的动态注册和注销
-
-### GitHub参考仓库
-| 仓库 | 星数 | 参考内容 |
-|------|------|----------|
-| `modelcontextprotocol/modelcontextprotocol` | 8.55k⭐ | MCP协议官方规范，定义工具、资源、提示词三大原语 |
-
-### 高频踩坑点
 | 问题 | 原因 | 解决方案 |
 |------|------|----------|
-| LLM选错工具 | 描述太模糊 | 用具体动词+场景重写描述 |
-| 参数格式错误 | Schema不严格 | 使用enum约束、required标记 |
-| 工具调用超时 | 无超时设置 | 每个工具设置独立超时（默认30s） |
-| 并行调用冲突 | 共享状态 | 使用不可变数据或加锁 |
+| Agent 选错工具 | 多个工具描述重叠 | 在 description 写清各自边界与"不该用时" |
+| 参数幻觉 | schema 不严或没示例 | 加 JSON Schema 约束 + few-shot 示例 |
+| 工具失败导致崩溃 | 抛未捕获异常 | 工具内部捕获并返回结构化错误 |
+| 工具太多选不过来 | 超过模型管理能力 | 分层/按场景检索工具，单次暴露 < 20 |
 
-### 社区通用方案
-- **MCP协议**：Anthropic提出的标准化工具协议，支持stdio和SSE传输
-- **Composio**：150+预置工具连接器，支持OAuth认证
-- **LangChain Tools**：统一的工具抽象层，支持自定义和社区工具
+## 输出格式
 
-## 标准输出格式
-```markdown
-# 工具链编排方案
-
-## 工具清单
-| 编号 | 工具名 | 功能描述 | 参数 | 返回值 |
-|------|--------|---------|------|--------|
-| 1 | [name] | [description] | [params] | [return] |
-
-## 调用流程
-[DAG图或流程描述]
-
-## 错误处理
-| 工具 | 超时 | 重试次数 | 降级方案 |
-|------|------|---------|---------|
-| [name] | 30s | 3 | [fallback] |
+```json
+{
+  "name": "search_web",
+  "description": "搜索互联网获取实时信息。当需要最新资讯、事实核查、或知识库外信息时使用。不需要联网时不要用。",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "query": {"type": "string", "description": "搜索关键词", "minLength": 2},
+      "max_results": {"type": "integer", "default": 5, "maximum": 20}
+    },
+    "required": ["query"]
+  },
+  "returns": {"items": [{"title":"string","url":"string","snippet":"string"}]}
+}
 ```
 
-## 输入输出示例
+## 验收清单
 
-### 用户输入
-为一个客服Agent设计工具链，需要能查询订单、处理退款、转接人工
-
-### AI标准回复
-```markdown
-# 工具链编排方案
-
-## 工具清单
-| 编号 | 工具名 | 功能描述 | 参数 | 返回值 |
-|------|--------|---------|------|--------|
-| 1 | query_order | 根据订单号查询订单详情 | order_id: string(必填) | {status, amount, items} |
-| 2 | process_refund | 处理退款申请 | order_id, reason, amount | {refund_id, status} |
-| 3 | transfer_human | 转接人工客服 | reason: string, priority: enum[low,medium,high] | {queue_position} |
-| 4 | get_policy | 查询退换货政策 | category: string | {policy_text} |
-
-## 调用流程
-用户输入 → get_policy(查询政策) → 判断是否符合条件
-  ├─ 符合 → query_order → process_refund → 确认完成
-  └─ 不符合 → transfer_human
-
-## 错误处理
-| 工具 | 超时 | 重试次数 | 降级方案 |
-|------|------|---------|---------|
-| query_order | 5s | 2 | 提示用户稍后重试 |
-| process_refund | 10s | 1 | 转接人工处理 |
-| transfer_human | 30s | 1 | 提供客服电话 |
-```
-
-## 约束与限制
-
-### 禁止行为
-- 禁止设计功能重叠的工具（职责单一原则）
-- 禁止在工具描述中使用歧义表述
-- 禁止跳过参数校验直接调用工具
-- 禁止忽略工具调用的幂等性设计
-
-### 边界条件
-- 仅处理本技能定义范围内的任务
-- 输出基于通用知识，不替代专业咨询
-- 复杂任务建议拆分执行
-
-### 容错机制
-#### 输入缺失处理
-当检测到关键信息缺失时：
-→ 主动询问："请补充以下信息：[缺失字段]，例如：[示例]"
-
-#### 需求模糊处理
-当需求表述模糊时：
-→ 提供选项："您的需求可能指以下哪种情况？1. [选项1] 2. [选项2] 3. [选项3]"
-
-#### 参数错误处理
-当参数格式错误时：
-→ 指出问题："[参数]格式不正确，正确格式为：[格式说明]"
+- [ ] 每个工具 description 含"做什么+何时用+边界"
+- [ ] 参数有严格 JSON Schema
+- [ ] 工具失败返回结构化可恢复错误
+- [ ] 用测试 query 验证过工具选择准确率

@@ -1,0 +1,24 @@
+{
+  "report": "每日运营报告",
+  "schedule": {"tool": "APScheduler", "cron": "0 9 * * *", "timezone": "Asia/Shanghai"},
+  "data_sources": [
+    {"name": "orders", "type": "postgres", "query": "SELECT * FROM orders WHERE date={{date}}"},
+    {"name": "ga", "type": "api", "endpoint": "https://analytics.googleapis.com/..."}
+  ],
+  "aggregation": {
+    "total_revenue": {"source": "orders", "column": "amount", "method": "sum", "filters": {"status": "completed"}},
+    "avg_order_value": {"source": "orders", "column": "amount", "method": "mean"},
+    "conversion_rate": {"source": "ga", "method": "custom"}
+  },
+  "comparison": {"types": ["环比 yesterday", "同比 last_week", "同比 last_year"], "baseline_weeks": 4},
+  "ai_narrative": {
+    "model": "gpt-4o-mini",
+    "input": "已计算的指标数字（非原始数据）",
+    "task": "撰写趋势解读+异常原因假设+建议，禁止自己计算数字",
+    "guard": "数字必须来自aggregation字段，AI不参与数值计算"
+  },
+  "rendering": {"template": "Jinja2 HTML", "charts": "Plotly(Web字体)", "pdf": "WeasyPrint"},
+  "distribution": {"channels": ["email", "slack"], "sensitive_masking": {"hr_report": "隐藏薪资显百分比"}},
+  "data_validation": {"pre_checks": ["null", "range", "consistency"], "block_on_fail": true},
+  "_notes": "数字从原始数据计算防幻觉；生成前校验数据质量；趋势需4周基线；敏感脱敏"
+}

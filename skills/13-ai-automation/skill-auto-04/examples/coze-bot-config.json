@@ -1,0 +1,24 @@
+{
+  "bot_name": "企业客服助手",
+  "platform": "coze",
+  "persona": {
+    "identity": "企业AI客服，专精产品咨询与售后",
+    "boundaries": ["不编造未确认政策", "不承诺退款到账时间", "不处理投诉以外的非业务问题"],
+    "tone": "专业亲切，中文"
+  },
+  "plugins": [
+    {"name": "订单查询", "openapi_url": "https://api.example.com/order/openapi.json", "auth": "bearer"},
+    {"name": "退款申请", "openapi_url": "https://api.example.com/refund/openapi.json", "auth": "bearer"}
+  ],
+  "fallback": {
+    "nlu_threshold": 0.7,
+    "llm_fallback_enabled": true,
+    "human_handoff": {"trigger": "连续2次无法解决", "channel": "转人工客服"}
+  },
+  "channels": [
+    {"platform": "wechat", "message_format": "图文", "limits": "图文消息/48小时客服"},
+    {"platform": "telegram", "message_format": "Markdown", "limits": "4096字符"},
+    {"platform": "web", "message_format": "富文本", "limits": "无"}
+  ],
+  "_notes": "插件用标准OpenAPI封装便于复用；兜底三层：阈值+LLM+人工；多渠道统一逻辑仅适配格式"
+}

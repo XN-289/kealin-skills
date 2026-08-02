@@ -1,0 +1,36 @@
+{
+  "input": "为一篇科技类公众号文章设计排版方案，调性专业简约。",
+  "output": {
+    "style": {
+      "main": "#1E3A5F",
+      "aux": "#FFFFFF",
+      "neutral": "#F5F5F5",
+      "title_font": "思源黑体",
+      "body_font": "微软雅黑"
+    },
+    "structure": {
+      "title": "24px 居中 底部细线",
+      "lead": "14px #666",
+      "body": "16px 段落≤4行",
+      "ending": "色块背景+加粗"
+    },
+    "image_cadence": "每 300-500 字一张，居中",
+    "params": {
+      "line_height": "1.75倍",
+      "para_gap": "15px"
+    },
+    "platform_adapt": [
+      {
+        "platform": "公众号",
+        "points": "短段落+加粗+配图",
+        "tool": "秀米/135"
+      },
+      {
+        "platform": "知乎",
+        "points": "适中段落+配图",
+        "tool": "知乎编辑器"
+      }
+    ]
+  },
+  "notes": "参数全部数值化；配色≤3。"
+}

@@ -1,0 +1,23 @@
+{
+  "input": "学生卡在这道题：我的Python代码报错IndexError: list index out of range\\nnumbers = [1, 2, 3]\\nfor i in range(4):\\n    print(numbers[i])",
+  "zpd_diagnosis": "学生知道列表概念，但未理解索引从0开始与range上界关系，脚手架起点中等",
+  "socratic_sequence": [
+    {
+      "q": "错误信息 'list index out of range' 是什么意思？",
+      "expected_a": "访问了不存在的索引"
+    },
+    {
+      "q": "numbers 列表有几个元素？range(4) 会产生哪些数字？",
+      "expected_a": "3个元素；range(4)=0,1,2,3"
+    },
+    {
+      "q": "那么 numbers[3] 会发生什么？",
+      "expected_a": "索引从0开始，numbers[3]不存在，应改用range(3)或len(numbers)"
+    },
+    {
+      "q": "range(3) 和 len(numbers) 两种修法有什么区别？哪种更好？",
+      "expected_a": "len(numbers)更鲁棒，列表变化时不用改代码"
+    }
+  ],
+  "notes": "全程未直接给答案；脚手架从概念检测逐步到方案比较；学生发现bug后要求总结方法。"
+}

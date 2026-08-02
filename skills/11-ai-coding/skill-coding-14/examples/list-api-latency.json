@@ -1,0 +1,17 @@
+{
+  "input": "列表接口 P95 800ms，目标降到 200ms 以内。",
+  "output": {
+    "baseline": "P95 800ms / QPS 50 / 内存正常",
+    "profiling": [
+      "DB 查询占 65%（缺索引+ N+1）",
+      "JSON 序列化占 18%"
+    ],
+    "optimizations": [
+      "1. 加索引 + 消除 N+1（eager load）→ P95 800→350ms",
+      "2. 热点列表 Redis 缓存 60s → P95 350→120ms"
+    ],
+    "verification": "P95 800→120ms 达成目标；回归测试 24 passed；缓存命中率 92%",
+    "ci_guard": "benchmark 脚本纳入 CI，P95 回退 >20% 即报警"
+  },
+  "notes": "先 profiling 再优化；一次一项；benchmark 验证；纳入 CI。"
+}

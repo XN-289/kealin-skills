@@ -1,0 +1,82 @@
+{
+  "input": "我想学Python数据分析，零基础，每天能学1小时，目标是2个月内能做销售数据分析报告。",
+  "diagnosis": {
+    "zpd": "编程零基础，数学高中水平，逻辑思维良好",
+    "knowledge_gaps": [
+      "无编程概念",
+      "无数据处理经验"
+    ]
+  },
+  "knowledge_graph": {
+    "nodes": [
+      {
+        "id": "py_basics",
+        "name": "Python基础(变量/循环/函数)",
+        "estimated_minutes": 600
+      },
+      {
+        "id": "data_struct",
+        "name": "列表/字典/元组",
+        "estimated_minutes": 240
+      },
+      {
+        "id": "numpy",
+        "name": "NumPy数组操作",
+        "estimated_minutes": 300
+      },
+      {
+        "id": "pandas",
+        "name": "Pandas数据清洗",
+        "estimated_minutes": 300
+      },
+      {
+        "id": "viz",
+        "name": "Matplotlib可视化",
+        "estimated_minutes": 300
+      }
+    ],
+    "edges": [
+      {
+        "from": "py_basics",
+        "to": "data_struct",
+        "type": "prerequisite"
+      },
+      {
+        "from": "data_struct",
+        "to": "numpy",
+        "type": "prerequisite"
+      },
+      {
+        "from": "numpy",
+        "to": "pandas",
+        "type": "prerequisite"
+      },
+      {
+        "from": "pandas",
+        "to": "viz",
+        "type": "parallel"
+      }
+    ]
+  },
+  "learning_path": [
+    {
+      "stage": 1,
+      "topic": "Python基础",
+      "minutes": 600,
+      "gate": "能独立写一个计算器小程序"
+    },
+    {
+      "stage": 2,
+      "topic": "数据处理基础(NumPy/Pandas)",
+      "minutes": 600,
+      "gate": "能清洗一份含缺失值的CSV"
+    },
+    {
+      "stage": 3,
+      "topic": "可视化+实战项目",
+      "minutes": 600,
+      "gate": "产出一份销售数据分析报告"
+    }
+  ],
+  "notes": "自测门槛正确率需≥80%才进入下一阶段；间隔重复调度见考试备考技能。"
+}

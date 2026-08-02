@@ -1,0 +1,35 @@
+{
+  "workflow": "AI智能客服",
+  "intent_classification": {
+    "model": "gpt-4o-mini",
+    "temperature": 0.1,
+    "intents": {
+      "faq": "常见问题直接回答(缓存)",
+      "knowledge_rag": "知识库检索回答",
+      "ticket": "创建工单(技术/账务/投诉/咨询)",
+      "human": "直接转人工"
+    }
+  },
+  "knowledge_rag": {
+    "chunk_strategy": {"faq": "小块200-300token", "product_doc": "标准400-600token"},
+    "search": "hybrid_search + reranking",
+    "top_k": 5,
+    "score_threshold": 0.5,
+    "require_citation": true
+  },
+  "ticket_routing": {
+    "auto_classify": true,
+    "priority_routing": {"urgent": "立即通知", "complaint": "24小时内响应", "normal": "按队列"},
+    "skill_group": ["技术支持", "账务", "售后"]
+  },
+  "escalation": {
+    "rules": [
+      {"condition": "nlu_confidence < 0.7", "action": "转人工"},
+      {"condition": "连续2次未解决", "action": "转人工"},
+      {"condition": "关键词命中[投诉,紧急,退款]", "action": "立即转人工"},
+      {"condition": "用户主动要求", "action": "转人工"}
+    ]
+  },
+  "monitoring": {"satisfaction_score": "1-5星对话后收集", "low_score_analysis": "分析低分反哺知识库"},
+  "_notes": "分类用小模型省成本；高风险必须人工兜底；缓存高频FAQ；满意度驱动持续优化"
+}

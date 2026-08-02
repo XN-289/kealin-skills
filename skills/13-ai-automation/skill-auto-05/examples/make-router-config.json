@@ -1,0 +1,14 @@
+{
+  "module": "builtin:Router",
+  "routes": [
+    {"label": "高优先级", "conditions": [
+      {"field": "{{1.body.priority}}", "operator": "equal", "value": "high"},
+      {"field": "{{1.body.amount}}", "operator": "greater", "value": "10000"}
+    ], "fallback": false},
+    {"label": "中优先级", "conditions": [
+      {"field": "{{1.body.priority}}", "operator": "equal", "value": "medium"}
+    ], "fallback": false},
+    {"label": "默认兜底", "conditions": [], "fallback": true}
+  ],
+  "_notes": "Router替代嵌套Filter使数据流可视化；最后一个路由fallback=true无条件兜底；尽早过滤减少后续操作数消耗"
+}

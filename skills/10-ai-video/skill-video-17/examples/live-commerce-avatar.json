@@ -1,0 +1,12 @@
+{
+  "input": "搭一个能实时回答观众问题的带货直播数字人，中文。",
+  "output": {
+    "pipeline": "弹幕/语音 -> FunASR(ASR) -> LLM(带商品知识库+内容过滤) -> CosyVoice(TTS) -> LivePortrait(实时口型) -> OBS RTMP推流",
+    "latency_target": "端到端<3秒(流式处理+轻量模型+就近部署)",
+    "compliance": "核查平台虚拟主播报备要求与无人直播限制",
+    "content_safety": "LLM加敏感词过滤+违规兜底话术+商品话术边界",
+    "fallback": "网络/模型异常时切预设带货视频或人工接管",
+    "notes": "实时性是命门；合规与应急同等重要。"
+  },
+  "notes": "直播=实时性+合规+应急三件套。"
+}

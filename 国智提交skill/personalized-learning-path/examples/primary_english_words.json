@@ -1,0 +1,72 @@
+{
+  "learner": {
+    "name": "三年级英语学习者",
+    "goal": "4周内稳定记住并会用60个课内高频单词",
+    "current_level": "beginner",
+    "minutes_per_day": 20,
+    "deadline_days": 28,
+    "preferences": ["visual", "practice"]
+  },
+  "recent_accuracy": {
+    "sound_letter": [0.45, 0.50, 0.48],
+    "word_meaning": [0.60, 0.65, 0.70],
+    "sentence_use": [0.25, 0.35, 0.40]
+  },
+  "nodes": [
+    {
+      "id": "sound_letter",
+      "name": "字母-发音对应",
+      "mastery": 0.48,
+      "estimated_minutes": 20,
+      "prerequisites": [],
+      "difficulty": 1,
+      "importance": 5,
+      "resource_types": ["video", "exercise"],
+      "mastery_check": "听到发音后能选出对应字母或字母组合，正确率85%以上"
+    },
+    {
+      "id": "word_meaning",
+      "name": "单词音形义匹配",
+      "mastery": 0.70,
+      "estimated_minutes": 20,
+      "prerequisites": ["sound_letter"],
+      "difficulty": 1,
+      "importance": 5,
+      "resource_types": ["video", "exercise"],
+      "mastery_check": "能把单词、图片和中文意思正确匹配"
+    },
+    {
+      "id": "spaced_review",
+      "name": "间隔复习卡片",
+      "mastery": 0.30,
+      "estimated_minutes": 15,
+      "prerequisites": ["word_meaning"],
+      "difficulty": 1,
+      "importance": 4,
+      "resource_types": ["exercise"],
+      "mastery_check": "按第1/3/7/14天节奏完成复习卡片"
+    },
+    {
+      "id": "sentence_use",
+      "name": "单词放入简单句",
+      "mastery": 0.40,
+      "estimated_minutes": 25,
+      "prerequisites": ["word_meaning"],
+      "difficulty": 2,
+      "importance": 4,
+      "resource_types": ["exercise", "project"],
+      "mastery_check": "能用目标单词说出或写出一句简单句"
+    },
+    {
+      "id": "story_context",
+      "name": "绘本语境复现",
+      "mastery": 0.10,
+      "estimated_minutes": 30,
+      "prerequisites": ["sentence_use", "spaced_review"],
+      "difficulty": 2,
+      "importance": 3,
+      "resource_types": ["video", "project"],
+      "mastery_check": "能在一页绘本或小故事中认出并解释目标单词"
+    }
+  ]
+}

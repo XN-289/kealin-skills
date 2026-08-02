@@ -1,0 +1,11 @@
+{
+  "input": "把一篇 1500 字的科技资讯文章做成双人对话播客,时长 10 分钟左右。",
+  "output": {
+    "format": "双人对谈",
+    "roles": {"host": "Fish Audio 温暖女声", "guest": "Fish Audio 沉稳男声"},
+    "script_structure": "intro(30s) -> 3个要点问答(8min) -> 收尾(1min)",
+    "production": ["口语化改写文章为对谈脚本", "加承接词(对/确实/然后)", "逐句TTS合成,角色间500ms停顿", "Suno生成片头音乐(15s)", "拼接+母带-16 LUFS"],
+    "deliverables": ["episode.mp3", "script.md", "intro.wav", "rss_meta.json"]
+  },
+  "notes": "资讯类要控制信息密度,每要点配一个通俗例子;承接词不要过量否则显刻意。"
+}

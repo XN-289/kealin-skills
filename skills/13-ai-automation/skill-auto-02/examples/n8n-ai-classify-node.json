@@ -1,0 +1,20 @@
+{
+  "name": "AI询盘分类",
+  "type": "@n8n/n8n-nodes-langchain.openAi",
+  "typeVersion": 1,
+  "parameters": {
+    "model": "gpt-4o-mini",
+    "messages": {
+      "values": [
+        {"role": "system", "content": "你是客户询盘分类专家，根据信息分类。"},
+        {"role": "user", "content": "客户信息：{{ JSON.stringify(['Webhook'].json.body.data.customer) }}\\n询盘：{{ ['Webhook'].json.body.data.inquiry.message }}\\n返回JSON：{\"category\":\"销售咨询|技术支持|合作|投诉\", \"urgency\":\"high|medium|low\", \"action\":\"处理建议\"}"}
+      ]
+    },
+    "options": {
+      "temperature": 0.3,
+      "maxTokens": 500,
+      "responseFormat": {"type": "json_object"}
+    }
+  },
+  "_notes": "用 gpt-4o-mini 做分类(省成本)；temperature=0.3 保证稳定；responseFormat 强制JSON输出；表达式注入上游Webhook数据"
+}

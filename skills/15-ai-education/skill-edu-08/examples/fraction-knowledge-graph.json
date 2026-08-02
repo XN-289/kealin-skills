@@ -1,0 +1,65 @@
+{
+  "input": "为小学'分数'单元构建知识图谱",
+  "nodes": [
+    {
+      "id": "frac_basic",
+      "name": "分数基本概念",
+      "estimated_minutes": 15,
+      "bloom_level": "理解",
+      "common_misconceptions": [
+        "分母越大分数越大"
+      ]
+    },
+    {
+      "id": "frac_equiv",
+      "name": "等值分数",
+      "estimated_minutes": 20,
+      "bloom_level": "理解",
+      "common_misconceptions": [
+        "认为1/2和2/4不同"
+      ]
+    },
+    {
+      "id": "frac_add",
+      "name": "分数加法(同分母)",
+      "estimated_minutes": 15,
+      "bloom_level": "应用",
+      "common_misconceptions": [
+        "分子分母分别相加"
+      ]
+    },
+    {
+      "id": "frac_add_diff",
+      "name": "分数加法(异分母)",
+      "estimated_minutes": 25,
+      "bloom_level": "应用",
+      "common_misconceptions": [
+        "不会通分"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "frac_basic",
+      "to": "frac_equiv",
+      "type": "prerequisite"
+    },
+    {
+      "from": "frac_basic",
+      "to": "frac_add",
+      "type": "prerequisite"
+    },
+    {
+      "from": "frac_add",
+      "to": "frac_add_diff",
+      "type": "prerequisite"
+    },
+    {
+      "from": "frac_equiv",
+      "to": "frac_add_diff",
+      "type": "prerequisite"
+    }
+  ],
+  "mermaid": "graph LR\\n  frac_basic --> frac_equiv\\n  frac_basic --> frac_add\\n  frac_add --> frac_add_diff\\n  frac_equiv --> frac_add_diff",
+  "notes": "节点粒度5-25分钟；先修无环；关键依赖(等值分数→异分母加法)已保留。"
+}

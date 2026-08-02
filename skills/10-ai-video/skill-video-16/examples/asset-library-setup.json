@@ -1,0 +1,15 @@
+{
+  "input": "团队要建一个共享视频素材库，含 AI 生成、Pixabay、付费库三类来源。",
+  "output": {
+    "ingest_metadata": ["asset_id(hash)", "format", "resolution/duration", "source", "license", "commercial_scope", "expiry", "tags", "gen_params(if AI)"],
+    "license_matrix": {
+      "ai_generated": "按各平台条款核实商用",
+      "pixabay": "免版权可商用(核查署名要求)",
+      "paid_library": "订阅期内可商用，记录到期日"
+    },
+    "tags": ["type: video/image/audio", "scene", "emotion", "style"],
+    "copyright_control": "入库即标许可证 -> 商用前校验范围与到期 -> 不明来源默认禁用",
+    "notes": "哈希去重；AI素材记录模型/Prompt/种子便于复现与合规追溯。"
+  },
+  "notes": "版权元数据是底线；不明来源默认不可商用。"
+}

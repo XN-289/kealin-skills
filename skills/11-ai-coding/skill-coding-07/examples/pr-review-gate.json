@@ -1,0 +1,33 @@
+{
+  "input": "PR 里有一处直接拼接 SQL，还有一处 lint 不通过，怎么自动化审？",
+  "output": {
+    "critical": [
+      {
+        "id": "C-001",
+        "location": "src/api/users.ts:45",
+        "rule": "OWASP A03 SQL注入",
+        "fix": "改用参数化查询 db.query(sql, [params])",
+        "block": true
+      }
+    ],
+    "high": [],
+    "medium": [
+      {
+        "id": "M-001",
+        "location": "src/util.ts:12",
+        "issue": "lint no-unused-vars",
+        "fix": "删除未使用变量",
+        "block": false
+      }
+    ],
+    "false_positive": [
+      {
+        "location": "tests/fixtures.ts:3",
+        "flag": "疑似硬编码密钥",
+        "verdict": "测试 fixture，加白名单"
+      }
+    ],
+    "gate_status": "SAST 失败（C-001）→ 阻断合并；lint 失败 → 提醒修复"
+  },
+  "notes": "安全优先阻断；评论可执行；误报人工 triage。"
+}

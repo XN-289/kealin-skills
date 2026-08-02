@@ -1,0 +1,1 @@
+{"input":"让 7B 模型在公司客服语气和话术上更贴合，只有 2000 条数据，单卡 24G","output":{"method":"qlora","reason":"数据少+单卡，QLoRA 最省显存","lr":"2e-4","epochs":3,"early_stop":true,"eval":"留 200 条独立评估，对比基线胜率"}}

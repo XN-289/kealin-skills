@@ -1,0 +1,66 @@
+{
+  "input": "距数学期末考还有30天，错题集中在'函数'和'几何证明'",
+  "weakness_priority": [
+    {
+      "topic": "二次函数图像变换",
+      "error_rate": 0.7,
+      "exam_frequency": "高",
+      "improvability": "高",
+      "priority": 0.49
+    },
+    {
+      "topic": "几何辅助线",
+      "error_rate": 0.6,
+      "exam_frequency": "中",
+      "improvability": "中",
+      "priority": 0.18
+    }
+  ],
+  "review_schedule": [
+    {
+      "day": "D1",
+      "content": "二次函数图像变换",
+      "form": "学概念+3基础题",
+      "interval_rule": "新学"
+    },
+    {
+      "day": "D3",
+      "content": "二次函数复习",
+      "form": "5道限时练习",
+      "interval_rule": "全对→下次D7"
+    },
+    {
+      "day": "D7",
+      "content": "二次函数+几何辅助线",
+      "form": "混合限时",
+      "interval_rule": "部分对→保持"
+    },
+    {
+      "day": "D14",
+      "content": "薄弱点轮",
+      "form": "错题变式",
+      "interval_rule": "全对→D28"
+    },
+    {
+      "day": "D25-27",
+      "content": "仿真模考×2",
+      "form": "整卷限时",
+      "interval_rule": "复盘错因"
+    },
+    {
+      "day": "D28-29",
+      "content": "缓冲",
+      "form": "查漏+应试技巧",
+      "interval_rule": ""
+    }
+  ],
+  "error_handling": [
+    {
+      "error": "二次函数顶点坐标算错",
+      "cause": "方法错误(公式记混)",
+      "action": "重学顶点公式+5同类题",
+      "variant": "给a不同符号的变式"
+    }
+  ],
+  "notes": "按优先级聚焦函数；SM-2间隔调度含调整规则；末段留缓冲。"
+}

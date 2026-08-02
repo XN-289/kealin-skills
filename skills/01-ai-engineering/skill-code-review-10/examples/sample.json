@@ -1,0 +1,1 @@
+{"input":"审一个 PR，关注安全和性能","output":{"focus":["security","performance"],"prompt_points":["只看diff","每条给文件:行+理由+严重度","high优先人工复核"],"sample_finding":"[HIGH] db.py:30 SQL拼接→参数化"}}

@@ -1,0 +1,13 @@
+{
+  "input": "评估面向中小企业的 AI 客服 Agent 创业项目市场机会",
+  "analysis": {
+    "market_size": "全球客服软件约30B，AI渗透率约15%，Agent细分约4.5B（2026估算，待校准）",
+    "competition": "Intercom/Zendesk 已入局，但中小企业市场仍有空间",
+    "differentiation": "巨头产品价格高部署复杂，轻量化低成本产品有需求",
+    "business_model": "按坐席加用量混合计费，基础版29美元/月"
+  },
+  "data_date": "2026-08-03",
+  "sources": ["Gartner 2026", "CB Insights", "公开竞品定价页"],
+  "disclaimer": "市场数据变化快，融资和定价信息需月度更新",
+  "output": "市场规模评估加竞争分析加差异化定位加商业模型设计"
+}

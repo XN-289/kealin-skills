@@ -1,0 +1,1 @@
+{"input":"评估一个摘要模型","output":{"auto":"ROUGE(参考)+LLM-judge按相关性/连贯性rubric","human":"人工评相关性连贯性，kappa>0.75","warn":"ROUGE与人工相关性弱，不能只看ROUGE"}}

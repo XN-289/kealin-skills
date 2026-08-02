@@ -1,0 +1,71 @@
+{
+  "input": "销售团队客户沟通能力弱，影响成单率，要设计培训",
+  "competency_gap": [
+    {
+      "competency": "需求挖掘提问",
+      "type": "核心",
+      "current": 2,
+      "target": 4,
+      "gap": 2,
+      "priority": 0.8
+    },
+    {
+      "competency": "异议处理",
+      "type": "核心",
+      "current": 2,
+      "target": 4,
+      "gap": 2,
+      "priority": 0.7
+    },
+    {
+      "competency": "商务礼仪",
+      "type": "加分",
+      "current": 3,
+      "target": 4,
+      "gap": 1,
+      "priority": 0.2
+    }
+  ],
+  "design": {
+    "objectives": [
+      "学员能在角色扮演中用SPIN提问挖掘3个以上客户需求",
+      "能处理5类常见异议"
+    ],
+    "modules": [
+      {
+        "name": "需求挖掘(SPIN)",
+        "practice": "真实客户录音分析+角色扮演",
+        "assessment": "角色扮演评分量规"
+      },
+      {
+        "name": "异议处理",
+        "practice": "5类异议情景演练",
+        "assessment": "演练通过率"
+      }
+    ],
+    "delivery": "线下工作坊2天+在岗辅导2周"
+  },
+  "evaluation": [
+    {
+      "level": "L1反应",
+      "method": "课后问卷",
+      "time": "课后即时"
+    },
+    {
+      "level": "L2学习",
+      "method": "角色扮演评分",
+      "time": "课后"
+    },
+    {
+      "level": "L3行为",
+      "method": "主管观察+通话抽检",
+      "time": "1个月后"
+    },
+    {
+      "level": "L4结果",
+      "method": "成单率对比",
+      "time": "3个月后"
+    }
+  ],
+  "notes": "从业务(成单率)出发；真实客户案例练习；评估追到L4结果层。"
+}

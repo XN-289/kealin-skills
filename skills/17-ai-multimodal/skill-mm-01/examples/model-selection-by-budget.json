@@ -1,0 +1,18 @@
+{
+  "input": "需要对10万张商品图进行属性提取（颜色、材质、款式），中英文混合，预算$500，选什么模型？",
+  "analysis": {
+    "task_volume": "100K 张，每张约 500 input tokens",
+    "cost_calc": {
+      "gpt-4o": "100K x 500 x $2.50/1M = $125（超标需降级）",
+      "gpt-4o-mini": "100K x 500 x $0.15/1M = $7.5（推荐主力）",
+      "qwen-vl-plus": "100K x 500 x 0.008/千 ≈ $55（中文补充）"
+    }
+  },
+  "output": {
+    "primary_model": "gpt-4o-mini",
+    "secondary_model": "qwen-vl-plus（处理中文商品描述）",
+    "estimated_total_cost_usd": 50,
+    "fallback": "gpt-4o-mini 不可用时切 gpt-3.5-turbo 文本兜底",
+    "risk_note": "属性提取属低风险任务，置信度低于 0.8 的结果抽样人工复核"
+  }
+}

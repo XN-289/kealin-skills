@@ -1,0 +1,21 @@
+{
+  "input": "8 人 Node.js 后端团队，代码不能上传训练，预算每人每月 40 美元以内，帮我选 AI 编程工具。",
+  "output": {
+    "scenario": "中型后端团队、强隐私约束、有限预算",
+    "weighted_scores": {
+      "cursor_business": 4.2,
+      "github_copilot_business": 4.0,
+      "claude_code": 3.8
+    },
+    "tco_12m": {
+      "cursor_business": "$40 x 8 x 12 = $3840",
+      "github_copilot_business": "$19 x 8 x 12 = $1824"
+    },
+    "recommendation": "首选 GitHub Copilot Business（隐私合规 + 成本最低）；备选 Cursor Business（隐私模式 + 多文件编辑更强，但成本高一倍）",
+    "needs_verification": [
+      "确认 Cursor Business 隐私模式是否默认关闭代码训练",
+      "确认 Copilot 企业版数据保留策略官网链接"
+    ]
+  },
+  "notes": "价格标注截至月份；隐私未确认项显式标出；TCO 含完整 12 个月。"
+}

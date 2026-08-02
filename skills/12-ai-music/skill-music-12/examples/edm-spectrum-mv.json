@@ -1,0 +1,12 @@
+{
+  "input": "给一首电子音乐做节拍同步的频谱可视化 MV,发 YouTube。",
+  "output": {
+    "form": "离线视频(脚本渲染)",
+    "features": {"bpm": 128, "onsets_count": 312, "energy_curve": "archived rms.json", "spectrum": "STFT archived"},
+    "mapping": ["kick onset -> 闪屏+缩放脉冲", "BPM128 -> 基础脉动 0.47s", "RMS -> 粒子密度与亮度", "频谱 -> 频率条颜色", "副歌 -> 色调从蓝切红"],
+    "tech": "p5.js 渲染帧序列 -> FFmpeg 合成 + 原音轨",
+    "export": "1080p H.264, AAC 48kHz, YouTube 规格",
+    "deliverables": ["mv.mp4", "features.json (特征存档)", "sketch.js (源码)"]
+  },
+  "notes": "电子乐 BPM 稳定最适合做节拍可视化;副歌能量峰值处务必有视觉爆点。"
+}

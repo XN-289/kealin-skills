@@ -1,0 +1,22 @@
+{
+  "project": "企业知识库智能问答",
+  "app_type": "ai_app",
+  "platform": "Dify(自托管)",
+  "selection_reason": ["原生RAG支持无需额外开发", "可视化Prompt管理", "Apache-2.0开源"],
+  "architecture": {
+    "ai_platform": "Dify (Docker Compose)",
+    "vector_db": "Dify内置 pgvector",
+    "llm": "OpenAI GPT-4o",
+    "embedding": "text-embedding-3-small"
+  },
+  "implementation": {
+    "day1": "部署Dify+配置API密钥",
+    "day2_3": "导入PDF+分段策略(512 tokens)",
+    "day4_5": "集成Confluence/Notion数据源",
+    "day6_7": "优化Prompt+配置引用展示",
+    "week2_3": "内测→全员上线"
+  },
+  "security": {"auth": "Supabase Auth", "rls": "行级安全", "api_key_proxy": "后端BFF代理密钥不下发前端"},
+  "cost": {"platform": "开源免费(自托管)", "ai_api": "-200/月", "server": "-50/月"},
+  "_notes": "AI应用选Dify原生RAG；密钥后端代理；自托管省成本但需运维；预留导出迁移路径"
+}

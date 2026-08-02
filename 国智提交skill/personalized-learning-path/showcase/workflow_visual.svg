@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">AI个性化学习路径设计工作流</title>
+  <desc id="desc">从目标澄清到诊断、知识图谱、路径生成、复习和动态调整的流程图。</desc>
+  <rect width="1280" height="720" fill="#f7f8fb"/>
+  <text x="70" y="84" font-family="Microsoft YaHei, Arial, sans-serif" font-size="42" font-weight="700" fill="#1f2937">AI个性化学习路径设计</text>
+  <text x="72" y="124" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" fill="#4b5563">诊断驱动 · 知识图谱 · 自适应调整 · 可复盘追踪</text>
+
+  <g font-family="Microsoft YaHei, Arial, sans-serif">
+    <rect x="70" y="190" width="170" height="120" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+    <text x="155" y="236" font-size="24" font-weight="700" fill="#1f2937" text-anchor="middle">1 目标澄清</text>
+    <text x="155" y="272" font-size="16" fill="#4b5563" text-anchor="middle">目标 / 水平 / 时间</text>
+
+    <rect x="285" y="190" width="170" height="120" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="3"/>
+    <text x="370" y="236" font-size="24" font-weight="700" fill="#1f2937" text-anchor="middle">2 能力诊断</text>
+    <text x="370" y="272" font-size="16" fill="#4b5563" text-anchor="middle">前测 / 答题证据</text>
+
+    <rect x="500" y="190" width="170" height="120" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="3"/>
+    <text x="585" y="236" font-size="24" font-weight="700" fill="#1f2937" text-anchor="middle">3 知识图谱</text>
+    <text x="585" y="272" font-size="16" fill="#4b5563" text-anchor="middle">知识点 / 先修关系</text>
+
+    <rect x="715" y="190" width="170" height="120" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="3"/>
+    <text x="800" y="236" font-size="24" font-weight="700" fill="#1f2937" text-anchor="middle">4 路径生成</text>
+    <text x="800" y="272" font-size="16" fill="#4b5563" text-anchor="middle">补阻塞点 / 排节奏</text>
+
+    <rect x="930" y="190" width="170" height="120" rx="8" fill="#ffffff" stroke="#ca8a04" stroke-width="3"/>
+    <text x="1015" y="236" font-size="24" font-weight="700" fill="#1f2937" text-anchor="middle">5 间隔复习</text>
+    <text x="1015" y="272" font-size="16" fill="#4b5563" text-anchor="middle">1 / 3 / 7 / 14 天</text>
+
+    <rect x="520" y="430" width="240" height="120" rx="8" fill="#111827"/>
+    <text x="640" y="476" font-size="25" font-weight="700" fill="#ffffff" text-anchor="middle">6 动态调整</text>
+    <text x="640" y="512" font-size="16" fill="#d1d5db" text-anchor="middle">正确率高：挑战 · 正确率低：补救</text>
+  </g>
+
+  <g stroke="#9ca3af" stroke-width="4" fill="none" marker-end="url(#arrow)">
+    <path d="M240 250 H285"/>
+    <path d="M455 250 H500"/>
+    <path d="M670 250 H715"/>
+    <path d="M885 250 H930"/>
+    <path d="M1015 310 C1015 385 820 415 760 460"/>
+    <path d="M520 490 C385 460 300 390 370 310"/>
+  </g>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af"/>
+    </marker>
+  </defs>
+
+  <rect x="70" y="610" width="1140" height="54" rx="8" fill="#e5e7eb"/>
+  <text x="640" y="645" font-family="Microsoft YaHei, Arial, sans-serif" font-size="20" fill="#374151" text-anchor="middle">输出：诊断结论 + 学习路径 + 每周安排 + 复习计划 + 下一次检查点</text>
+</svg>

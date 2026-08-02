@@ -1,0 +1,12 @@
+{
+  "scenario": "对比 K12 在线教育三大竞品",
+  "input": { "competitors": ["猿辅导", "作业帮", "学而思"] },
+  "output_summary": {
+    "types": { "猿辅导": "直接", "作业帮": "直接", "学而思": "直接" },
+    "matrix_dimensions": ["AI批改", "直播课", "题库", "个性化推荐"],
+    "differentiation": [
+      { "suggestion": "强化 AI 个性化学习路径", "priority": "P0", "expected": "续课率 +20%", "difficulty": "高" }
+    ],
+    "data_sources_timed": true
+  }
+}

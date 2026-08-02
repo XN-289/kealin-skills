@@ -1,0 +1,11 @@
+{
+  "input": "做一个知识科普矩阵号，批量生产 60 秒竖屏短视频，预算有限。",
+  "output": {
+    "pipeline": ["选题: LLM+模板(留钩子变量)", "脚本: LLM按模板生成", "TTS: edge-tts(免费)", "素材: Pixabay/Pexels免版权 + AI补", "合成: moviepy/FFmpeg", "字幕: Whisper+专有名词词表", "渲染: 1080x1920@30fps"],
+    "config": {"video": "1080x1920@30fps 60s", "voice": "edge-tts zh-CN", "subtitle": "Whisper+校对"},
+    "quality_control": ["清晰度检查", "音画同步", "字幕错别字抽检", "发布前人工抽检10%"],
+    "copyright": "素材白名单: AI生成 / Pixabay / Pexels",
+    "rollout": "先产5条验证平台反馈，再放量"
+  },
+  "notes": "免费 TTS + 免版权素材控成本；模板变量位防同质化。"
+}

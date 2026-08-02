@@ -1,0 +1,1 @@
+{"input":"构建一个中文客服对话 SFT 数据集，约 5000 条","output":{"format":"sharegpt jsonl","guideline":"含问候/咨询/投诉/退款四类边界样例","quality":"模型生成+人工抽检10%，一致性kappa>0.7","split":"按客户ID切分防泄漏 8:1:1"}}

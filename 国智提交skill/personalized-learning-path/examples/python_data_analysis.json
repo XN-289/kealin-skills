@@ -1,0 +1,83 @@
+{
+  "learner": {
+    "name": "零基础转数据分析学习者",
+    "goal": "8周内能用Python完成一份CSV数据分析报告",
+    "current_level": "beginner",
+    "minutes_per_day": 45,
+    "deadline_days": 56,
+    "preferences": ["practice", "project"]
+  },
+  "recent_accuracy": {
+    "python_variables": [0.4, 0.5, 0.55],
+    "python_loops": [0.3, 0.45, 0.42],
+    "pandas_cleaning": [0.2, 0.25, 0.3]
+  },
+  "nodes": [
+    {
+      "id": "python_variables",
+      "name": "变量与基础数据类型",
+      "mastery": 0.55,
+      "estimated_minutes": 45,
+      "prerequisites": [],
+      "difficulty": 1,
+      "importance": 5,
+      "resource_types": ["explanation", "exercise"],
+      "mastery_check": "能解释变量、字符串、数字、布尔值，并完成5道基础练习"
+    },
+    {
+      "id": "python_collections",
+      "name": "列表、字典与元组",
+      "mastery": 0.35,
+      "estimated_minutes": 60,
+      "prerequisites": ["python_variables"],
+      "difficulty": 2,
+      "importance": 5,
+      "resource_types": ["exercise", "project"],
+      "mastery_check": "能用列表和字典整理一组销售记录"
+    },
+    {
+      "id": "python_loops",
+      "name": "条件判断与循环",
+      "mastery": 0.42,
+      "estimated_minutes": 60,
+      "prerequisites": ["python_variables"],
+      "difficulty": 2,
+      "importance": 5,
+      "resource_types": ["explanation", "exercise"],
+      "mastery_check": "能用if和for循环处理20条数据记录"
+    },
+    {
+      "id": "file_csv",
+      "name": "CSV文件读取与写入",
+      "mastery": 0.20,
+      "estimated_minutes": 45,
+      "prerequisites": ["python_collections", "python_loops"],
+      "difficulty": 2,
+      "importance": 4,
+      "resource_types": ["exercise", "project"],
+      "mastery_check": "能读取CSV文件并输出行数、列名和前5条记录"
+    },
+    {
+      "id": "pandas_cleaning",
+      "name": "Pandas数据清洗",
+      "mastery": 0.30,
+      "estimated_minutes": 90,
+      "prerequisites": ["file_csv"],
+      "difficulty": 3,
+      "importance": 5,
+      "resource_types": ["exercise", "project"],
+      "mastery_check": "能处理缺失值、重复值，并导出清洗后的CSV"
+    },
+    {
+      "id": "data_visualization",
+      "name": "基础数据可视化",
+      "mastery": 0.10,
+      "estimated_minutes": 75,
+      "prerequisites": ["pandas_cleaning"],
+      "difficulty": 3,
+      "importance": 4,
+      "resource_types": ["video", "project"],
+      "mastery_check": "能用图表展示销售趋势，并用3句话解释发现"
+    }
+  ]
+}

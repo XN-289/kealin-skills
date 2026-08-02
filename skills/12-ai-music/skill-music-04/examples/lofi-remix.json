@@ -1,0 +1,11 @@
+{
+  "input": "把一首 Suno 生成的流行歌改成 lo-fi 版本,准备发 Spotify。",
+  "output": {
+    "workflow": "分轨取人声 -> 生成 lo-fi 伴奏(MusicGen, 降速到 75BPM, 加 vinyl crackle) -> 对齐调性 -> 混音",
+    "stem_tool": "Demucs htdemucs (四轨)",
+    "mix_levels": {"vocal": "-6dB 加温暖低频", "lofi_drums": "-8dB 侧链压缩", "bass": "-10dB", "vinyl_pad": "-15dB"},
+    "master": {"target_lufs": -14, "true_peak": "-1dBTP", "platform": "Spotify"},
+    "deliverables": ["remix_lofi.wav (母带)", "stems/ (4轨存档)", "mix_session (工程)"]
+  },
+  "notes": "lo-fi 故意保留轻微失真与底噪,不要过度降噪毁掉氛围。"
+}

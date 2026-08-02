@@ -1,0 +1,12 @@
+{
+  "scenario": "为 SaaS 产品制定 4 季度路线图",
+  "input": { "product": "SaaS", "horizon": "4 季度" },
+  "output_summary": {
+    "rice_scored": true,
+    "per_quarter_focus": "3-5 项",
+    "buffer": "30%",
+    "tech_debt_budget": "20%",
+    "dependencies_marked": true,
+    "milestones": ["Q1基础稳定", "Q2智能化", "Q3生态", "Q4商业化"]
+  }
+}

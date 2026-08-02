@@ -1,0 +1,29 @@
+{
+  "input": "我是零基础，想系统入门政治哲学，求阅读路径。",
+  "output": {
+    "reader": "零基础；目的：系统入门政治哲学；需求类型：入门型(经典70%+当代30%)",
+    "stage1": {
+      "goal": "全景建立(1-2月)",
+      "books": [
+        {"title": "政治哲学导论", "author": "Jonathan Wolff", "difficulty": "★★", "type": "通识导论", "edition": "龚人译", "purpose": "建立学科全景"},
+        {"title": "当代政治哲学", "author": "Will Kymlicka", "difficulty": "★★★", "type": "当代综述", "edition": "刘莘译", "purpose": "了解流派争论"}
+      ]
+    },
+    "stage2": {
+      "goal": "经典精读(3-6月)",
+      "books": [
+        {"title": "理想国", "author": "柏拉图", "difficulty": "★★★", "type": "奠基之作", "edition": "郭斌和/张竹明译", "purpose": "正义与政体的源头"},
+        {"title": "社会契约论", "author": "卢梭", "difficulty": "★★★", "type": "里程碑", "edition": "何兆武译", "purpose": "人民主权论证"}
+      ]
+    },
+    "stage3": {
+      "goal": "当代专题",
+      "books": [
+        {"title": "正义论", "author": "罗尔斯", "difficulty": "★★★★", "type": "里程碑", "edition": "何怀宏等译", "purpose": "当代正义理论奠基"}
+      ]
+    },
+    "translation_notes": "《理想国》多译本，郭斌和本文学性强、王扬本学术注释详，可参照",
+    "disclaimer": "此为通行学界常见编排，可按个人兴趣调整顺序"
+  },
+  "notes": "锁定读者画像；阶段化路径含依赖；标注难度属性译本；经典/当代比例匹配入门阶段。"
+}

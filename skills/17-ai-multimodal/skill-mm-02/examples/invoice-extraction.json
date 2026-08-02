@@ -1,0 +1,15 @@
+{
+  "input": "一张手机拍摄的增值税普通发票照片（倾斜、有阴影），提取关键字段",
+  "pipeline": ["倾斜校正 deskew", "CLAHE 增强去噪", "PaddleOCR 提取全文", "GPT-4o 结构化提取", "关键字段置信度校验"],
+  "output": {
+    "invoice_number": "12345678",
+    "seller": {"name": "XX科技有限公司", "tax_id": "91110000XXXXXXX"},
+    "buyer": {"name": "YY公司", "tax_id": "91220000YYYYYYY"},
+    "total_amount": "1097.39",
+    "total_tax": "137.17",
+    "total": "1234.56",
+    "confidence": 0.96,
+    "needs_review": false
+  },
+  "notes": "倾斜校正后置信度从 0.78 提升到 0.96；税号位数校验通过"
+}

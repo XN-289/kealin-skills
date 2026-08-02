@@ -1,0 +1,11 @@
+{
+  "scenario": "为客服系统设计 AI 智能客服方案",
+  "input": { "goal": "提升客服效率 50%，降低人力 30%" },
+  "output_summary": {
+    "needs_ai_check": true,
+    "capability_honest": true,
+    "data_assessment": "需 10万+ 历史对话，冷启动方案已列",
+    "fallback": "低置信度转人工，高风险人工确认",
+    "metrics": { "accuracy": "基线 85%", "human_handoff_rate": "<20%" }
+  }
+}

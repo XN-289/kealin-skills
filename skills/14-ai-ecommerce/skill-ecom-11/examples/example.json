@@ -1,0 +1,12 @@
+{
+  "input": "保温杯要上架美国Amazon，帮我本地化。",
+  "output": {
+    "localization": "标题英译并按Amazon规则布局关键词；尺寸转英寸、容量转oz、价格USD",
+    "culture": "避免敏感符号；卖点突出BPA-free/food-grade等本地关注点",
+    "platform": "标题≤200字符，五点清晰，A+建议补场景图",
+    "compliance": "FDA相关材质声明、加州Prop 65标签等需专业核实",
+    "market": "美国保温杯市场规模待补来源",
+    "review": "建议母语审校"
+  },
+  "notes": "合规标需核实；市场数据待补；翻译提示审校。"
+}

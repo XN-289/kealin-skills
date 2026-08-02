@@ -1,0 +1,20 @@
+{
+  "input": "用 AI 给我的 Express 项目生成一个分页查询用户的接口，别编造 API。",
+  "output": {
+    "unit": "GET /api/users?page=1&size=20",
+    "context_fed": [
+      "@file src/db/client.ts",
+      "@file src/types/user.ts"
+    ],
+    "code_summary": "用 prisma.user.findMany + skip/take 分页，签名核实为真实 API",
+    "verification": {
+      "compile": "通过",
+      "test": "4 passed（含空页、越界页）"
+    },
+    "needs_human_review": [
+      "SQL 注入面：已用参数化（Prisma），仍建议人工确认",
+      "越权：确认是否需要管理员鉴权"
+    ]
+  },
+  "notes": "喂真实上下文避免幻觉；生成即验证；安全项标注人工确认。"
+}

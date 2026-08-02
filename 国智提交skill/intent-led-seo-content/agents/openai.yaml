@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO 内容 Brief"
+  short_description: "基于搜索意图生成可执行、可信的 SEO 内容方案"
+  default_prompt: "Use $intent-led-seo-content to create an SEO content brief for my target reader and keyword."

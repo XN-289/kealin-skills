@@ -1,0 +1,13 @@
+{
+  "scenario": "商品详情页加入购物车按钮颜色 A/B 测试",
+  "input": { "variable": "按钮灰→橙", "expected_lift": "点击率 +15%" },
+  "output_summary": {
+    "hypothesis_clear": true,
+    "primary_metric": "按钮点击率",
+    "guardrail": ["页面跳出率", "加购转化率"],
+    "power": { "alpha": 0.05, "beta_power": 0.8, "mde": "15%→5.75%" },
+    "sample_per_group": 23800,
+    "unit": "用户ID哈希",
+    "duration_days": 14
+  }
+}

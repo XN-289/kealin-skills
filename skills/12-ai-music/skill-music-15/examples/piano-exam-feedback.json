@@ -1,0 +1,10 @@
+{
+  "input": "钢琴考级学生练习一首曲子,要音准和节奏的详细反馈。",
+  "output": {
+    "assessment": {"pitch": {"avg_deviation_cents": 8, "out_of_tune_segments": ["小节7-8(偏高约20音分)"], "method": "CREPE"}, "rhythm": {"avg_error_ms": 42, "rush_segments": ["小节12抢拍约60ms"], "method": "madmom onset"}, "level": "考级严格容差"},
+    "report": "整体音准良好(平均8音分),小节7-8偏高需回调;节奏小节12轻微抢拍,建议跟节拍器慢练。",
+    "adaptive_plan": ["重点练小节7-8音准(慢速反复)", "小节12节奏用节拍器60bpm起步逐步加速", "其余段落维持,降频练习"],
+    "deliverables": ["assessment_report.md", "pitch_curve.png", "rhythm_timeline.png", "practice_plan.md"]
+  },
+  "notes": "考级用严格容差(±10音分/±30ms);反馈给数字+具体小节+改进方法,非笼统评价。"
+}

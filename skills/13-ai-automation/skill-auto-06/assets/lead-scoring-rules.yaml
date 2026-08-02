@@ -1,0 +1,18 @@
+# 线索评分规则配置（0-100分）
+demographic:
+  job_level: {c_level: 30, director: 20, manager: 12, staff: 5}   # 职位级别
+  company_size: {large_1000plus: 25, medium_100_1000: 18, small_10_100: 10, solo: 3}
+  industry_match: {target: 20, adjacent: 10, other: 0}
+behavioral:
+  website_visits: {10plus: 20, "3_9": 12, "1_2": 5, zero: 0}
+  content_downloads: {3plus: 25, "1_2": 12, zero: 0}
+  email_engagement: {open_and_click: 20, open_only: 8, none: 0}
+  demo_request: {yes: 30, no: 0}
+firmographic:
+  revenue_fit: {ideal: 25, acceptable: 15, below: 0}
+  tech_stack_match: {compatible: 20, partial: 10, incompatible: 0}
+classification:
+  hot: {min_score: 80, action: "立即跟进"}
+  warm: {min_score: 60, action: "优先跟进"}
+  cool: {min_score: 40, action: "持续培育"}
+  cold: {min_score: 0, action: "低优先级"}

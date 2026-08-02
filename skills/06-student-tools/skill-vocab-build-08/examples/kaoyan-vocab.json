@@ -1,0 +1,24 @@
+{
+  "input": "考研英语核心词，每天 30 分钟，用词根词缀法。",
+  "output": {
+    "daily_new": 20,
+    "words": [
+      {
+        "word": "accelerate",
+        "phonetic": "/əkˈseləreɪt/",
+        "meaning": "v. 加速",
+        "root": "ac 加强 + celer 快速 + ate",
+        "example": "policies to accelerate economic growth",
+        "confusable": "decelerate 减速"
+      }
+    ],
+    "schedule": {
+      "1d": "新词",
+      "3d": "新词",
+      "7d": "新词加扩展",
+      "14d": "难词回顾"
+    },
+    "method_basis": "间隔重复与主动回忆，均有记忆研究支持"
+  },
+  "notes": "单次新词控制在 20 个以内避免过载。"
+}

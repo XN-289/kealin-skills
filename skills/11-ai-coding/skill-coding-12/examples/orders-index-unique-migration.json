@@ -1,0 +1,24 @@
+{
+  "input": "orders 表按 user_id 查询很慢，还有个要给 phone 加唯一约束的迁移。",
+  "output": {
+    "index_strategy": "加 idx_orders_user_id(user_id)，服务 WHERE user_id 查询；EXPLAIN 确认从全表扫描变 index range scan",
+    "write_cost": "订单写入需多维护 1 个索引，写代价中等可接受",
+    "migration": {
+      "up": [
+        "ALTER TABLE users ADD COLUMN phone_new VARCHAR",
+        "UPDATE 分批回填 phone_new",
+        "校验无重复",
+        "ALTER 加 UNIQUE(phone_new)",
+        "切读写",
+        "DROP phone"
+      ],
+      "down": "每步对应回滚；保留旧列直到确认稳定",
+      "destructive": true
+    },
+    "needs_human_confirm": [
+      "加唯一约束前需确认存量重复数据如何处理",
+      "大表回填在低峰分批执行"
+    ]
+  },
+  "notes": "索引基于真实查询+EXPLAIN；破坏性迁移分步可回滚；人工确认窗口。"
+}

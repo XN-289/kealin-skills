@@ -1,0 +1,11 @@
+{
+  "scenario": "调研健身 App 用户流失原因",
+  "input": { "product": "健身 App", "question": "用户为什么不再打开" },
+  "output_summary": {
+    "method": "混合：访谈 8 人 + 问卷 200 份",
+    "screening": ["注册>30天", "近14天未活跃", "18-40岁"],
+    "interview_open_ended": true,
+    "sample_qualified": true,
+    "actionable_recommendations": true
+  }
+}

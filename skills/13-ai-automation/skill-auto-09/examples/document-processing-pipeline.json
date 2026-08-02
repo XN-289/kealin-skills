@@ -1,0 +1,26 @@
+{
+  "pipeline": "发票/合同批量处理",
+  "classify": {"step": "文档类型分类", "types": ["invoice", "contract", "receipt", "unknown"]},
+  "extract": {
+    "text": {"tool": "pdfplumber", "per_page": true},
+    "tables": {"tool": "camelot", "mode": "lattice", "note": "合并单元格/跨页表需人工校验"},
+    "ocr": {"tool": "PaddleOCR", "use_case": "扫描件/图片", "preprocess": ["去噪", "倾斜矫正"]}
+  },
+  "ai_extract": {
+    "model": "gpt-4o",
+    "fields": {"invoice": ["发票号", "金额", "税号", "日期", "商品明细"], "contract": ["甲乙方", "金额", "期限", "条款"]},
+    "output_format": "json_with_confidence",
+    "cost_estimate": ".01-0.03/页"
+  },
+  "validation": {
+    "critical_fields": {"金额": "数值范围校验", "税号": "格式校验"},
+    "cross_check": "金额=小计+税额"
+  },
+  "confidence_routing": {
+    "auto_process": ">0.85 直接入库",
+    "human_review": "0.70-0.85 进审核队列",
+    "failed": "<0.70 标记失败重处理"
+  },
+  "security": {"transit": "HTTPS加密", "storage": "AES-256", "temp_cleanup": "处理后清除", "access": "RBAC"},
+  "_notes": "分层处理按类型选策略；置信度管理平衡自动化与准确率；关键数据必须校验"
+}

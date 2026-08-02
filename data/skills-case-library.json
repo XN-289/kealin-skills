@@ -1,0 +1,209 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "created": "2026-07-09"
+  },
+  "categories": [
+    {
+      "id": "ai-engineering",
+      "name": "AI Engineering",
+      "totalStars": 85000,
+      "skills": [
+        {
+          "name": "Prompt Engineering",
+          "stars": 52000,
+          "repo": "dair-ai/Prompt-Engineering-Guide"
+        },
+        {
+          "name": "RAG",
+          "stars": 18000,
+          "repo": "langchain-ai/rag-from-scratch"
+        },
+        {
+          "name": "AI Agent",
+          "stars": 15000,
+          "repo": "anthropics/anthropic-cookbook"
+        },
+        {
+          "name": "MCP Server",
+          "stars": 12000,
+          "repo": "modelcontextprotocol/servers"
+        },
+        {
+          "name": "Prompt Security",
+          "stars": 8500,
+          "repo": "guardrails-ai/guardrails"
+        }
+      ]
+    },
+    {
+      "id": "product-design",
+      "name": "Product Design",
+      "totalStars": 35000,
+      "skills": [
+        {
+          "name": "PRD",
+          "stars": 8000,
+          "repo": "opulo-inc/prd-template"
+        },
+        {
+          "name": "Competitor Analysis",
+          "stars": 7500,
+          "repo": "dend/awesome-product-management"
+        },
+        {
+          "name": "User Research",
+          "stars": 6500,
+          "repo": "nngroup/articles"
+        },
+        {
+          "name": "Roadmap",
+          "stars": 5000,
+          "repo": "foldingtext/roadmap-template"
+        }
+      ]
+    },
+    {
+      "id": "content-media",
+      "name": "Content Media",
+      "totalStars": 28000,
+      "skills": [
+        {
+          "name": "Short Video Script",
+          "stars": 6500,
+          "repo": "cporter202/automate-faceless-content"
+        },
+        {
+          "name": "Xiaohongshu",
+          "stars": 5500,
+          "repo": "BetaStreetOmnis/xhs_ai_publisher"
+        },
+        {
+          "name": "WeChat Article",
+          "stars": 4800,
+          "repo": "wechatsync/article-templates"
+        },
+        {
+          "name": "SEO Content",
+          "stars": 4200,
+          "repo": "ahrefs/seo-wordpress"
+        }
+      ]
+    },
+    {
+      "id": "dev-tools",
+      "name": "Dev Tools",
+      "totalStars": 45000,
+      "skills": [
+        {
+          "name": "Code Review",
+          "stars": 15000,
+          "repo": "anthropics/claude-code"
+        },
+        {
+          "name": "Unit Test Gen",
+          "stars": 8500,
+          "repo": "codium-ai/cover-agent"
+        },
+        {
+          "name": "API Docs",
+          "stars": 25000,
+          "repo": "swagger-api/swagger-ui"
+        },
+        {
+          "name": "Git Convention",
+          "stars": 16000,
+          "repo": "commitizen/cz-cli"
+        }
+      ]
+    },
+    {
+      "id": "data-science",
+      "name": "Data Science",
+      "totalStars": 38000,
+      "skills": [
+        {
+          "name": "Data Cleaning",
+          "stars": 42000,
+          "repo": "pandas-dev/pandas"
+        },
+        {
+          "name": "Data Visualization",
+          "stars": 16000,
+          "repo": "plotly/plotly.py"
+        },
+        {
+          "name": "ML Modeling",
+          "stars": 60000,
+          "repo": "scikit-learn/scikit-learn"
+        },
+        {
+          "name": "Data Report",
+          "stars": 4500,
+          "repo": "nbdev/nbdev"
+        }
+      ]
+    },
+    {
+      "id": "devops",
+      "name": "DevOps",
+      "totalStars": 42000,
+      "skills": [
+        {
+          "name": "Docker",
+          "stars": 8000,
+          "repo": "docker/docker-ce"
+        },
+        {
+          "name": "CI/CD",
+          "stars": 9500,
+          "repo": "actions/starter-workflows"
+        },
+        {
+          "name": "Kubernetes",
+          "stars": 27000,
+          "repo": "helm/helm"
+        },
+        {
+          "name": "Monitoring",
+          "stars": 55000,
+          "repo": "prometheus/prometheus"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "totalStars": 25000,
+      "skills": [
+        {
+          "name": "Security Scan",
+          "stars": 23000,
+          "repo": "aquasecurity/trivy"
+        },
+        {
+          "name": "Code Audit",
+          "stars": 10000,
+          "repo": "semgrep/semgrep"
+        }
+      ]
+    },
+    {
+      "id": "career",
+      "name": "Career",
+      "totalStars": 18000,
+      "skills": [
+        {
+          "name": "Resume",
+          "stars": 20000,
+          "repo": "posquit0/Awesome-CV"
+        },
+        {
+          "name": "Interview",
+          "stars": 60000,
+          "repo": "kdn251/interviews"
+        }
+      ]
+    }
+  ]
+}

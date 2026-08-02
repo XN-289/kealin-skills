@@ -1,123 +1,89 @@
-# 全局统一规范
+# 全局统一规范 v2.0
 
-## 一、通用输出格式约束
-
-### 1.1 Markdown规范
-- 使用标准GitHub Flavored Markdown (GFM)
-- 标题层级：`#` → `##` → `###` → `####`，禁止跳级
-- 代码块使用三反引号包裹，标注语言类型
-- 表格使用 `|` 分隔，对齐方式统一
-- 列表项统一使用 `-` 无序列表或 `1.` 有序列表
-
-### 1.2 内容结构规范
-- 每项技能必须包含9大固定字段（详见SKILL-TEMPLATE.md）
-- 字段顺序不可调换，字段名称不可修改
-- 示例部分必须包含完整的输入→输出对照
-
-### 1.3 语言风格
-- 专业严谨，无口语化表达
-- 轻量化易阅读，拒绝冗余修饰
-- 术语首次出现时附带简要解释
-
-## 二、通用约束规则
-
-### 2.1 技能原子化原则
-- 一个Skill只解决单一垂直任务
-- 禁止一个技能包含多类无关功能
-- 技能间可组合但不强制串联
-
-### 2.2 输入容错机制
-每个技能必须内置以下容错逻辑：
-- **输入缺失**：识别缺失字段，主动询问补充
-- **需求模糊**：提供多个解读方向供用户选择
-- **参数错误**：指出错误原因，给出修正建议
-
-### 2.3 输出质量标准
-- 数据类输出必须标注来源和时间
-- 建议类输出必须说明适用条件和局限性
-- 模板类输出必须附带使用说明
-
-### 2.4 禁止行为清单
-- 禁止生成虚假数据或未经验证的信息
-- 禁止在无明确授权下访问外部API
-- 禁止输出涉及个人隐私的内容
-- 禁止绕过用户设置的安全约束
-
-## 三、开源调研参考库汇总
-
-### 3.1 AI工程类参考仓库
-
-| 仓库 | 描述 | 参考价值 |
-|------|------|----------|
-| anthropics/skills | Claude官方标准Skill规范 | YAML frontmatter格式、技能元数据规范 |
-| ComposioHQ/awesome-claude-skills | 全领域技能合集导航 | 技能分类体系、命名规范 |
-| vercel-labs/agent-skills | 产品/前端/AI产品类工业级方案 | Agent技能架构设计 |
-| obra/superpowers | 通用生产力原子技能 | 原子化技能设计模式 |
-| everything-claude-code | 编程、RAG、Agent工程大规模技能库 | 大规模技能组织结构 |
-| dair-ai/Prompt-Engineering-Guide | 提示词工程指南 | Prompt设计最佳实践 |
-| langchain-ai/rag-from-scratch | RAG从零实现 | RAG架构最佳实践 |
-| run-llama/llama_index | LlamaIndex检索框架 | 检索增强生成模式 |
-| chroma-core/chroma | 向量数据库 | Embedding存储与检索 |
-| brexhq/prompt-engineering | 企业级Prompt工程 | 工业级提示词规范 |
-
-### 3.2 内容创作类参考仓库
-
-| 仓库 | 描述 | 参考价值 |
-|------|------|----------|
-| f/awesome-chatgpt-prompts | ChatGPT提示词合集 | Prompt模板格式、分类方式 |
-| yigitkonuk/instagram-caption-generator | Instagram文案生成 | 社交媒体内容模板 |
-| 各平台内容创作Prompt库 | 多平台内容模板 | 平台特性适配方案 |
-
-### 3.3 经济学类参考仓库
-
-| 仓库 | 描述 | 参考价值 |
-|------|------|----------|
-| akshare/akshare | 金融数据接口 | 经济数据获取与处理 |
-| tushare | 金融数据平台 | A股数据标准格式 |
-| yfinance | Yahoo财经数据 | 国际金融数据接口 |
-| fredapi | 美联储经济数据 | 宏观经济指标获取 |
-
-### 3.4 健身健康类参考仓库
-
-| 仓库 | 描述 | 参考价值 |
-|------|------|----------|
-| wger-project/wger | 健身管理 | 训练计划数据结构 |
-| openfoodfacts | 食品营养数据库 | 营养数据标准格式 |
-| myfitnesspal-api | 健身追踪API | 健康数据追踪模式 |
-
-### 3.5 通用生产力类参考仓库
-
-| 仓库 | 描述 | 参考价值 |
-|------|------|----------|
-| obra/superpowers | 通用生产力技能 | 原子化技能设计 |
-| ComposioHQ/awesome-claude-skills | 技能合集 | 技能组织与分类 |
-
-## 四、技能质量检查清单
-
-每项技能发布前，必须通过以下检查：
-
-- [ ] 编号全局唯一，格式正确
-- [ ] 中文名称 + 英文标识完整
-- [ ] 触发关键词3-8个，覆盖核心场景
-- [ ] 适用场景清晰界定使用边界
-- [ ] 核心执行逻辑分步拆解，可执行
-- [ ] 领域最佳实践包含GitHub调研结论
-- [ ] 标准输出格式固定排版
-- [ ] 输入输出示例完整对照
-- [ ] 约束与限制明确列出
-- [ ] 容错机制覆盖三种异常场景
-
-## 五、版本管理规范
-
-### 5.1 版本号规则
-- 主版本号.次版本号.修订号（如1.0.0）
-- 主版本：技能体系重大调整
-- 次版本：新增技能或领域
-- 修订号：技能内容优化修正
-
-### 5.2 变更日志
-每次更新必须在README.md中记录变更内容。
+> 本规范基于 [Agent Skills 官方规范](https://agentskills.io/specification) 与 Anthropic skills 实践制定。
+> 详细的技能包结构标准见 [`docs/SKILL-PACKAGE-SPEC.md`](docs/SKILL-PACKAGE-SPEC.md)。
 
 ---
 
-*本规范基于GitHub开源社区调研制定，参考了anthropics/skills、ComposioHQ/awesome-claude-skills等权威仓库的最佳实践。*
+## 一、技能包结构（v2）
+
+每个技能是一个**自包含的包**，目录内至少含 `SKILL.md`：
+
+```
+skill-name/
+├── SKILL.md          # 必需：YAML frontmatter + 指令正文
+├── examples/         # 推荐：真实输入输出样例
+├── assets/           # 可选：可复用模板、配置
+├── scripts/          # 可选：可执行脚本（校验/生成）
+└── references/       # 可选：深度参考资料
+```
+
+### SKILL.md 必须含 YAML frontmatter
+
+```yaml
+---
+name: skill-name           # 必需，小写 kebab-case，≤64 字符
+description: 做什么+何时用+边界  # 必需，≤1024 字符，agent 据此自动触发
+license: MIT
+metadata:
+  domain: 01-ai-engineering
+  skill_id: "01-01"
+  version: "2.0"
+---
+```
+
+`description` 是 agent 自动路由的核心依据——必须写清「做什么」「何时用」「不适用边界」，并包含触发关键词。
+
+---
+
+## 二、内容原则
+
+### 2.1 加什么、删什么
+- **加** agent 不靠这个 skill 就会做错的内容：领域约定、踩坑、非显而易见的边界、特定工具/API。
+- **删** agent 本来就知道的常识（什么是 PDF、HTTP 怎么工作）。
+- 每段都问：「没有这段 agent 会做错吗？」会则留，不会则删。
+
+### 2.2 务实优先，反对八股
+- 章节按技能性质增减，不强制固定模板。
+- 示例 > 描述：关键格式优先用 Few-shot 示例示范，而非散文描述。
+- 模板 > 描述：输出格式用模板给出，比散文可靠。
+
+### 2.3 安全与诚实（跨领域红线）
+- **不编造**数据、案例、API、法条、资质。
+- **标注时效**：价格、法规、平台规则要注明核实日期。
+- **专业边界**：法律/医疗/心理/财务类必须声明「不替代专业人士」并建议转介。
+- **区分事实与观点**：尤其人文社科、商业分析。
+
+---
+
+## 三、质量检查清单
+
+发布前必须通过（自动化校验脚本：`python scripts/validate_skills.py`）：
+
+- [ ] frontmatter 含 `name` 和 `description`（≤1024 字符，含做什么+何时用+边界）
+- [ ] description 覆盖核心触发关键词与场景
+- [ ] 正文聚焦领域知识与踩坑，无空泛套话
+- [ ] 至少 1 个 examples/ 真实样例
+- [ ] 有可执行的输出模板或验收标准
+- [ ] 高频踩坑点来自真实经验
+- [ ] UTF-8 无 BOM 编码
+
+---
+
+## 四、组合与嵌套
+
+- 每个领域根目录的 `README.md` 提供领域目标、技能清单表、组合链路。
+- 顶层 `catalog.md` 提供全库总览与跨领域组合建议。
+- 技能间通过 `description` 互相引用（如「不用于 X，见 skill-y」）。
+
+---
+
+## 五、版本管理
+
+- 主版本.次版本.修订号（如 2.0.0）
+- v2.0：全库迁移到 Agent Skills 规范（frontmatter + 包结构）
+- 变更记录在 `README.md` 更新日志
+
+---
+
+*参考：https://agentskills.io/specification · https://agentskills.io/skill-creation/best-practices · https://github.com/anthropics/skills*

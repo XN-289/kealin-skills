@@ -1,0 +1,11 @@
+{
+  "input": "把一段绿幕人物讲解视频抠像后合成到虚拟办公室背景。",
+  "output": {
+    "task": "绿幕抠像 + 合成",
+    "keying": {"method": "HSV色度键 + Robust Video Matting", "notes": "处理毛发与半透明边缘，形态学平滑"},
+    "composition": {"background": "虚拟办公室", "matching": "统一光照方向(左上)、色温(暖白)、透视与人物比例"},
+    "refinement": "边缘与溢色人工精修收尾",
+    "notes": "抠像质量依赖前期绿幕规范；合成需光照色温匹配。"
+  },
+  "notes": "抠像+合成分两步；光照色温匹配是合成真实感关键。"
+}

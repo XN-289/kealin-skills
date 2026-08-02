@@ -1,0 +1,22 @@
+{
+  "input": "上线 AI 客服 Agent，需定义退款/投诉/账户操作的自主决策权限",
+  "analysis": {
+    "operations": ["回答产品咨询", "退款小额", "退款大额", "账户封禁", "升级主管"],
+    "risk_assessment": {"咨询": "low", "退款小额": "low", "退款大额": "high", "封禁": "critical", "升级": "low"}
+  },
+  "output": {
+    "decision_boundaries": {
+      "回答产品咨询": {"autonomy_level": 4, "rationale": "低风险标准化信息"},
+      "退款小额(小于100)": {"autonomy_level": 3, "rationale": "低金额事后抽查"},
+      "退款大额(大于500)": {"autonomy_level": 1, "rationale": "中等金额需主管审批"},
+      "账户封禁": {"autonomy_level": 0, "rationale": "高风险不可逆必须人工决策"},
+      "升级至主管": {"autonomy_level": 4, "rationale": "信息转交无决策风险"}
+    },
+    "escalation_rules": [
+      {"condition": "用户连续3次不满", "action": "自动转人工"},
+      {"condition": "涉法律合规", "action": "转合规团队"},
+      {"condition": "AI置信度小于0.7", "action": "请求人工确认"}
+    ],
+    "override_mechanism": "人工客服可随时接管，AI进入辅助模式"
+  }
+}

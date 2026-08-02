@@ -1,0 +1,30 @@
+{
+  "classification": {
+    "method": "AI + 规则增强",
+    "model": "gpt-4o-mini",
+    "temperature": 0.1,
+    "fallback": {"on_ai_fail": "降级为other类别, confidence=0.5"}
+  },
+  "auto_reply": {
+    "enabled_categories": ["sales_inquiry", "support_request", "newsletter"],
+    "disabled_categories": ["complaint", "urgent"],
+    "max_length": 300,
+    "human_review": "complaint/urgent转人工"
+  },
+  "sequences": {
+    "welcome": {"emails": 5, "trigger": "注册", "exit": "回复/转化"},
+    "nurture": {"emails": 7, "trigger": "下载内容", "exit": "回复/转化"},
+    "win_back": {"emails": 3, "trigger": "流失", "exit": "回复/重新激活"},
+    "send_rule": {"best_time": "上午9-11点按收件人时区", "exit_conditions": ["回复","退订","转化"]}
+  },
+  "compliance": {
+    "auth": ["SPF", "DKIM", "DMARC"],
+    "unsubscribe": "一键退订+偏好中心",
+    "standards": ["CAN-SPAM", "GDPR", "个人信息保护法"]
+  },
+  "monitoring": {
+    "metrics": ["delivery_rate", "open_rate", "click_rate", "conversion_rate", "bounce_rate", "unsubscribe_rate"],
+    "alerts": {"bounce_rate": ">5%暂停发送", "complaint_rate": ">0.1%暂停并排查"}
+  },
+  "_notes": "AI+规则双保险分类；投诉紧急不自动回复；三项认证保送达；时区化发送"
+}

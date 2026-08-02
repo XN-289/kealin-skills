@@ -1,173 +1,77 @@
-# AI Agent架构设计
+---
+name: agent-architecture-design
+description: 设计 AI Agent（智能体）的整体架构：规划、记忆、工具调用、反思循环。当用户要设计 Agent / 智能体 / 多智能体系统，或提到 ReAct / Planning / Tool Use / 自主决策 / 多 Agent 协作时使用。覆盖单 Agent 架构与多 Agent 编排。不用于具体工具实现（见 agent-tool-orchestration）或纯 Prompt 设计（见 prompt-engineering-foundation）。
+license: MIT
+metadata:
+  domain: 01-ai-engineering
+  skill_id: "01-04"
+  version: "2.0"
+  author: kealin
+---
 
-## 全局唯一编号
-`01-04`
+# AI Agent 架构设计
 
-## 技能中文名称
-AI Agent架构设计
+目标是设计一个能"自主规划 + 调用工具 + 根据反馈调整"的智能体，而不是一个被 Prompt 钉死的单轮问答。
 
-## 英文标识
-agent-design-04
+## 核心约束
 
-## 触发关键词
-Agent、架构设计、智能体、ReAct、Planning、Tool Use、多智能体
-
-## 适用场景
-- 需要设计自主完成复杂任务的AI智能体系统
-- 构建具备规划、执行、反思能力的Agent架构
-- 设计多Agent协作系统（Multi-Agent）
-- 将LLM与外部工具、记忆系统集成
-
-### 不适用场景
-- 超出本技能专业领域范围的任务
-- 需要实时数据或外部API访问的场景
-- 涉及个人隐私或敏感信息的处理
+1. **能不用 Agent 就不用。** 单轮 LLM 调用或固定 Pipeline 能解决的，别上 Agent；Agent 的不确定性（走错路、死循环）是真实成本。
+2. **工具是 Agent 的手，规划是 Agent 的脑。** 工具描述写不清楚，Agent 永远用不对；规划没有终止条件，Agent 会无限徘徊。
+3. **必须有反思与终止。** 每步要有"是否达成目标"的判断，否则容易死循环或空转。
+4. **多 Agent 谨慎。** 多 Agent 协作的通信成本和失控风险远高于单 Agent，除非有明确分工理由。
 
 ## 执行步骤
-### 第一步：任务分解与规划
-使用ReAct（Reasoning + Acting）模式，将复杂任务分解为可执行的子任务序列。参考 [LangGraph](https://github.com/langchain-ai/langgraph) 的图状态机设计。
 
-### 第二步：工具注册与编排
-定义Agent可调用的工具集（搜索、计算、API调用等），使用Function Calling或MCP协议注册工具。参考 [Composio](https://github.com/ComposioHQ/composio) 的工具集成方案。
+### 1. 判断是否需要 Agent
+判断标准：任务是否需要动态决策（下一步做什么依赖上一步结果）？工具组合是否无法预先确定？都是 → Agent；否则用 Pipeline。
 
-### 第三步：记忆系统设计
-- 短期记忆：对话上下文窗口（Token限制内）
-- 长期记忆：向量数据库存储历史交互（Chroma/Redis）
-- 工作记忆：当前任务的中间状态
+### 2. 定义能力边界
+- Agent 能做什么、不能做什么（明确禁止域）。
+- 成功与失败的判定标准。
 
-### 第四步：执行循环设计
-实现 Observe → Think → Act → Observe 循环，设置最大迭代次数和终止条件。
+### 3. 设计工具集（见 agent-tool-orchestration 技能）
+- 每个工具有清晰的 name、description、input/output schema。
+- 工具数量控制在 Agent 能理解的范围内（通常 < 20，多了用分层/检索）。
 
-### 第五步：错误恢复与兜底
-设计重试机制、回退策略、人类介入（Human-in-the-loop）触发条件。
+### 4. 设计控制循环
+- ReAct 模式：思考 → 行动 → 观察 → 再思考。
+- 设最大步数、最大 token、超时等硬约束防止失控。
+- 设计错误恢复：工具失败时 Agent 如何处理。
 
-## 最佳实践
-> 参考仓库：langchain-ai/langgraph (107k⭐)、ComposioHQ/composio (15k⭐)、microsoft/autogen (40k⭐)
+### 5. 多 Agent 编排（如需要）
+- 明确每个 Agent 的职责、通信协议、共享状态。
+- 优先用 supervisor-worker 模式，少用对等网状。
 
-### 行业标准流程
-1. 选择Agent模式：ReAct / Plan-and-Execute / Reflexion
-2. 定义工具集：每个工具需有明确的描述和参数Schema
-3. 设计状态机：使用图结构管理Agent的状态转换
-4. 实现记忆：短期（上下文）+ 长期（向量DB）+ 工作（任务状态）
-5. 设置护栏：最大迭代次数、Token预算、安全过滤
+## 高频踩坑点
 
-### 产出规范
-- Agent架构图必须包含：LLM核心、工具层、记忆层、状态管理层
-- 每个工具需有JSON Schema定义输入输出
-- 必须有终止条件和错误处理逻辑
-- 记录完整的执行轨迹（Trace）用于调试
-
-### GitHub参考仓库
-| 仓库 | 星数 | 参考内容 |
-|------|------|----------|
-| `microsoft/autogen` | — | 微软多Agent框架，支持Agent间对话协作和任务编排 |
-| `crewAIInc/crewAI` | — | 多Agent协作框架，提供角色定义和任务分配机制 |
-
-### 高频踩坑点
 | 问题 | 原因 | 解决方案 |
 |------|------|----------|
-| Agent死循环 | 终止条件不明确 | 设置max_iterations和Token预算上限 |
-| 工具调用失败 | 参数格式错误 | 使用严格的JSON Schema校验 |
-| 上下文溢出 | 对话历史过长 | 实现滑动窗口或摘要压缩 |
-| 规划质量差 | 任务分解粒度不当 | 使用Plan-and-Execute模式先规划再执行 |
+| Agent 反复调用同一工具 | 缺乏进度感知或终止判断 | 在状态里记录已做步骤，每步判断是否完成 |
+| 工具用错参数 | 工具描述/schema 不清 | 写清 description + JSON schema + few-shot |
+| 死循环烧钱 | 没设最大步数 | 硬性 max_steps / max_tokens / timeout |
+| 多 Agent 互相扯皮 | 职责重叠或通信协议模糊 | 严格切分职责，supervisor 统筹 |
 
-### 社区通用方案
-- **LangGraph**：图状态机实现Agent工作流，支持条件分支和循环
-- **AutoGen**：微软多Agent框架，支持Agent间对话协作
-- **Composio**：工具集成平台，提供150+预置工具连接器
+## 输出格式
 
-## 标准输出格式
-```markdown
-# Agent架构设计文档
-
-## 1. 任务定义
-[Agent需要完成的核心任务]
-
-## 2. 架构选型
-- 模式：[ReAct / Plan-and-Execute / Multi-Agent]
-- LLM：[模型选择]
-- 框架：[LangGraph / AutoGen / 自研]
-
-## 3. 工具集
-| 工具名 | 功能 | 输入 | 输出 |
-|--------|------|------|------|
-| [tool] | [功能] | [参数] | [结果] |
-
-## 4. 记忆系统
-- 短期：[上下文窗口大小]
-- 长期：[向量DB类型]
-- 工作：[状态存储方式]
-
-## 5. 执行流程
-[状态机图或流程描述]
-
-## 6. 护栏与终止条件
-- 最大迭代：[N]次
-- Token预算：[N]k
-- 安全过滤：[规则]
+```yaml
+agent:
+  goal: <一句话目标>
+  boundaries: [<禁止域>]
+  tools: [<引用工具集>]
+  loop: react  # react / plan-execute / reflexion
+  control:
+    max_steps: 15
+    max_tokens_per_step: 2000
+    timeout: 120s
+  termination: <达成条件>
+multi_agent:  # 如有
+  topology: supervisor-worker
+  roles: [...]
 ```
 
-## 输入输出示例
+## 验收清单
 
-### 用户输入
-设计一个能自动调研GitHub仓库并生成技术报告的Agent
-
-### AI标准回复
-```markdown
-# Agent架构设计文档
-
-## 1. 任务定义
-自动调研指定GitHub仓库，分析代码质量、Star趋势、社区活跃度，生成技术评估报告。
-
-## 2. 架构选型
-- 模式：Plan-and-Execute（先规划调研步骤，再逐步执行）
-- LLM：Claude Sonnet（性价比最优）
-- 框架：LangGraph（图状态机）
-
-## 3. 工具集
-| 工具名 | 功能 | 输入 | 输出 |
-|--------|------|------|------|
-| github_api | 查询仓库信息 | owner/repo | JSON数据 |
-| web_search | 搜索相关资料 | query | 搜索结果 |
-| code_analyzer | 分析代码结构 | repo_path | 分析报告 |
-| report_writer | 生成报告 | data | Markdown报告 |
-
-## 4. 记忆系统
-- 短期：当前调研上下文（8k tokens）
-- 长期：历史调研结果（Chroma向量DB）
-- 工作：当前仓库的中间分析数据
-
-## 5. 执行流程
-Plan阶段 → 搜索仓库信息 → 分析代码 → 分析社区 → 生成报告 → 人类审核
-
-## 6. 护栏与终止条件
-- 最大迭代：10次
-- Token预算：50k
-- 每步结果需人类确认后继续
-```
-
-## 约束与限制
-
-### 禁止行为
-- 禁止设计无终止条件的Agent循环
-- 禁止在Agent中硬编码API密钥
-- 禁止跳过安全过滤直接执行工具调用
-- 禁止忽略Agent执行轨迹的日志记录
-
-### 边界条件
-- 仅处理本技能定义范围内的任务
-- 输出基于通用知识，不替代专业咨询
-- 复杂任务建议拆分执行
-
-### 容错机制
-#### 输入缺失处理
-当检测到关键信息缺失时：
-→ 主动询问："请补充以下信息：[缺失字段]，例如：[示例]"
-
-#### 需求模糊处理
-当需求表述模糊时：
-→ 提供选项："您的需求可能指以下哪种情况？1. [选项1] 2. [选项2] 3. [选项3]"
-
-#### 参数错误处理
-当参数格式错误时：
-→ 指出问题："[参数]格式不正确，正确格式为：[格式说明]"
+- [ ] 已论证"必须用 Agent"而非 Pipeline
+- [ ] 工具集描述清晰且数量合理
+- [ ] 有最大步数/超时等硬约束
+- [ ] 有明确的终止与失败判定

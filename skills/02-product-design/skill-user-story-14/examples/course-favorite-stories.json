@@ -1,0 +1,12 @@
+{
+  "scenario": "为课程收藏功能编写用户故事",
+  "input": { "feature": "课程收藏" },
+  "output_summary": {
+    "format": "作为学员，我想要[功能]，以便[价值]",
+    "invest_checked": true,
+    "acceptance_given_when_then": true,
+    "points_fibonacci": true,
+    "priority_moscow": ["Must", "Should", "Could"],
+    "no_tech_tasks_mixed": true
+  }
+}

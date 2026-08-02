@@ -1,0 +1,17 @@
+{
+  "input": "把一段中文合同的违约责任条款译成英文,涉及中国大陆法与普通法的概念对应。",
+  "terminology": [
+    {
+      "source": "违约金",
+      "target": "liquidated damages",
+      "note": "中国法违约金兼具赔偿与惩罚,普通法下严格区分,概念非完全对应"
+    },
+    {
+      "source": "不可抗力",
+      "target": "force majeure",
+      "note": "认定标准各法域有别"
+    }
+  ],
+  "translation_note": "关键条款保留中英对照;不确定处标待专业审定",
+  "disclaimer": "草稿,签署文本须持证法律译者与律师审定。"
+}

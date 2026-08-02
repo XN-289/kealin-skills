@@ -1,0 +1,31 @@
+{
+  "name": "产品手册知识库",
+  "indexing_technique": "high_quality",
+  "process_rule": {
+    "mode": "automatic",
+    "rules": {
+      "pre_processing_rules": [
+        {"id": "remove_extra_spaces", "enabled": true},
+        {"id": "remove_urls_emails", "enabled": false}
+      ],
+      "segmentation": {
+        "separator": "\n",
+        "max_tokens": 500,
+        "chunk_overlap": 50
+      }
+    }
+  },
+  "embedding_model": {
+    "provider": "openai",
+    "model": "text-embedding-3-small"
+  },
+  "retrieval_model": {
+    "search_method": "hybrid_search",
+    "reranking_enable": true,
+    "reranking_model": {"provider": "cohere", "model": "rerank-multilingual-v3.0"},
+    "top_k": 5,
+    "score_threshold_enabled": true,
+    "score_threshold": 0.5
+  },
+  "_notes": "separator用换行保持段落完整；hybrid_search=语义+关键词；非英文知识库用多语言embedding和reranking模型"
+}

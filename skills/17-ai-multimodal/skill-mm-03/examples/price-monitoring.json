@@ -1,0 +1,20 @@
+{
+  "input": "监控3个竞品网站的 iPhone 16 Pro 价格，价格变动超过5%则告警",
+  "execution_flow": [
+    "打开网站A -> 搜索 -> 提取价格",
+    "打开网站B -> 搜索 -> 提取价格",
+    "打开网站C -> 搜索 -> 提取价格",
+    "汇总对比，写入历史趋势，超阈值触发告警"
+  ],
+  "output": {
+    "product": "iPhone 16 Pro 256G",
+    "prices": [
+      {"site": "京东", "price": 8999, "change_pct": 0},
+      {"site": "天猫", "price": 8899, "change_pct": -1.1},
+      {"site": "拼多多", "price": 8499, "change_pct": -5.6}
+    ],
+    "alerts": [{"site": "拼多多", "reason": "降幅5.6%超阈值", "severity": "info"}],
+    "cost": {"llm_calls": 9, "estimated_usd": 0.12}
+  },
+  "notes": "登录态用 storage_state 复用；提取后落库供趋势分析"
+}

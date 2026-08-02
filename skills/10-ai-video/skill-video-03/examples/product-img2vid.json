@@ -1,0 +1,14 @@
+{
+  "input": "把一张电商产品图（运动鞋，1024x1024 PNG）转成 5 秒展示视频，要最大保留原图，轻微展示动效。",
+  "output": {
+    "strategy": "preserve_original",
+    "preprocess": "pad 到 1280x720，黑边居中；锐度×1.2，对比度×1.1",
+    "tool": "Kling",
+    "params": {"image_weight": 0.85, "motion_strength": "low", "creativity": 0.2},
+    "camera": "slow zoom in on the product, subtle rotation",
+    "prompt": "A pair of running shoes on a clean studio background, Camera: slow zoom in with subtle rotation, soft studio lighting, product photography style, 4K, highly detailed.",
+    "negative": "blurry, deformed, extra laces, watermark, text, low quality",
+    "expected": "产品主体高度保真，仅轻微缩放旋转展示，不变形。"
+  },
+  "notes": "高 image_weight 保真；运动幅度 low 避免鞋体变形。"
+}

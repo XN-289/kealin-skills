@@ -1,0 +1,22 @@
+{
+  "model": "RBAC + ABAC",
+  "default_roles": {
+    "viewer": {"desc": "只读用户", "permissions": ["workflow:read", "data:masked_read", "ai_model:read"]},
+    "operator": {"desc": "操作员", "permissions": ["workflow:read", "workflow:execute", "data:read", "ai_model:use"]},
+    "developer": {"desc": "开发者", "permissions": ["workflow:read", "workflow:write", "workflow:execute", "data:read", "data:write", "ai_model:manage"]},
+    "admin": {"desc": "管理员", "permissions": "all"}
+  },
+  "abac_policies": [
+    {"name": "工作时间限制", "effect": "deny", "resource": "workflow:execute", "condition": "time NOT IN 09:00-18:00"},
+    {"name": "IP白名单", "effect": "deny", "resource": "admin:*", "condition": "ip NOT IN whitelist"},
+    {"name": "敏感数据按分级", "effect": "deny", "resource": "data:read", "condition": "data_level=机密 AND role=viewer"}
+  ],
+  "ai_security": {
+    "prompt_injection": {"tool": "NeMo Guardrails", "action": "检测+拦截"},
+    "output_validation": {"tool": "Guardrails AI", "action": "输出格式/内容验证"},
+    "tool_call_authz": "工具调用按角色限制，防越权",
+    "pii_masking": {"tool": "Presidio", "action": "检测PII并脱敏"}
+  },
+  "secrets": {"tool": "HashiCorp Vault", "rotation": "自动轮换", "leak_scan": "gitleaks"},
+  "_notes": "最小权限原则；ABAC覆盖RBAC不足；AI层防注入+输出过滤+工具权限；密钥Vault管理"
+}

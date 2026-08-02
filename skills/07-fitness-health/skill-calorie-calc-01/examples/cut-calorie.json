@@ -1,0 +1,21 @@
+{
+  "input": "男，28岁，178cm，82kg，久坐上班族想减脂，每周练3次力量。",
+  "output": {
+    "disclaimer": "公式估算仅供参考，不替代营养师或医师方案；有代谢疾病须遵医嘱。",
+    "bmr_mifflin": 1797.5,
+    "activity_factor": 1.375,
+    "tdee": 2472,
+    "goal": "减脂，缺口 400 kcal",
+    "target_kcal": 2072,
+    "macros": {
+      "protein_g": 164,
+      "protein_kcal": 656,
+      "fat_g": 82,
+      "fat_kcal": 738,
+      "carb_g_balance": "剩余热量"
+    },
+    "safety_floor": "男性一般不低于 1500 kcal/天",
+    "adjust": "执行 2-3 周按 7 日均值体重微调 ±100-200 kcal"
+  },
+  "notes": "蛋白质 2g/kg 优先；缺口温和避免反弹。"
+}

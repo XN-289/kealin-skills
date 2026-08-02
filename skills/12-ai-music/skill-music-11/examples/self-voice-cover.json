@@ -1,0 +1,10 @@
+{
+  "input": "我有一首自己原唱的歌,想把人声换成我训练的另一个自有声线模型(RVC),做成翻唱版。",
+  "output": {
+    "compliance": {"target_voice_source": "用户自有声线模型(合法)", "original_song_copyright": "用户原唱自有", "verdict": "合规"},
+    "workflow": ["Demucs 分轨取 original_vocals.wav + instrumental.wav", "检查人声轨干净度", "RVC 推理(pitch 0, rmvpe f0)", "转换后试听调 pitch/特征保留", "converted_vocals + instrumental 混音", "响度归一 -14 LUFS"],
+    "params": {"tool": "RVC v2", "model": "user_own_voice.pth", "pitch": 0, "f0_method": "rmvpe", "feature_retention": 0.5},
+    "deliverables": ["original_vocals.wav", "converted_vocals.wav", "instrumental.wav", "cover_final.wav"]
+  },
+  "notes": "自有声线+自有原曲=无版权风险;若换成名歌声线公开发布则违规。"
+}

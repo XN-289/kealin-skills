@@ -1,0 +1,12 @@
+{
+  "scenario": "调研中国在线教育行业",
+  "input": { "industry": "中国在线教育" },
+  "output_summary": {
+    "data_sourced_timed": true,
+    "tam_sam_som_split": true,
+    "value_chain": "上游内容→中游平台→下游学员",
+    "concentration": "CR5=35%",
+    "trends": ["AI个性化", "直播互动", "政策规范"],
+    "risks_listed": ["双减政策", "获客成本", "巨头入场"]
+  }
+}

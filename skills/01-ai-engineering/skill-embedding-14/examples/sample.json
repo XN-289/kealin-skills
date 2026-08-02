@@ -1,0 +1,1 @@
+{"input":"中英混合的法律文书检索","output":{"model":"bge-m3","reason":"多语言+长文本支持","eval":"自有法条集recall@10","dim":1024}}

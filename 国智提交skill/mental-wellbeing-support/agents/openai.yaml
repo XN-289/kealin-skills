@@ -1,0 +1,4 @@
+interface:
+  display_name: "心理压力支持"
+  short_description: "先安全分流，再生成低负担心理压力支持计划"
+  default_prompt: "Use $mental-wellbeing-support to help me make a safe, practical plan for my work stress."

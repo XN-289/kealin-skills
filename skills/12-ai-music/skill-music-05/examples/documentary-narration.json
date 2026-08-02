@@ -1,0 +1,11 @@
+{
+  "input": "给一段 2000 字的科技纪录片旁白做中文 AI 配音,要沉稳专业,准备放到视频里。",
+  "output": {
+    "platform": "Fish Audio (中文质量最佳, 支持情感)",
+    "voice_id": "成熟男声 (沉稳音色库)",
+    "params": {"speed": 0.95, "emotion": "calm", "intensity": 0.4, "format": "wav", "sample_rate": 44100},
+    "workflow": ["按句切分(标点+语义)", "逐句合成", "句间加 300ms 停顿拼接", "整体响度归一到 -16 LUFS"],
+    "deliverables": ["narration.wav", "segments/ (分段存档)", "params.json (参数记录)"]
+  },
+  "notes": "科技纪录片忌讳过强情感,calm 0.4 + 略慢语速最稳;专业术语加 SSML 念法标注。"
+}

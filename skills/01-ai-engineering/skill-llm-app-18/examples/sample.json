@@ -1,0 +1,1 @@
+{"input":"设计一个高并发问答服务","output":{"pipeline":"检索→路由(简单走小模型)→LLM→后处理","reliability":"限流+超时重试+多供应商兜底","observability":"记录prompt/延迟/成本","optimization":"语义缓存+流式"}}

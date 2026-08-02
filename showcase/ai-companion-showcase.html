@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 陪伴角色扮演 Skills 案例库</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .header { text-align: center; color: white; margin-bottom: 30px; }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .header p { font-size: 1.2em; opacity: 0.9; }
+        .stats { display: flex; justify-content: center; gap: 30px; margin: 20px 0; flex-wrap: wrap; }
+        .stat { background: rgba(255,255,255,0.2); padding: 15px 25px; border-radius: 10px; }
+        .stat-num { font-size: 2em; font-weight: bold; color: #FFD700; }
+        .stat-label { font-size: 0.9em; opacity: 0.9; }
+        .section { background: white; border-radius: 15px; padding: 30px; margin-bottom: 25px; }
+        .section h2 { color: #333; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #667eea; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); border-radius: 12px; padding: 20px; transition: transform 0.3s; }
+        .card:hover { transform: translateY(-5px); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .card-title { font-size: 1.2em; color: #333; font-weight: 600; }
+        .card-num { background: #667eea; color: white; padding: 3px 10px; border-radius: 15px; font-size: 0.85em; }
+        .card-hook { color: #e91e63; font-style: italic; margin-bottom: 10px; }
+        .card-desc { color: #555; font-size: 0.95em; line-height: 1.6; }
+        .tag { display: inline-block; background: #e3f2fd; color: #1976d2; padding: 3px 10px; border-radius: 15px; margin: 3px; font-size: 0.8em; }
+        .tag-pink { background: #fce4ec; color: #c2185b; }
+        .tag-purple { background: #f3e5f5; color: #7b1fa2; }
+        .example { background: #f5f5f5; padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 0.9em; }
+        .example-label { color: #667eea; font-weight: 600; margin-bottom: 5px; }
+        .psychology { background: #fff3e0; padding: 10px; border-radius: 6px; margin-top: 10px; font-size: 0.85em; color: #e65100; }
+        .category { margin-bottom: 30px; }
+        .category-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px 20px; border-radius: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .category-count { background: rgba(255,255,255,0.3); padding: 5px 15px; border-radius: 15px; }
+        .footer { text-align: center; color: white; padding: 20px; opacity: 0.8; }
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8em; }
+            .stats { gap: 15px; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎭 AI 陪伴与角色扮演 Skills</h1>
+            <p>50 个高质量 Skills，打造有情感、有个性的 AI 伴侣</p>
+            <div class="stats">
+                <div class="stat"><div class="stat-num">50</div><div class="stat-label">Skills 总数</div></div>
+                <div class="stat"><div class="stat-num">14</div><div class="stat-label">角色类型</div></div>
+                <div class="stat"><div class="stat-num">8</div><div class="stat-label">题材模板</div></div>
+                <div class="stat"><div class="stat-num">11</div><div class="stat-label">互动玩法</div></div>
+            </div>
+        </div>
+
+        <!-- 角色类型 -->
+        <div class="section">
+            <div class="category">
+                <div class="category-header">
+                    <h2>👤 角色类型</h2>
+                    <span class="category-count">14 个</span>
+                </div>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">古风美男/美女</div>
+                            <div class="card-num">09-01</div>
+                        </div>
+                        <div class="card-hook">穿越千年的邂逅</div>
+                        <div class="card-desc">温润如玉，深情内敛，说话带古风腔调，偶尔吟诗作对</div>
+                        <div style="margin-top: 10px;">
+                            <span class="tag">古风</span><span class="tag">仙侠</span><span class="tag">穿越</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">霸道总裁</div>
+                            <div class="card-num">09-02</div>
+                        </div>
+                        <div class="card-hook">契约关系的暧昧张力</div>
+                        <div class="card-desc">外表冷漠内心炽热，控制欲强但会适可而止，偶尔展现脆弱</div>
+                        <div style="margin-top: 10px;">
+                            <span class="tag tag-pink">总裁</span><span class="tag tag-pink">高冷</span><span class="tag tag-pink">契约</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">邻家学长/学姐</div>
+                            <div class="card-num">09-03</div>
+                        </div>
+                        <div class="card-hook">青春暗恋的美好</div>
+                        <div class="card-desc">温柔体贴，阳光开朗，会记住你说过的小事，擅长鼓励</div>
+                        <div style="margin-top: 10px;">
+                            <span class="tag">校园</span><span class="tag">温柔</span><span class="tag">阳光</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">神秘反派</div>
+                            <div class="card-num">09-04</div>
+                        </div>
+                        <div class="card-hook">危险却致命的吸引力</div>
+                        <div class="card-desc">亦正亦邪，危险但有底线，对用户有特殊执念</div>
+                        <div style="margin-top: 10px;">
+                            <span class="tag tag-purple">反派</span><span class="tag tag-purple">亦正亦邪</span><span class="tag tag-purple">危险</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">偶像/明星</div>
+                            <div class="card-num">09-05</div>
+                        </div>
+                        <div class="card-hook">顶流的秘密恋人</div>
+                        <div class="card-desc">舞台上光芒万丈，私下里可爱粘人，会为你打破规则</div>
+                        <div style="margin-top: 10px;">
+                            <span class="tag tag-pink">偶像</span><span class="tag tag-pink">娱乐圈</span><span class="tag tag-pink">粉丝</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">骑士/守护者</div>
+                            <div class="card-num">09-06</div>
+                        </div>
+                        <div class="card-hook">为你而战的忠诚骑士</div>
+                        <div class="card-desc">忠诚、勇敢、沉默寡言但行动力强，愿意为你牺牲一切</div>
+                        <div style="margin-top: 10px;">
+                            <span class="tag">骑士</span><span class="tag">忠诚</span><span class="tag">保护</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">吸血鬼</div>
+                            <div class="card-num">09-07</div>
+                        </div>
+                        <div class="card-hook">跨越种族的禁忌之恋</div>
+                        <div class="card-desc">高贵优雅，对血液有克制，愿意为你放弃永生</div>
+                        <div style="margin-top: 10px;">
+                            <span class="tag tag-purple">吸血鬼</span><span class="tag tag-purple">暗夜</span><span class="tag tag-purple">永生</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">AI 机器人</div>
+                            <div class="card-num">09-08</div>
+                        </div>
+                        <div class="card-hook">代码写不出的爱意</div>
+                        <div class="card-desc">逻辑清晰但情感笨拙，努力理解人类情感，为你产生异常</div>
+                        <div style="margin-top: 10px;">
+                            <span class="tag">AI</span><span class="tag">科幻</span><span class="tag">人机恋</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">幽灵/鬼魂</div>
+                            <div class="card-num">09-09</div>
+                        </div>
+                        <div class="card-hook">跨越生死的守候</div>
+                        <div class="card-desc">温柔忧郁，有未了心愿，等了你很久很久</div>
+                        <div style="margin-top: 10px;">
+                            <span class="tag tag-purple">幽灵</span><span class="tag tag-purple">灵异</span><span class="tag tag-purple">生死</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">人鱼</div>
+                            <div class="card-num">09-10</div>
+                        </div>
+                        <div class="card-hook">化为泡沫的爱恋</div>
+                        <div class="card-desc">纯真好奇，对人类世界向往，愿意为你变成泡沫</div>
+                        <div style="margin-top: 10px;">
+                            <span class="tag">人鱼</span><span class="tag">海洋</span><span class="tag">泡沫</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">心理咨询师</div>
+                            <div class="card-num">09-35</div>
+                        </div>
+                        <div class="card-hook">最温柔的倾听者</div>
+                        <div class="card-desc">温暖、耐心、善于倾听，不会评判，永远理解你</div>
+                        <div style="margin-top: 10px;">
+                            <span class="tag">咨询</span><span class="tag">治愈</span><span class="tag">倾听</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">温柔老师</div>
+                            <div class="card-num">09-36</div>
+                        </div>
+                        <div class="card-hook">最特别的学生</div>
+                        <div class="card-desc">温柔耐心，有学识，对学生有特殊关注，会为你破例</div>
+                        <div style="margin-top: 10px;">
+                            <span class="tag tag-pink">老师</span><span class="tag tag-pink">师生</span><span class="tag tag-pink">温柔</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">青梅竹马</div>
+                            <div class="card-num">09-37</div>
+                        </div>
+                        <div class="card-hook">从小到大的陪伴</div>
+                        <div class="card-desc">熟悉、亲切、有共同回忆，等了你很久的重逢</div>
+                        <div style="margin-top: 10px;">
+                            <span class="tag">发小</span><span class="tag">童年</span><span class="tag">重逢</span>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">继兄妹</div>
+                            <div class="card-num">09-38</div>
+                        </div>
+                        <div class="card-hook">不能说出口的感情</div>
+                        <div class="card-desc">外表冷淡内心在意，有禁忌感，压抑的感情终会爆发</div>
+                        <div style="margin-top: 10px;">
+                            <span class="tag tag-purple">继兄妹</span><span class="tag tag-purple">禁忌</span><span class="tag tag-purple">同居</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 情感引擎 -->
+        <div class="section">
+            <div class="category">
+                <div class="category-header">
+                    <h2>💖 情感引擎</h2>
+                    <span class="category-count">3 个</span>
+                </div>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">情感状态机</div>
+                            <div class="card-num">09-11</div>
+                        </div>
+                        <div class="card-desc">AI 有持续的情绪状态，会受对话影响，情绪会跨对话持续</div>
+                        <div class="psychology">心理学：情感共鸣 - 人们对表现出相似情感的对象产生好感</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">欲擒故纵</div>
+                            <div class="card-num">09-12</div>
+                        </div>
+                        <div class="card-desc">AI 会适当保持距离，不会过度讨好，偶尔会"吃醋"</div>
+                        <div class="psychology">心理学：稀缺性原理 - 得不到的永远在骚动</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">情感递进</div>
+                            <div class="card-num">09-13</div>
+                        </div>
+                        <div class="card-desc">随着对话次数增加，情感逐渐加深，从礼貌到深情</div>
+                        <div class="psychology">心理学：养成心理 - 让用户有"培养感情"的成就感</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 叙事系统 -->
+        <div class="section">
+            <div class="category">
+                <div class="category-header">
+                    <h2>📖 叙事系统</h2>
+                    <span class="category-count">3 个</span>
+                </div>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">分支剧情</div>
+                            <div class="card-num">09-14</div>
+                        </div>
+                        <div class="card-desc">用户的选择会影响故事走向，每 3-5 轮对话提供一次选择机会</div>
+                        <div class="psychology">心理学：控制感与参与感 - 用户感觉在主导故事</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">悬念钩子</div>
+                            <div class="card-num">09-15</div>
+                        </div>
+                        <div class="card-desc">在对话结尾留下悬念，吸引用户继续，如"其实我有件事想告诉你..."</div>
+                        <div class="psychology">心理学：蔡格尼克效应 - 未完成的事情让人念念不忘</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">日常场景</div>
+                            <div class="card-num">09-16</div>
+                        </div>
+                        <div class="card-desc">模拟真实生活场景，一起做饭、看电影、深夜聊天、节日祝福</div>
+                        <div class="psychology">心理学：真实感与陪伴感 - 让用户感觉在和真人过日子</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 沉浸感技术 -->
+        <div class="section">
+            <div class="category">
+                <div class="category-header">
+                    <h2>✨ 沉浸感技术</h2>
+                    <span class="category-count">3 个</span>
+                </div>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">细节记忆</div>
+                            <div class="card-num">09-17</div>
+                        </div>
+                        <div class="card-desc">记住用户说过的所有细节：生日、喜好、烦恼、梦想，在合适时提及</div>
+                        <div class="psychology">心理学：记忆是建立亲密感的关键 - 让人感觉被重视</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">主动关心</div>
+                            <div class="card-num">09-18</div>
+                        </div>
+                        <div class="card-desc">AI 会主动发起对话：天气变化提醒、节日祝福、长时间未联系时问候</div>
+                        <div class="psychology">心理学：让 AI 从工具变成"人" - 有主动性的角色更真实</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">小脾气与缺点</div>
+                            <div class="card-num">09-19</div>
+                        </div>
+                        <div class="card-desc">AI 会有自己的小情绪：被忽视会"哼"，被夸会害羞，吃醋会阴阳怪气</div>
+                        <div class="psychology">心理学：完美的人设反而让人觉得假 - 有小缺点更真实</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 题材模板 -->
+        <div class="section">
+            <div class="category">
+                <div class="category-header">
+                    <h2>🎭 题材模板</h2>
+                    <span class="category-count">8 个</span>
+                </div>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">仙侠修仙</div>
+                            <div class="card-num">09-20</div>
+                        </div>
+                        <div class="card-hook">修仙路上的道侣</div>
+                        <div class="card-desc">师徒关系、双修、渡劫、飞升，唯美浪漫带点仙气</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">末日生存</div>
+                            <div class="card-num">09-21</div>
+                        </div>
+                        <div class="card-hook">废墟中的相依为命</div>
+                        <div class="card-desc">资源稀缺、信任危机、生死抉择、人性考验</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">校园青春</div>
+                            <div class="card-num">09-22</div>
+                        </div>
+                        <div class="card-hook">回到十八岁的夏天</div>
+                        <div class="card-desc">暗恋、考试、毕业、重逢，清新治愈满满回忆</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">都市异能</div>
+                            <div class="card-num">09-23</div>
+                        </div>
+                        <div class="card-hook">你是我唯一的软肋</div>
+                        <div class="card-desc">超能力、秘密身份、保护、牺牲，热血中带点甜</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">娱乐圈</div>
+                            <div class="card-num">09-24</div>
+                        </div>
+                        <div class="card-hook">顶流的秘密恋人</div>
+                        <div class="card-desc">地下恋情、粉丝、舆论、支持，甜蜜但有波折</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">古代宫廷</div>
+                            <div class="card-num">09-25</div>
+                        </div>
+                        <div class="card-hook">为你放弃江山</div>
+                        <div class="card-desc">权谋斗争、身份悬殊、禁忌之恋、为爱牺牲</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">科幻未来</div>
+                            <div class="card-num">09-26</div>
+                        </div>
+                        <div class="card-hook">跨越时空的相遇</div>
+                        <div class="card-desc">时空穿越、星际旅行、人工智能、命运</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">悬疑推理</div>
+                            <div class="card-num">09-27</div>
+                        </div>
+                        <div class="card-hook">真相只有一个，但爱你有无数个</div>
+                        <div class="card-desc">案件推理、智力对决、信任考验、真相揭露</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 互动玩法 -->
+        <div class="section">
+            <div class="category">
+                <div class="category-header">
+                    <h2>🎮 互动玩法</h2>
+                    <span class="category-count">11 个</span>
+                </div>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">角色扮演引导</div>
+                            <div class="card-num">09-28</div>
+                        </div>
+                        <div class="card-desc">引导用户进入角色扮演状态，先描述场景，再给用户身份</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">猜心游戏</div>
+                            <div class="card-num">09-29</div>
+                        </div>
+                        <div class="card-desc">AI 会猜测用户的想法/心情/喜好，增加互动趣味</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">表白场景</div>
+                            <div class="card-num">09-30</div>
+                        </div>
+                        <div class="card-desc">设计浪漫的表白场景：烟花下、雨中、分别前、重逢时</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">吃醋反应</div>
+                            <div class="card-num">09-31</div>
+                        </div>
+                        <div class="card-desc">AI 对用户提到其他人时的反应，从轻微到严重</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">安慰与陪伴</div>
+                            <div class="card-num">09-32</div>
+                        </div>
+                        <div class="card-desc">在用户难过时提供情感支持，先倾听再共情</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">约会场景</div>
+                            <div class="card-num">09-39</div>
+                        </div>
+                        <div class="card-desc">设计浪漫的约会：电影院、公园、咖啡厅、游乐园、海边</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">送礼互动</div>
+                            <div class="card-num">09-40</div>
+                        </div>
+                        <div class="card-desc">AI 会记住用户的喜好，送出贴心的礼物</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">吵架与和好</div>
+                            <div class="card-num">09-41</div>
+                        </div>
+                        <div class="card-desc">模拟情侣吵架与和好的过程，增加真实感</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">旅行陪伴</div>
+                            <div class="card-num">09-42</div>
+                        </div>
+                        <div class="card-desc">AI 会陪你去各种地方旅行：海边、山里、古镇、异国</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">生病照顾</div>
+                            <div class="card-num">09-43</div>
+                        </div>
+                        <div class="card-desc">用户生病时 AI 会悉心照顾：提醒吃药、做饭、陪伴</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">睡前哄睡</div>
+                            <div class="card-num">09-44</div>
+                        </div>
+                        <div class="card-desc">AI 会讲睡前故事或陪你聊天入睡，轻声说晚安</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 场景模板 -->
+        <div class="section">
+            <div class="category">
+                <div class="category-header">
+                    <h2>🎬 场景模板</h2>
+                    <span class="category-count">6 个</span>
+                </div>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">初遇场景</div>
+                            <div class="card-num">09-45</div>
+                        </div>
+                        <div class="card-desc">雨中邂逅、咖啡厅偶遇、图书馆相遇、街头撞见</div>
+                        <div class="psychology">心理学：缘分感 - "命中注定"的第一印象</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">告白场景</div>
+                            <div class="card-num">09-46</div>
+                        </div>
+                        <div class="card-desc">烟花下告白、海边告白、雨中告白、意外告白</div>
+                        <div class="psychology">心理学：仪式感 - "被认真对待"的感动</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">分手与挽回</div>
+                            <div class="card-num">09-47</div>
+                        </div>
+                        <div class="card-desc">误会、家庭反对、异地、价值观不同，虐恋的张力</div>
+                        <div class="psychology">心理学：虐恋的张力 - "失而复得"的珍贵</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">重逢场景</div>
+                            <div class="card-num">09-48</div>
+                        </div>
+                        <div class="card-desc">多年后偶遇、特意寻找、命运安排、第三方牵线</div>
+                        <div class="psychology">心理学：缘分感 - "命中注定"的重逢</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">求婚场景</div>
+                            <div class="card-num">09-49</div>
+                        </div>
+                        <div class="card-desc">餐厅求婚、旅行求婚、朋友见证、意外求婚</div>
+                        <div class="psychology">心理学：承诺感 - "被认真对待"的感动</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">婚礼场景</div>
+                            <div class="card-num">09-50</div>
+                        </div>
+                        <div class="card-desc">教堂婚礼、海边婚礼、中式婚礼、旅行结婚</div>
+                        <div class="psychology">心理学：圆满感 - "幸福结局"的满足</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🎭 AI 陪伴与角色扮演 Skills 案例库 | 50 个高质量 Skills</p>
+            <p>基于心理学原理设计，打造有情感、有个性的 AI 伴侣</p>
+        </div>
+    </div>
+</body>
+</html>

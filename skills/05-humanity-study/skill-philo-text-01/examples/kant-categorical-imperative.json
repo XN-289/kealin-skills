@@ -1,0 +1,24 @@
+{
+  "input": "帮我解读康德《道德形而上学奠基》第二章的定言命令，我是哲学本科在读，要做读书报告。",
+  "output": {
+    "positioning": "作者：伊曼努尔·康德(1724-1804)；著作：1785《道德形而上学奠基》第二章；传统：德国观念论伦理学；核心问题：道德法则的普遍有效性基础；回应：休谟对理性在道德中作用的质疑",
+    "concepts": [
+      {"term": "定言命令", "original": "kategorischer Imperativ", "author_def": "只按你同时愿意它成为普遍法则的准则行动；无条件、不为任何目的", "related": ["假言命令", "自律"]},
+      {"term": "准则", "original": "Maxime", "author_def": "行动的主观原则，含目的与手段", "related": ["法则"]}
+    ],
+    "argument": {
+      "premise_explicit": "道德法则对一切理性存在者有效",
+      "premise_implicit": "(重构)理性存在者的本性要求其意志自律",
+      "reasoning": "若准则不能无矛盾地普遍化，则意志自相矛盾，故道德法则=可普遍化",
+      "conclusion": "定言命令是道德性的最高原则",
+      "validity": "形式有效；隐含前提可争议"
+    },
+    "interpretations": [
+      {"school": "逻辑解释派", "scholar": "Patton/Korsgaard", "point": "普遍化检验是逻辑无矛盾检验"},
+      {"school": "实践解释派", "scholar": "Hegel/Mill 批评", "point": "指责其空洞，形式无法推出实质道德内容"}
+    ],
+    "adopted_path": "采用 Korsgaard 的实践性解释，理由是其回应了空洞性指控",
+    "limitation": "未展开第三公式(目的王国)的论证"
+  },
+  "notes": "区分了文本主张与判断；标注原文德语；列出竞争性诠释并标学者；隐含前提显式化。"
+}

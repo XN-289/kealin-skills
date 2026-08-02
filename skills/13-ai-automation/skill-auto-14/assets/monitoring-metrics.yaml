@@ -1,0 +1,18 @@
+# AI工作流监控指标体系
+technical_metrics:
+  workflow_success_rate: {formula: "成功执行数/总执行数", alert: "<99%"}
+  execution_duration_p95: {formula: "P95执行时长", alert: ">30秒"}
+  node_failure_rate: {formula: "节点失败数/总节点执行数", alert: ">1%"}
+ai_metrics:
+  token_usage: {dimensions: ["model","workflow","department"], alert: "日成本>预算80%"}
+  response_latency: {formula: "time_to_first_token + generation_time", dimensions: ["model","prompt长度"], alert: {p95: ">10秒", first_token: ">2秒"}}
+  model_error_rate: {formula: "COUNT(errors)/COUNT(api_calls)", by_type: ["429","500","timeout"], alert: ">1%"}
+  cost: {formula: "prompt_tokens*input_price + completion_tokens*output_price", dimensions: ["model","workflow","department"], alert: {daily: ">预算80%", per_call: ">.50"}}
+business_metrics:
+  end_to_end_conversion: {formula: "业务完成数/业务触发数", alert: "<90%"}
+  throughput: {formula: "COUNT(业务对象) WHERE completed", frequency: "每小时"}
+  data_quality_score: {formula: "通过校验记录数/总记录数", alert: "<95%"}
+storage:
+  metrics: "Prometheus+Thanos(原始15天/5min聚合90天/1h聚合1年)"
+  logs: "Loki+Grafana(原始30天/结构化90天)"
+  traces: "Jaeger/OpenTelemetry(错误100%/正常10%/保留7天)"

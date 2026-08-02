@@ -1,0 +1,19 @@
+{
+  "scenario": "为电商 App 的商品收藏功能撰写 PRD",
+  "input": {
+    "feature": "商品收藏",
+    "business_goal": "收藏用户次日留存提升 5%",
+    "platform": "电商 App"
+  },
+  "output_summary": {
+    "user_stories": [
+      "作为购物者，我想要收藏商品，以便稍后购买"
+    ],
+    "acceptance": [
+      "Given 商品详情页 When 点击收藏 Then 商品加入收藏列表",
+      "Given 已收藏商品 When 再次点击 Then 取消收藏"
+    ],
+    "priority": "Must",
+    "non_functional": "收藏接口响应 < 300ms"
+  }
+}

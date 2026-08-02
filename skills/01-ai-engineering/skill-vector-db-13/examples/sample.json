@@ -1,0 +1,1 @@
+{"input":"100万向量，自托管，要按标签过滤，预算紧","output":{"choice":"qdrant","reason":"自托管+过滤强+开源免授权","index":"hnsw","efSearch":64,"expected":"p99<30ms"}}

@@ -1,0 +1,15 @@
+{
+  "input": "我写硕士论文，要做一个关于'社交媒体与青少年焦虑'的文献综述章节。",
+  "output": {
+    "review_type": "叙述性综述(作为学位论文的理论背景章节)",
+    "research_question": "社交媒体使用与青少年焦虑的关系，已有研究达成了什么共识、存在哪些分歧与空白？",
+    "search_strategy": {"databases": ["CNKI","Web of Science","PsycINFO"], "query": "(social media OR Instagram) AND (anxiety) AND (adolescent)", "inclusion": "近10年实证研究+综述", "exclusion": "非青少年样本"},
+    "themes": [
+      {"theme": "使用时长与焦虑", "consensus": "高时长与高焦虑相关", "divergence": "因果方向不明(使用致焦虑 vs 焦虑者多用)", "gap": "纵向研究少"},
+      {"theme": "使用类型差异", "consensus": "被动浏览比主动互动更负向", "divergence": "测量'类型'的方法不统一", "gap": "缺乏内容维度的精细研究"}
+    ],
+    "gap_and_position": "真实空白：纵向因果设计与内容维度测量不足；本研究将用纵向设计回应",
+    "quality_assessment": "定量研究按效应量与样本质量分层引用，奠基性纵向研究重点呈现"
+  },
+  "notes": "检索策略可重复；主题化组织含共识分歧空白；空白真实；分主次引用；含质量评估。"
+}

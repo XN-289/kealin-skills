@@ -1,0 +1,14 @@
+{
+  "input": "我们公司的出差报销标准是什么？不同职级有什么区别？",
+  "retrieval": {
+    "query_rewrite": "差旅费用 报销标准 职级 住宿餐补 交通",
+    "hybrid_search": "向量加 BM25，过滤 access_level<=internal",
+    "rerank": "top-10 重排取 top-3"
+  },
+  "output": {
+    "answer": "根据《差旅费用管理办法》(2026修订版)：一般员工住宿<=400元/天、餐补100元/天、交通经济舱/高铁二等座；经理级住宿<=600、餐补150、商务舱/高铁一等座；总监级及以上住宿<=1000、餐补200、交通无限制。北上广深上浮30%。",
+    "confidence": 0.97,
+    "sources": [{"document": "差旅费用管理办法2026.pdf", "section": "第2章-报销标准", "page": 4, "relevance_score": 0.97}]
+  },
+  "compliance": "答案附来源供人工验证，未编造未确认条款"
+}

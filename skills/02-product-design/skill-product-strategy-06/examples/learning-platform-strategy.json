@@ -1,0 +1,11 @@
+{
+  "scenario": "为在线学习平台制定产品战略",
+  "input": { "product": "职场人学习平台" },
+  "output_summary": {
+    "positioning": "对于职场新人，X 是一个在线学习平台，它能提供个性化技能路径，因为 AI 推荐+实战项目",
+    "north_star": "周活跃学习时长 = 学习>30分钟用户数 × 平均时长",
+    "okr_measurable": true,
+    "roadmap_buffer": "每季度 3-5 项",
+    "growth_loop_assumptions": "AI 推荐完成率比自选高 50%"
+  }
+}

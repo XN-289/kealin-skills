@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">搜索意图驱动的 SEO 内容工作流</title>
+  <desc id="desc">从读者任务出发，构建关键词簇和内容 brief，最后进行发布前检查。</desc>
+  <rect width="1600" height="900" fill="#f8fafc"/>
+  <text x="96" y="108" fill="#143642" font-family="Microsoft YaHei, Arial, sans-serif" font-size="54" font-weight="700">SEO 内容：让页面兑现读者的搜索意图</text>
+  <text x="96" y="158" fill="#52796f" font-family="Microsoft YaHei, Arial, sans-serif" font-size="26">不靠堆词和排名承诺，而是把主题、证据和下一步写清楚。</text>
+  <path d="M360 350 H455 M745 350 H840 M1130 350 H1225" stroke="#52796f" stroke-width="8" fill="none"/>
+  <path d="M440 333 L470 350 L440 367 M825 333 L855 350 L825 367 M1210 333 L1240 350 L1210 367" stroke="#52796f" stroke-width="8" fill="none"/>
+  <rect x="96" y="240" width="264" height="224" fill="#d9f3ee" stroke="#0b6e69" stroke-width="4"/>
+  <text x="124" y="305" fill="#143642" font-family="Microsoft YaHei, Arial, sans-serif" font-size="32" font-weight="700">1. 明确任务</text>
+  <text x="124" y="360" fill="#24535a" font-family="Microsoft YaHei, Arial, sans-serif" font-size="25">受众</text>
+  <text x="124" y="400" fill="#24535a" font-family="Microsoft YaHei, Arial, sans-serif" font-size="25">页面类型与转化目标</text>
+  <rect x="480" y="240" width="264" height="224" fill="#e8eef2" stroke="#52796f" stroke-width="4"/>
+  <text x="508" y="305" fill="#143642" font-family="Microsoft YaHei, Arial, sans-serif" font-size="32" font-weight="700">2. 组织主题</text>
+  <text x="508" y="360" fill="#24535a" font-family="Microsoft YaHei, Arial, sans-serif" font-size="25">主关键词</text>
+  <text x="508" y="400" fill="#24535a" font-family="Microsoft YaHei, Arial, sans-serif" font-size="25">问题词与意图地图</text>
+  <rect x="864" y="240" width="264" height="224" fill="#fff1d6" stroke="#d99a00" stroke-width="4"/>
+  <text x="892" y="305" fill="#143642" font-family="Microsoft YaHei, Arial, sans-serif" font-size="32" font-weight="700">3. 形成 Brief</text>
+  <text x="892" y="360" fill="#24535a" font-family="Microsoft YaHei, Arial, sans-serif" font-size="25">内容承诺与大纲</text>
+  <text x="892" y="400" fill="#24535a" font-family="Microsoft YaHei, Arial, sans-serif" font-size="25">证据、内链、CTA</text>
+  <rect x="1248" y="240" width="264" height="224" fill="#fde5df" stroke="#c44536" stroke-width="4"/>
+  <text x="1276" y="305" fill="#143642" font-family="Microsoft YaHei, Arial, sans-serif" font-size="32" font-weight="700">4. 发布前检查</text>
+  <text x="1276" y="360" fill="#24535a" font-family="Microsoft YaHei, Arial, sans-serif" font-size="25">意图、结构、证据</text>
+  <text x="1276" y="400" fill="#24535a" font-family="Microsoft YaHei, Arial, sans-serif" font-size="25">重复与过度承诺</text>
+  <rect x="96" y="585" width="1416" height="146" fill="#143642"/>
+  <text x="136" y="648" fill="#ffffff" font-family="Microsoft YaHei, Arial, sans-serif" font-size="34" font-weight="700">检查器输出：可进入人工审校，或列出需要修改后再发布的具体原因。</text>
+  <text x="96" y="812" fill="#52796f" font-family="Microsoft YaHei, Arial, sans-serif" font-size="28">边界：不联网虚构搜索数据，不承诺排名，不使用黑帽 SEO 策略。</text>
+</svg>

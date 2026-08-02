@@ -1,0 +1,15 @@
+# 邮件分类类别与路由规则
+categories:
+  sales_inquiry: {action: "AI生成回复+加入CRM", priority: "normal"}
+  support_request: {action: "创建工单", priority: "normal"}
+  complaint: {action: "24小时内人工响应，不自动回复", priority: "high"}
+  partnership: {action: "转商务团队", priority: "normal"}
+  job_application: {action: "转HR", priority: "low"}
+  newsletter: {action: "归档/自动退订选项", priority: "low"}
+  spam: {action: "自动归档删除", priority: "low"}
+  urgent: {action: "立即通知人工，不自动回复", priority: "critical"}
+  other: {action: "AI生成建议回复待人工确认", priority: "low"}
+rule_enhancement:
+  urgent_keywords: ["紧急", "urgent", "asap", "立即", "马上", "emergency"]
+  logic: "命中紧急关键词强制提升为urgent类别"
+classification_method: "AI(gpt-4o-mini, temp=0.1) + 规则增强"

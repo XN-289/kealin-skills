@@ -1,0 +1,16 @@
+{
+  "input": "给一款中世纪 RPG 游戏做'森林城镇'场景的环境音效,要能无缝循环。",
+  "output": {
+    "category": "环境音(Ambience)",
+    "layers": [
+      {"name": "wind_base", "desc": "持续微风穿过树叶", "tool": "Stable Audio, 30s 循环", "file": "amb_forest_wind.wav"},
+      {"name": "birds", "desc": "随机鸟鸣点缀", "tool": "ElevenLabs SFX", "file": "amb_forest_birds.wav"},
+      {"name": "town_activity", "desc": "远处人声/锤击/车轮", "tool": "ElevenLabs SFX", "file": "amb_town_activity.wav"}
+    ],
+    "mix": "三层层叠,各层独立循环,wind 主底(-18dB),birds/activity 点缀(-22dB)",
+    "post": "各层交叉淡入淡出做无缝循环 -> 48kHz WAV -> 导入FMOD设随机播放",
+    "variants": "birds/activity 各做3变体避免重复感",
+    "deliverables": ["amb_forest_town.wav (混合)", "layers/ (3层)", "FMOD_bank"]
+  },
+  "notes": "环境音分层比单次生成可控得多;循环点选在波形过零处最自然。"
+}

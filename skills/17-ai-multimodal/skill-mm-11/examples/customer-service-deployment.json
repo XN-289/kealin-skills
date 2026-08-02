@@ -1,0 +1,9 @@
+{
+  "input": "客服 Agent 部署为生产 API，日均预计 10 万次调用",
+  "capacity_planning": {"estimated_qps": 1.2, "peak_qps": 5, "replicas": 3},
+  "rate_limit": {"per_tenant_rpm": 60, "global_rpm": 500},
+  "cost_estimate": {"avg_tokens_per_call": 2000, "model": "gpt-4o-mini", "monthly_cost_usd": 900},
+  "monitoring": ["延迟 p50/p99", "错误率", "token 用量", "成本"],
+  "canary_plan": {"traffic_pct": 5, "duration_hours": 24, "criteria": "成功率>95%, 延迟<3s, 满意度>4.0"},
+  "output": "完整部署配置含 K8s 清单、限流、监控告警、灰度规则"
+}

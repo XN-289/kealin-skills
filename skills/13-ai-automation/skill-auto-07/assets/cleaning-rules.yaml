@@ -1,0 +1,20 @@
+# 数据清洗规则配置
+deduplication:
+  business_key: ["url", "external_id"]   # 精确去重键
+  fuzzy_threshold: 0.92                    # 模糊去重相似度阈值
+standardization:
+  date_format: "YYYY-MM-DD"
+  phone_format: "E.164"
+  currency: "USD"
+  text: {trim: true, lowercase_fields: ["email", "url"]}
+validation:
+  required_fields: ["title", "url", "source"]
+  range_checks:
+    price: {min: 0, max: 10000000}
+  format_checks:
+    email: "regex"
+    url: "regex"
+    date: "iso8601"
+quality:
+  min_quality_score: 0.95                  # 低于此分告警
+  check_fields: ["required_filled", "format_valid", "range_valid"]

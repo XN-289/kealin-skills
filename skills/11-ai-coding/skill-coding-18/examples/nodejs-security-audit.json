@@ -1,0 +1,61 @@
+{
+  "input": "上线前给 Node.js 项目做一次完整安全与合规检查。",
+  "output": {
+    "tools": [
+      "Semgrep(SAST)",
+      "npm audit(依赖)",
+      "Gitleaks(密钥)",
+      "OWASP ZAP(DAST)"
+    ],
+    "findings": {
+      "critical": [
+        {
+          "id": "C-001",
+          "location": "src/api/users.ts:45",
+          "issue": "SQL 注入（字符串拼接）",
+          "fix": "参数化查询",
+          "block": true
+        }
+      ],
+      "high": [
+        {
+          "id": "H-001",
+          "issue": "硬编码 API Key",
+          "fix": "移到 secrets",
+          "block": true
+        }
+      ],
+      "medium": [
+        {
+          "id": "M-001",
+          "issue": "依赖 lodash 旧版 ReDoS",
+          "fix": "升级",
+          "block": false
+        }
+      ]
+    },
+    "license": {
+      "low": "120 deps MIT/Apache",
+      "medium": "2 deps MPL 待评估",
+      "high": "0 GPL/AGPL"
+    },
+    "false_positive": [
+      {
+        "location": "tests/fixtures.ts",
+        "flag": "疑似密钥",
+        "verdict": "测试 fixture，白名单"
+      }
+    ],
+    "sensitive_review": [
+      "src/auth/jwt.ts 签发逻辑需人工确认",
+      "src/pay/refund.ts 退款外部调用需人工确认"
+    ],
+    "coding_rules": [
+      "外部输入 zod 校验",
+      "Prisma 参数化",
+      "bcrypt cost>=12",
+      "错误不暴露堆栈"
+    ]
+  },
+  "notes": "多层扫描；人工 triage；分级阻断；许可证高风险人工评估；敏感代码人工确认。"
+}

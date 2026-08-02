@@ -1,0 +1,15 @@
+{
+  "input": "评估微服务 vs 单体架构的选型，需要多视角论证",
+  "topology": "debate",
+  "agents": [
+    {"role": "微服务倡导者", "position": "微服务更优"},
+    {"role": "单体倡导者", "position": "单体更优"},
+    {"role": "CTO/Judge", "position": "综合裁决"}
+  ],
+  "flow": ["A 主张微服务（可扩展性/团队自治）", "B 反驳（运维复杂/分布式事务）", "3 轮交锋", "Judge 综合场景给建议"],
+  "output": {
+    "final_recommendation": "中短期单体优先，预留模块化边界；团队规模超 50 人再拆微服务",
+    "consensus_level": 0.7,
+    "cost": {"total_tokens": 42000, "estimated_usd": 0.63, "rounds": 3}
+  }
+}

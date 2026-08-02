@@ -1,0 +1,18 @@
+{
+  "audience": "购买耳机的消费者",
+  "page_type": "product_page",
+  "search_intent": "transactional",
+  "conversion_goal": "购买产品",
+  "primary_keyword": "降噪耳机",
+  "meta_title": "降噪耳机 降噪耳机推荐 降噪耳机价格 降噪耳机",
+  "meta_description": "最好的降噪耳机，保证所有人满意。",
+  "h1": "降噪耳机推荐",
+  "outline": ["产品介绍"],
+  "keyword_cluster": [
+    {"term": "降噪耳机", "intent": "transactional", "role": "primary"},
+    {"term": "降噪耳机", "intent": "informational", "role": "support"}
+  ],
+  "evidence_plan": [],
+  "cta": "立即购买",
+  "draft_text": "降噪耳机是最好的降噪耳机。降噪耳机推荐这款降噪耳机，降噪耳机价格也很好。降噪耳机适合所有人。降噪耳机。降噪耳机。降噪耳机。"
+}

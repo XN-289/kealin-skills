@@ -1,0 +1,9 @@
+{
+  "input":"做一个能联网调研某个公司并输出报告的 Agent",
+  "output":{
+    "need_agent":true,"reason":"搜索-读取-补充搜索的链路依赖每步结果动态决策",
+    "tools":["web_search","fetch_page","save_note"],
+    "loop":"react","max_steps":15,
+    "control":"每步问'信息是否足够写报告'，足够则生成"
+  }
+}

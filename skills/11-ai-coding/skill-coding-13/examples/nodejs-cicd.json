@@ -1,0 +1,18 @@
+{
+  "input": "配一个 Node.js 项目的 GitHub Actions：PR 要过 lint+test，main 分支自动部署到生产但得审批。",
+  "output": {
+    "stages": "install(缓存) → lint → build → test(覆盖>=80%) → security(npm audit) → pack → deploy",
+    "gates": "lint 零错 + test 全绿 + 覆盖>=80% 才放行 PR",
+    "secrets": [
+      "NPM_TOKEN（最小权限）",
+      "DEPLOY_KEY（仅写部署服务）",
+      "日志脱敏：屏蔽 token/密钥"
+    ],
+    "deploy_rollback": {
+      "trigger": "main 分支推送 + environment: production 人工审批",
+      "rollback": "回滚脚本：部署上一版本镜像"
+    },
+    "failure_location": "每步输出 job 名+命令+退出码+错误日志摘要"
+  },
+  "notes": "幂等可重放；密钥脱敏；门禁客观可验证；部署审批+回滚。"
+}

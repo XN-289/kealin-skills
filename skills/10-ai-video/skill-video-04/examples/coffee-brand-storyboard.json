@@ -1,0 +1,18 @@
+{
+  "input": "为精品咖啡品牌做一个 30 秒抖音竖屏品牌片，情绪是温暖治愈。",
+  "output": {
+    "total_duration": "30s",
+    "platform": "抖音竖屏 9:16",
+    "rhythm": "钩子5s(17%) - 展开15s(50%) - 高潮7s(23%) - 收尾3s(10%)",
+    "storyboard": [
+      {"shot": 1, "duration": "3s", "shot_type": "extreme close-up", "visual": "咖啡豆慢速落入磨豆机", "camera": "slow zoom in", "voice": "「每一杯，从一颗豆开始」", "transition": "hard cut"},
+      {"shot": 2, "duration": "2s", "closeup": "磨豆机粉末飞溅", "camera": "fixed", "voice": "", "transition": "cross dissolve"},
+      {"shot": 3, "duration": "6s", "shot_type": "medium", "visual": "咖啡师手冲注水，蒸汽升腾", "camera": "tracking shot", "voice": "「手冲，只为懂的人」", "transition": "hard cut"},
+      {"shot": 4, "duration": "7s", "shot_type": "close-up", "visual": "咖啡液缓缓滴落入杯", "camera": "slow zoom in", "voice": "「时间，是最好的配方」", "transition": "fade"},
+      {"shot": 5, "duration": "5s", "shot_type": "wide", "visual": "阳光洒落的窗边一杯咖啡", "camera": "slow pan", "voice": "「慢下来，喝杯好咖啡」", "transition": "hard cut"},
+      {"shot": 6, "duration": "3s", "shot_type": "logo", "visual": "品牌LOGO+ slogan", "camera": "fixed", "voice": "", "transition": "fade out"}
+    ],
+    "constraints": {"tool": "Kling", "character_consistency": false, "clips": 6, "retry_buffer": "30%"}
+  },
+  "notes": "温暖治愈靠暖色调(golden hour)+慢运镜+蒸汽/阳光细节实现。"
+}

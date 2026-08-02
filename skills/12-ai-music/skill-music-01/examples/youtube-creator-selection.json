@@ -1,0 +1,22 @@
+{
+  "input": "我是 YouTube 科技频道,每月需 20 首左右背景音乐,纯音乐即可,预算尽量低,要商用。",
+  "analysis": {
+    "商用": "是",
+    "人声": "否",
+    "API": "否,手动即可",
+    "预算": "尽量低",
+    "月产出": "~20首"
+  },
+  "output": {
+    "primary": "MusicGen (本地部署, MIT 许能, 0 边际成本)",
+    "primary_reason": "纯音乐+商用+低预算+月产出不大,本地跑 MusicGen-Large 完全免费且许可最宽松",
+    "fallback": "Stable Audio Open(需精确时长控制) 或 Suno Pro(后续想要人声片头曲)",
+    "compliance": "MusicGen 模型为 MIT;生成内容建议保留 prompt 记录备查",
+    "steps": [
+      "部署 audiocraft,选 MusicGen-Large",
+      "用 prompt 生成 30-60 秒片段试听筛选",
+      "导出 wav/mp3,标注生成工具与日期存档"
+    ]
+  },
+  "notes": "若不愿部署本地 GPU,主选改 Suno Pro $10/月,单首成本约 $0.5,仍满足商用。"
+}

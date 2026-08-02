@@ -1,0 +1,18 @@
+{
+  "input": "要做一个 2 分钟的写实风格产品宣传短片，1080p，需要人物角色一致性，预算 200 美元以内。",
+  "output": {
+    "recommendation": "Sora + Runway 组合",
+    "rationale": "需要角色一致性且总时长较长，Sora 的 character reference + 60s 单段能力最匹配；Runway 补特写/转场更灵活。",
+    "budget_allocation": {
+      "sora": "$120 (60%)",
+      "runway": "$24 (12%)",
+      "elevenlabs_dubbing": "$22 (11%)",
+      "suno_music": "$10 (5%)",
+      "retry_buffer": "$24 (12%)",
+      "total": "$200"
+    },
+    "workflow": ["分镜拆分为30个关键帧Prompt", "Sora 生成主体长镜头", "Runway 补特写与转场", "DaVinci Resolve 后期合成"],
+    "risks": ["Sora 价格/可用性上线前需复核", "同 Prompt 多次生成差异大，预留重试"]
+  },
+  "notes": "成本含30%重试预留；价格数据截至报告日期。"
+}

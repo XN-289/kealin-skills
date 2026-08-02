@@ -1,0 +1,16 @@
+{
+  "input": "我想用多 Agent 自动做：调研→写代码→写测试→审代码，可行吗？",
+  "output": {
+    "necessity": "需要多角色分工（调研/编码/测试/审查），适合多 Agent",
+    "decomposition": [
+      "调研 Agent：输入需求 → 输出结构化技术方案（schema：技术栈/接口/风险）",
+      "编码 Agent：输入方案 → 输出代码 + 自检报告",
+      "测试 Agent：输入代码 → 输出测试用例 + 通过率",
+      "审查 Agent：输入代码+测试 → 输出问题清单 + 是否可合入"
+    ],
+    "framework": "LangGraph（截至 YYYY-MM，以本地文档为准）：串行为主，审查失败可回环编码",
+    "handoff_checks": "每步产出做 schema 校验；审查 Agent 的'是否可合入'需人工 checkpoint 确认",
+    "fallback": "某 Agent 失败 → 重试 2 次 → 降级为人工介入；全链路记录日志可观测"
+  },
+  "notes": "确认必要性；交接 schema 校验；关键点人工确认；失败兜底。"
+}

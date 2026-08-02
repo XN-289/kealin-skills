@@ -1,0 +1,1 @@
+{"input":"一道需要3步计算的应用题","output":{"strategy":"few-shot CoT","prompt":"示例含推理过程→要求'先逐步推理再下结论'","verify":"对比直接答准确率"}}

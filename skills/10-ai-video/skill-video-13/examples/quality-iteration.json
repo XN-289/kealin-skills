@@ -1,0 +1,15 @@
+{
+  "input": "一段 AI 生成的产品视频，主体有闪烁和边缘伪影，需要优化。",
+  "output": {
+    "technical": {"frame_consistency": "不合格-闪烁", "artifact": "不合格-边缘扭曲", "motion": "合格", "sharpness": 0.85},
+    "perceptual": {"naturalness": 0.78, "style_consistency": 0.82},
+    "defects": ["帧闪烁", "边缘伪影"],
+    "iteration": [
+      {"step": 1, "change": "降低 motion_strength 高->中(单变量)", "result": "闪烁减轻"},
+      {"step": 2, "change": "加负面词 distorted edges + 降 creativity 0.3->0.2", "result": "伪影消除"}
+    ],
+    "threshold_met": true,
+    "notes": "每次只改一处便于归因；达标即停。"
+  },
+  "notes": "先定位再迭代；单变量改动可归因。"
+}

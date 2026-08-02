@@ -1,0 +1,16 @@
+{
+  "name": "批量AI处理场景",
+  "flow": "[Webhook触发] -> [Iterator拆分数组] -> [Filter过滤active] -> [HTTP调LLM] -> [Aggregator聚合] -> [HTTP输出]",
+  "modules": [
+    {"id": 1, "module": "gateway:CustomWebHook"},
+    {"id": 2, "module": "builtin:BasicIterator", "mapper": {"array": "{{1.body.data.items}}"}},
+    {"id": 3, "module": "builtin:Filter", "mapper": {"conditions": [{"field": "{{2.value.status}}", "operator": "equal", "value": "active"}]}},
+    {"id": 4, "module": "http:ActionSendData", "parameters": {"handleErrors": true, "maxRetries": 3},
+      "mapper": {"url": "https://api.openai.com/v1/chat/completions", "method": "POST",
+        "body": "{\"model\":\"gpt-4\",\"messages\":[{\"role\":\"user\",\"content\":\"{{2.value.text}}\"}]}"}},
+    {"id": 5, "module": "builtin:BasicAggregator", "parameters": {"aggregate": "json"},
+      "mapper": {"data": "{{4.data.choices[0].message.content}}", "original_id": "{{2.value.id}}"}},
+    {"id": 6, "module": "http:ActionSendData", "mapper": {"url": "https://api.example.com/output", "method": "POST", "body": "{{5.data}}"}}
+  ],
+  "_notes": "Iterator超1000 Bundle需分页；handleErrors+maxRetries处理限流；Aggregator聚合后批量输出省操作数"
+}

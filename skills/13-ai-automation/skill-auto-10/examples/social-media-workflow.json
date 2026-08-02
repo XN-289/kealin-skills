@@ -1,0 +1,27 @@
+{
+  "workflow": "AI社媒内容自动发布",
+  "content_generation": {
+    "model": "gpt-4o",
+    "strategy": "按平台规范生成多版本A/B测试",
+    "per_platform": true,
+    "include_cta": true,
+    "versions_per_topic": 3
+  },
+  "scheduling": {
+    "calendar": "内容日历按平台best_time_hours调度",
+    "timezone": "按目标受众时区",
+    "draft_mode": true
+  },
+  "publishing": {
+    "platforms": ["twitter", "linkedin", "instagram", "wechat"],
+    "human_review": "草稿待人工确认后发布",
+    "rate_limits": {"twitter": "300条/3小时", "wechat": "需审核"}
+  },
+  "monitoring": {
+    "keywords": ["品牌名", "竞品", "行业词"],
+    "sentiment_analysis": true,
+    "negative_alert": "负面情感>阈值实时通知",
+    "auto_reply": "常见评论自动回复，复杂转人工"
+  },
+  "_notes": "按平台规范分别适配非群发；草稿模式人工确认；舆情实时监控负面告警"
+}

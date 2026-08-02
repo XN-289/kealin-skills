@@ -1,0 +1,18 @@
+{
+  "observability_stack": {"metrics": "Prometheus+Thanos", "logs": "Loki+Grafana", "traces": "Jaeger+OpenTelemetry Collector"},
+  "node_log_schema": {
+    "fields": ["node_id","node_type","status","started_at","completed_at","duration_ms","input_summary","output_summary","error"],
+    "ai_call_fields": ["model","prompt_tokens","completion_tokens","total_tokens","latency_ms","time_to_first_token_ms","cost_usd","cached"]
+  },
+  "alerts": {
+    "workflow_success_rate": {"threshold": "<99%", "severity": "critical"},
+    "execution_p95": {"threshold": ">30s", "severity": "warning"},
+    "model_error_rate": {"threshold": ">1%", "severity": "critical"},
+    "daily_cost": {"threshold": ">预算80%", "severity": "warning"},
+    "per_call_cost": {"threshold": ">.50", "severity": "warning"}
+  },
+  "cost_tracking": {"dimensions": ["model","workflow","department"], "aggregation": "按维度拆分识别高消耗点"},
+  "optimization": ["缓存高频AI调用", "分类用mini模型", "批量API替代循环", "减少不必要节点"],
+  "sampling": {"errors": "100%", "normal": "10%"},
+  "_notes": "三支柱缺一不可；成本按维度拆；告警分级去噪；瓶颈用P95+追踪定位"
+}

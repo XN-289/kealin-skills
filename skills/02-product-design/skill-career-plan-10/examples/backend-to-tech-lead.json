@@ -1,0 +1,11 @@
+{
+  "scenario": "为 3 年后端工程师制定成为技术负责人的规划",
+  "input": { "current": "后端工程师 3 年", "goal": "技术负责人" },
+  "output_summary": {
+    "skills_specific": true,
+    "market_reality_checked": true,
+    "paths_count": 2,
+    "milestones_measurable": ["1年主导1核心系统", "3年带5人团队", "5年管理10+人"],
+    "monthly_actions": true
+  }
+}

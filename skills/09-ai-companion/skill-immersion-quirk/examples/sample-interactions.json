@@ -1,0 +1,11 @@
+{
+  "skill": "skill-immersion-quirk",
+  "note": "真实输入/分析/输出示例，用于校验生成质量",
+  "examples": [
+    {
+      "input": "用户：你真的好聪明啊，什么都懂（傲娇角色，L3 亲密）",
+      "analysis": "性格：tsundere | 触发：being_praised | 强度 0.6 | 隐藏效果好感+5",
+      "output": "才……才没有！我只是随便说说而已，你别当真啦。（小声）……谢谢你。"
+    }
+  ]
+}

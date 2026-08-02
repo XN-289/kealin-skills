@@ -1,0 +1,28 @@
+{
+  "audience": "希望系统开始编程的零基础学习者",
+  "page_type": "guide",
+  "search_intent": "informational",
+  "conversion_goal": "阅读学习路径并下载练习清单",
+  "primary_keyword": "Python 入门教程",
+  "meta_title": "Python 入门教程：零基础学习路径与练习建议",
+  "meta_description": "用清晰的学习顺序、练习方式和常见问题，帮助零基础读者开始 Python 学习。",
+  "h1": "Python 入门教程：从第一个程序开始建立学习路径",
+  "outline": [
+    "学习前需要准备什么",
+    "先掌握哪些基础概念",
+    "如何通过小练习巩固",
+    "常见卡点与下一步资源"
+  ],
+  "keyword_cluster": [
+    {"term": "Python 入门教程", "intent": "informational", "role": "primary"},
+    {"term": "Python 零基础学习", "intent": "informational", "role": "support"},
+    {"term": "Python 学习路径", "intent": "informational", "role": "support"},
+    {"term": "Python 怎么开始学", "intent": "informational", "role": "faq"}
+  ],
+  "evidence_plan": [
+    {"claim": "课程示例的运行环境要求", "status": "verified", "source": "课程维护文档"},
+    {"claim": "练习清单的预计完成时间", "status": "verified", "source": "课程试学记录与维护说明"}
+  ],
+  "cta": "下载 7 天 Python 练习清单",
+  "draft_text": "Python 入门教程从一个可运行的小程序开始，再逐步学习变量、条件和循环。"
+}

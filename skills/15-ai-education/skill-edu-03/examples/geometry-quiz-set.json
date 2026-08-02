@@ -1,0 +1,60 @@
+{
+  "input": "为'一元二次方程'生成3道选择题，含解析与干扰项诊断",
+  "questions": [
+    {
+      "question": "方程 x²-x-6=0 的解是？",
+      "options": {
+        "A": "x=3或x=-2",
+        "B": "x=2或x=-3",
+        "C": "x=3或x=2",
+        "D": "x=-3或x=-2"
+      },
+      "correct_answer": "A",
+      "explanation": "因式分解 (x-3)(x+2)=0，得 x=3 或 x=-2",
+      "bloom_level": "应用",
+      "difficulty": 0.5,
+      "distractor_analysis": {
+        "B": "符号搞反",
+        "C": "两根同号误判",
+        "D": "完全负号错误"
+      }
+    },
+    {
+      "question": "若一元二次方程一根为3、另一根为-2，则该方程可为？",
+      "options": {
+        "A": "x²-x-6=0",
+        "B": "x²+x-6=0",
+        "C": "x²-x+6=0",
+        "D": "x²+5x+6=0"
+      },
+      "correct_answer": "A",
+      "explanation": "两根3和-2 → (x-3)(x+2)=x²-x-6",
+      "bloom_level": "分析",
+      "difficulty": 0.35,
+      "distractor_analysis": {
+        "B": "两根和符号错",
+        "C": "常数项符号错",
+        "D": "两根积符号错"
+      }
+    },
+    {
+      "question": "下列说法正确的是？",
+      "options": {
+        "A": "判别式Δ<0时方程有两个不等实根",
+        "B": "Δ=0时有一个实根",
+        "C": "Δ>0时有两个不等实根",
+        "D": "Δ<0时无实根也无复根"
+      },
+      "correct_answer": "C",
+      "explanation": "Δ>0两不等实根，Δ=0两相等实根，Δ<0无实根(有复根)",
+      "bloom_level": "理解",
+      "difficulty": 0.6,
+      "distractor_analysis": {
+        "A": "Δ符号与根数关系颠倒",
+        "B": "Δ=0是两相等根",
+        "D": "复根存在，说法不全"
+      }
+    }
+  ],
+  "notes": "覆盖应用/分析/理解三层；干扰项均诊断错误概念；答案已验证。"
+}

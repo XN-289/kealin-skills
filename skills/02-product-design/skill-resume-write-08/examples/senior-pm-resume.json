@@ -1,0 +1,11 @@
+{
+  "scenario": "优化产品经理简历，目标某大厂高级产品经理",
+  "input": { "target_role": "高级产品经理", "experience_years": 5 },
+  "output_summary": {
+    "star_with_metrics": true,
+    "jd_keywords_matched": ["PRD", "数据驱动", "A/B测试", "AI产品"],
+    "length_pages": 2,
+    "ats_friendly": true,
+    "no_fabrication": true
+  }
+}

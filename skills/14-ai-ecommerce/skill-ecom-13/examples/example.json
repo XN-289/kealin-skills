@@ -1,0 +1,30 @@
+{
+  "input": "给保温杯店铺搭个日常经营看板。",
+  "output": {
+    "data_note": "指标值须接入平台后台真实数据，agent 不编造。",
+    "metrics": [
+      {
+        "metric": "GMV",
+        "formula": "下单金额",
+        "source": "店铺后台",
+        "status": "需接入"
+      },
+      {
+        "metric": "转化率",
+        "formula": "下单UV/访客UV",
+        "source": "后台",
+        "status": "需接入"
+      },
+      {
+        "metric": "客单价",
+        "formula": "GMV/下单数",
+        "source": "后台",
+        "status": "需接入"
+      }
+    ],
+    "structure": "总览(GMV/UV/转化率/客单)→下钻(流量来源/商品/时段)→告警(指标跌幅超阈值)",
+    "diagnosis": "GMV下跌先看流量与转化率分项",
+    "attribution": "建议末触归因起步，数据齐后转数据驱动归因"
+  },
+  "notes": "指标有口径且标数据源；未编造数值；归因有据。"
+}

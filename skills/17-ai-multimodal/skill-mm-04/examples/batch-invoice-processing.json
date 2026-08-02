@@ -1,0 +1,11 @@
+{
+  "input": "500张发票扫描件，提取发票号、金额、日期并录入ERP",
+  "pipeline": ["FileRouter 按 MIME/PDF 头路由", "PyMuPDF 提取文本", "文本为空降级 PaddleOCR", "GPT-4o 结构化字段提取", "字段置信度校验", "ERP 接口写入"],
+  "output": {
+    "total": 500,
+    "success": 495,
+    "needs_review": 5,
+    "review_reasons": ["3张图像过暗 OCR 置信度0.6", "2张发票号位数校验失败"],
+    "cost": {"total_tokens": 1850000, "time_minutes": 38, "estimated_usd": 42}
+  }
+}

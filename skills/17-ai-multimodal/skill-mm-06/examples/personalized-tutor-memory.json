@@ -1,0 +1,13 @@
+{
+  "input": "个性化数学辅导 Agent，需记住学生水平和薄弱点，针对性出题避免重复已掌握内容",
+  "memory_design": {
+    "core_memory": {"student_level": "初二", "weak_points": ["一元二次方程", "几何证明"], "mastery": {"代数基础": 0.9, "方程": 0.5}},
+    "archival_memory": "历史错题库，按知识点和难度索引",
+    "episodic_memory": "成功讲解案例（如何讲透韦达定理）做 few-shot"
+  },
+  "effect": {
+    "personalization": "出题自动跳过 mastery>0.85 的知识点，重点练薄弱项",
+    "continuity": "跨会话保持学习进度，无需学生重述",
+    "token_optimization": "core_memory 常驻约 300 tokens，错题按需检索"
+  }
+}

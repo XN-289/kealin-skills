@@ -1,0 +1,12 @@
+{
+  "input": "数据分析 Agent 需执行用户提交的 Python 代码生成图表，要求安全隔离",
+  "risk_analysis": "任意代码执行可能导致文件泄露、系统入侵、网络外联",
+  "sandbox_config": {
+    "isolation": "Docker 容器，禁止访问宿主文件系统",
+    "resource_limits": {"timeout_seconds": 10, "memory_mb": 512, "cpu": "1 core"},
+    "network": "禁止，除白名单域名（内部数据源）",
+    "code_precheck": ["扫描 import os/subprocess/socket", "扫描 exec/eval/__import__", "命中即拒"]
+  },
+  "output_filtering": "图表输出前扫描是否含密钥或内网地址",
+  "audit": "每次执行记录代码哈希、参数、耗时、结果状态，保留 90 天"
+}

@@ -1,0 +1,12 @@
+{
+  "input": "给电商做一个语音客服,用户用说的问订单状态,AI 语音回答。",
+  "output": {
+    "architecture": "自建流式管线",
+    "components": {"vad": "Silero VAD(轮次切换+打断)", "asr": "faster-whisper 流式(中文)", "dm": "LLM + 订单查询工具调用", "tts": "流式 TTS(低首包延迟)"},
+    "latency_target": {"end_to_end": "<1s", "first_audio": "<500ms"},
+    "capabilities": ["打断:用户开口即停当前TTS", "兜底:没听清->'请再说一遍'", "工具:调用订单系统查状态"],
+    "deployment": "服务端就近区域 + WebSocket 长连接 + 音频缓冲",
+    "deliverables": ["voice_agent_server (服务)", "client_sdk (前端接入)", "latency_report (实测)"]
+  },
+  "notes": "客服场景订单查询需接业务系统(LLM tool calling);延迟每降100ms体验明显提升。"
+}

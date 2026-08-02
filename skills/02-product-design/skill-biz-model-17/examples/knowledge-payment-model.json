@@ -1,0 +1,11 @@
+{
+  "scenario": "设计在线知识付费平台商业模式",
+  "input": { "product": "知识付费平台" },
+  "output_summary": {
+    "canvas_nine_filled": true,
+    "revenue_with_numbers": true,
+    "unit_economics": { "CAC": 150, "LTV": 800, "ltv_cac": 5.3, "gross_margin": "65%", "breakeven_users": 5000 },
+    "key_assumptions_validated": ["付费意愿", "2年留存"],
+    "concise": true
+  }
+}

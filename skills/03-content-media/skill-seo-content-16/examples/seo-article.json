@@ -1,0 +1,43 @@
+{
+  "input": "为一篇「Python入门」的博客做 SEO 优化，目标百度。",
+  "output": {
+    "engine": "百度",
+    "core_keyword": "Python入门",
+    "keywords": [
+      {
+        "keyword": "Python入门",
+        "type": "核心",
+        "volume": "待工具回填",
+        "difficulty": "待回填",
+        "usage": "Title+正文前100字"
+      },
+      {
+        "keyword": "Python零基础怎么学",
+        "type": "长尾",
+        "volume": "待回填",
+        "difficulty": "待回填",
+        "usage": "H2小标题"
+      },
+      {
+        "keyword": "Python安装教程",
+        "type": "相关",
+        "volume": "待回填",
+        "difficulty": "待回填",
+        "usage": "正文段落"
+      }
+    ],
+    "layout": {
+      "title": "Python入门：零基础怎么学（附安装教程）",
+      "description": "Python入门完整指南，零基础也能看懂……",
+      "first100": "正文前100字含「Python入门」",
+      "headings": "H2用长尾问句"
+    },
+    "structure": {
+      "length": "3000+（竞争度较高）",
+      "hierarchy": "H1→H2→H3",
+      "lists": "步骤用有序列表"
+    },
+    "note": "所有搜索量/竞争度需用百度指数等工具回填，未臆造"
+  },
+  "notes": "数据回填提示；质量优先。"
+}

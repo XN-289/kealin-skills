@@ -1,0 +1,21 @@
+{
+  "input": "分析法国大革命为何爆发，要呈现史学争论。",
+  "output": {
+    "object": "事件：1789法国大革命；问题：为何爆发",
+    "sources": {"primary": "三级会议记录、陈情书(cahiers de doléances)、俱乐部文件", "secondary": "Lefebvre/Soboul/Tocqueville/Furet"},
+    "context": {"politics": "绝对君主制财政危机", "economy": "连年歉收+国债", "thought": "启蒙思想普及", "international": "美国独立战争消耗"},
+    "causal_layers": {
+      "long_durée": "旧制度下贵族与第三等级的结构性矛盾、财政体制僵化(布罗代尔长时段)",
+      "conjoncture": "18世纪末经济周期性危机+启蒙思想扩散(局势)",
+      "événement": "1788-89财政破产、三级会议召开、巴士底狱(事件)",
+      "individual": "路易十六的犹疑、内克尔的去职(个人)"
+    },
+    "historiography": [
+      {"school": "社会解释(马克思主义)", "historian": "Lefebvre/Soboul", "core": "阶级矛盾(贵族vs资产阶级/农民)", "point_of_dispute": "强调阶级，淡化政治与文化"},
+      {"school": "政治/文化解释(修正派)", "historian": "Furet", "core": "政治语言与权力话语的革命", "point_of_dispute": "认为社会决定论过时"}
+    ],
+    "hindsight_warning": "当时人对结局开放可能性无预知，不可把共和与恐怖当作必然",
+    "impact": "短期：旧制度瓦解、恐怖统治；长期：现代政治(左/右、民族国家)的诞生"
+  },
+  "notes": "区分一手二手并考辨；因果分层；呈现史学争论与代表史家；警惕后见之明；无时代错置。"
+}

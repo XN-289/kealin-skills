@@ -1,0 +1,15 @@
+{
+  "input": "想把 Claude Code 接到 GitHub Actions，每次 PR 自动审代码并提评论，怎么做？",
+  "output": {
+    "claude_md": "写明：仓库目标、目录结构、测试命令 pnpm test、禁止改 lockfile、已知坑",
+    "ci_headless": {
+      "trigger": "pull_request",
+      "mode": "非交互/headless",
+      "permission": "只读仓库 + 只写 PR 评论，禁止 push、禁止递归删除",
+      "output": "结构化审查意见 → 通过 gh CLI 评论到 PR",
+      "model_note": "固定模型版本，截至 YYYY-MM，以本地 --help 为准"
+    },
+    "verification": "流水线对输出做格式校验，失败则不发布评论"
+  },
+  "notes": "权限最小化；headless 可复现；输出结构化便于验收。"
+}

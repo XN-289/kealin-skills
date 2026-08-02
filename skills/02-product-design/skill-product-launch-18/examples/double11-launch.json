@@ -1,0 +1,11 @@
+{
+  "scenario": "电商双11大促活动页上线方案",
+  "input": { "feature": "双11活动页", "risk": "高" },
+  "output_summary": {
+    "strategy": "灰度 1%→5%→20%→100%",
+    "checklist_signed": ["代码review", "测试", "性能", "安全", "监控", "回滚"],
+    "rollback": { "trigger": "错误率>1% 或 P99>3s", "time": "<10分钟" },
+    "no_full_launch_at_peak": true,
+    "oncall_24h": true
+  }
+}

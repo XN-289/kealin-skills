@@ -1,0 +1,22 @@
+{
+  "input": "保温杯进货40元，想定价，目标毛利40%以上。",
+  "output": {
+    "cost_note": "物流/佣金/营销/退货需用户补全，agent 不编造；毛利为估算。",
+    "cost_structure": {
+      "purchase": 40,
+      "logistics": "待补",
+      "commission": "待补",
+      "marketing": "待补",
+      "return_loss": "待补"
+    },
+    "price_bands": {
+      "break_even": "待各项补全后测算",
+      "target_margin_price": "进货40÷(1-0.40)≈67元（仅按进货估算，实际须加全成本）",
+      "competitor_range": "待补（来源待提供）"
+    },
+    "promotion": "促销原价须有真实成交记录，不得虚构",
+    "dynamic_rule": "库存>500可提价5%；库存<100转促销；竞品价低于我方5%内跟进",
+    "disclaimer": "价格有时效，毛利为估算"
+  },
+  "notes": "未编造成本与竞品价；促销原价合规；毛利标估算。"
+}

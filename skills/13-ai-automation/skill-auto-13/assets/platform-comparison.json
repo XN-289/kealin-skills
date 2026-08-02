@@ -1,0 +1,14 @@
+{
+  "platforms": {
+    "dify": {"type": "AI应用平台", "self_hosted": true, "ai_native": true, "best_for": ["AI应用","RAG","Agent","聊天机器人"], "deploy": "Docker Compose/K8s"},
+    "appsmith": {"type": "内部工具平台", "self_hosted": true, "ai_native": false, "best_for": ["内部管理工具","数据仪表盘","CRUD应用"], "deploy": "Docker/K8s"},
+    "budibase": {"type": "内部应用平台", "self_hosted": true, "ai_native": false, "best_for": ["内部应用","表单","审批"], "deploy": "Docker"},
+    "refine": {"type": "后台管理框架", "self_hosted": true, "ai_native": false, "best_for": ["后台管理","CRM","ERP","SaaS仪表盘"], "deploy": "Vercel/Docker"},
+    "bubble": {"type": "全栈No-Code", "self_hosted": false, "ai_native": false, "best_for": ["Web应用MVP","SaaS"], "deploy": "SaaS"},
+    "flutterflow": {"type": "移动/桌面应用", "self_hosted": false, "ai_native": false, "best_for": ["移动App","跨平台"], "deploy": "SaaS/导出代码"},
+    "supabase": {"type": "后端即服务", "self_hosted": true, "ai_native": true, "best_for": ["后端","认证","pgvector向量库"], "deploy": "Docker/Cloud"},
+    "n8n": {"type": "工作流自动化", "self_hosted": true, "ai_native": true, "best_for": ["自动化","数据管道","AI工作流"], "deploy": "Docker/npm"}
+  },
+  "selection_weights": {"ai_capability": 0.30, "scene_match": 0.25, "self_hosted": 0.15, "community": 0.15, "customization": 0.15},
+  "typical_stack": "前端(Bubble/FlutterFlow/Appsmith) + AI后端(Dify) + 数据库(Supabase) + 自动化(n8n)"
+}

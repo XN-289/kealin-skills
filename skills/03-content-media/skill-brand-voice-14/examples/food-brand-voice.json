@@ -1,0 +1,35 @@
+{
+  "input": "给一个面向年轻人的平价轻食品牌定义内容调性。",
+  "output": {
+    "brand": "平价轻食",
+    "keywords": [
+      "轻松",
+      "真诚",
+      "健康不装",
+      "有点幽默"
+    ],
+    "dimensions": {
+      "formality": "低-口语化",
+      "liveliness": "高-爱用emoji",
+      "expertise": "中-讲营养但不学术",
+      "warmth": "高-像朋友"
+    },
+    "vocab": {
+      "recommended": "清爽、饱腹不腻、真材实料",
+      "forbidden": "极致/最强/绝绝子",
+      "catchphrase": "今天也好好吃饭呀"
+    },
+    "scenes": {
+      "announce": "清晰+轻松",
+      "service": "真诚道歉+具体方案",
+      "daily": "朋友聊天+emoji",
+      "crisis": "真诚不卖萌"
+    },
+    "examples": {
+      "do": "「这碗饱腹到下午都不饿～」",
+      "dont": "「全网最强轻食！！！绝绝子」"
+    },
+    "checklist": "发布前查：有无禁用词/是否符合场景语气/有无口头禅"
+  },
+  "notes": "基于真实定位；正反例齐全。"
+}

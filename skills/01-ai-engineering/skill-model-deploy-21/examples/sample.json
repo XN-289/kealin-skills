@@ -1,0 +1,1 @@
+{"input":"7B 模型上线，p99<2s，QPS 50，单卡 24G","output":{"runtime":"vllm","quant":"awq-int4 省显存","batching":"continuous","note":"评估量化后任务指标，灰度上线"}}

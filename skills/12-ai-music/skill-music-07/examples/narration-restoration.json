@@ -1,0 +1,10 @@
+{
+  "input": "一段室内录制的人声旁白,有空调底噪,偶尔爆音,电平忽大忽小,要发 YouTube。",
+  "output": {
+    "diagnosis": ["恒定底噪(空调)", "瞬态爆音", "电平波动"],
+    "chain": ["RNNoise 轻度降噪(强度0.3, 防伪影)", "EQ: 高通80Hz + 3.5kHz提亮2dB", "压缩: ratio3:1 threshold-18dB", "限幅 TP-1dB", "loudnorm 两遍到 -14 LUFS"],
+    "result": {"integrated_lufs": -14.0, "true_peak": "-1.0 dBTP"},
+    "deliverables": ["narration_raw.wav (原件)", "narration_master.wav (母带)"]
+  },
+  "notes": "降噪宁可留微底噪也别清到出'水声';爆音处单独 De-click。"
+}

@@ -1,0 +1,28 @@
+{
+  "input": "给我设计一个订单 API，要分页、统一错误、能删除但得安全。",
+  "output": {
+    "overview": "基础路径 /v1，JWT 鉴权，版本 v1",
+    "endpoints": [
+      "POST /v1/orders 创建订单（需 order:write）",
+      "GET /v1/orders 分页查询（cursor 分页，需 order:read）",
+      "DELETE /v1/orders/{id} 删除订单（需 order:delete，敏感操作待人工确认鉴权）"
+    ],
+    "error_model": {
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "无权限",
+        "details": {}
+      }
+    },
+    "error_codes": [
+      "INVALID_PARAM",
+      "NOT_FOUND",
+      "FORBIDDEN",
+      "CONFLICT"
+    ],
+    "needs_verification": [
+      "DELETE 端点的 order:delete 权限需人工确认是否覆盖越权场景"
+    ]
+  },
+  "notes": "契约先行；统一错误；敏感操作标权限并人工确认。"
+}

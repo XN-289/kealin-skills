@@ -1,0 +1,15 @@
+{
+  "input": "用户下单偶发 500，日志只看到 TypeError: Cannot read price of undefined，怎么查？",
+  "output": {
+    "minimal_repro": "构造一个商品已下架但购物车仍引用的场景 → 必现",
+    "root_cause_hypothesis": "商品被下架后 price 变 undefined，订单计算未做空值判断",
+    "evidence": "堆栈指向 calculateTotal；断点确认 item.price 为 undefined",
+    "ruled_out": [
+      "并发问题（单线程复现）",
+      "数据库返回错误（price 字段确实缺失）"
+    ],
+    "fix": "在 calculateTotal 加空值校验 + 购物车加载时过滤已下架商品（一次改一处：先加校验）",
+    "verification": "最小用例通过 + 12 个回归测试 passed，无新问题"
+  },
+  "notes": "先复现再改；证据支撑根因；一次改一处；治根因不治症状。"
+}

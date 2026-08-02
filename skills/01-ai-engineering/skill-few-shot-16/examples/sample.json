@@ -1,0 +1,1 @@
+{"input":"让模型把用户反馈分3类，输出JSON","output":{"examples":"3类各一个+一个易混淆边界","format":"统一{category,reason}","check":"跑边界用例验证分类逻辑"}}

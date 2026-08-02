@@ -1,0 +1,13 @@
+# AI成熟度五维评估（1-5级）
+dimensions:
+  strategy_leadership: {weight: 0.25, desc: "高管支持、明确战略、资源承诺", evidence: "战略文档"}
+  data_foundation: {weight: 0.25, desc: "数据质量、治理、基础设施", evidence: "数据审计报告"}
+  technology_platform: {weight: 0.20, desc: "AI/ML平台成熟度、集成、DevOps", evidence: "技术架构评审"}
+  organizational_capability: {weight: 0.15, desc: "AI人才密度、培训、跨部门协作", evidence: "HR数据、调研"}
+  governance_process: {weight: 0.15, desc: "模型生命周期、伦理审查、合规", evidence: "流程文档审查"}
+levels:
+  1: "初始期(零散实验)"
+  2: "实验期(独立POC未规模化)"
+  3: "试点期(有组织地试点)"
+  4: "扩展期(多场景规模化)"
+  5: "成熟期(AI融入核心业务)"

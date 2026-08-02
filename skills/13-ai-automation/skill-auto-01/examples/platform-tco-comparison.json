@@ -1,0 +1,14 @@
+{
+  "scenario": "small_team_3p",
+  "description": "初创公司/小团队(3人), 1000次工作流执行/月, 500次AI调用",
+  "platforms": {
+    "n8n_self_hosted": {"subscription": "", "server": "-30/月(1核2G)", "ai_api": "-20", "hidden": "需兼职运维", "total": "-50/月"},
+    "n8n_cloud": {"subscription": "€20/月(Starter)", "server": "", "ai_api": "-20", "total": "€20+-20/月"},
+    "make": {"subscription": "/月(Core,10000ops)", "ai_api": "-20", "total": "-29/月", "note": "按ops计费，超出需升级"},
+    "zapier": {"subscription": ".99/月(Professional,750tasks)", "total": ".99/月", "note": "超出.04/task"},
+    "dify_self_hosted": {"subscription": "", "server": "-30", "ai_api": "-20", "total": "-50/月"},
+    "coze": {"subscription": "", "total": "/月", "note": "免费有限制，中文场景首选"}
+  },
+  "recommendation": "预算紧+需通用自动化 → n8n Cloud; 纯AI场景 → Coze/Dify",
+  "hidden_cost_note": "部署工时(/h): n8n自托管8h/n8n云2h/make3h/dify自托管12h/coze1h，隐性成本通常占TCO的30-50%"
+}

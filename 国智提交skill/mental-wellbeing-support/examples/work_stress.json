@@ -1,0 +1,11 @@
+{
+  "stress_level": 8,
+  "duration_days": 10,
+  "sleep_disruption": true,
+  "daily_function_impact": "mild",
+  "immediate_danger": false,
+  "self_harm_thoughts": false,
+  "main_concern": "下班后脑中反复担忧项目，难以入睡",
+  "main_stressor": "项目截止日期临近且任务优先级不断变化",
+  "support_people": ["朋友小林"]
+}

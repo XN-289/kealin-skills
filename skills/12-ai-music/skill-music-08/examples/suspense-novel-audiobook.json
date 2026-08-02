@@ -1,0 +1,10 @@
+{
+  "input": "一部 12 章的中文悬疑小说,约 8 万字,做成 ACX 标准有声书。",
+  "output": {
+    "voice_plan": {"narrator": "Fish Audio 沉稳中性女声(全书旁白)", "detective": "低沉男声", "suspect": "尖锐女声", "witness": "普通青年男声"},
+    "workflow": "清洗文本+角色标注 -> 按章切分 -> 逐章逐段TTS -> 句间300ms停顿 -> 章级母带(-20LUFS, -3dBTP) -> 头尾静音 -> 导出MP3 44.1kHz",
+    "acx_check": {"format": "MP3", "sample_rate": "44.1kHz", "lufs": "-20", "true_peak": "-3dBTP", "head_tail_silence": "0.5-1s"},
+    "deliverables": ["chapter01-12.mp3", "cover.jpg", "metadata.xml", "loudness_report.json"]
+  },
+  "notes": "悬疑类旁白忌过强情感,中性稳定最耐听;角色对白从旁白切出单独合成再嵌回。"
+}

@@ -1,0 +1,16 @@
+{
+  "input": "我想研究城市青年的'社会阶层认同'，设计一份线上问卷，样本约500。",
+  "output": {
+    "research_question": "城市青年(22-35岁)的社会阶层主观认同受哪些因素影响？",
+    "hypothesis": "经济资本与文化资本越高，主观阶层认同越高；关系方向正向",
+    "operationalization": [
+      {"concept": "社会阶层认同", "dimension": "主观认同", "indicator": "自评阶层等级", "item": "Q1:你认为自己处于社会上哪个阶层(1-10)", "scale": "主观阶梯量表"},
+      {"concept": "经济资本", "dimension": "收入与资产", "indicator": "家庭年收入/房产", "item": "Q3-Q4", "scale": "填答"},
+      {"concept": "文化资本", "dimension": "教育", "indicator": "受教育年限", "item": "Q5", "scale": "填答"}
+    ],
+    "sampling": "线上方便样本+配额(按城市层级配额)，仅探索性，不可推论全国总体",
+    "reliability_validity": "量表用 Cronbach α 检验内部一致性；主观阶梯量表已有建构效度文献支持",
+    "bias_control": "收入题为敏感项，置于问卷后段，提供区间选项降低拒答"
+  },
+  "notes": "完成了操作化(概念→维度→指标→题项)；抽样如实标注方便样本不可推论；敏感题有减偏措施。"
+}

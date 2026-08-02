@@ -1,0 +1,15 @@
+{
+  "input": "帮我生成 5 个全球城市航拍纪录片的 Prompt，统一风格。",
+  "output": {
+    "style_anchor": "Documentary style, 4K, professional cinematography, smooth gimbal movement",
+    "template": "[Aerial/Drone shot] of [城市] [地标特征], [时间]. Camera [运镜], [高度]. [光线], [氛围]. Documentary style, 4K, professional cinematography, [特殊效果].",
+    "prompts": {
+      "shanghai": "Aerial drone shot of Shanghai Pudong skyline at blue hour, Oriental Pearl Tower dominating the frame. Camera slowly rises from river level to reveal the full skyline. Soft twilight glow, city lights illuminating. Documentary style, 4K, smooth gimbal movement, light trails from Huangpu River boats.",
+      "tokyo": "Aerial shot of Tokyo Shibuya crossing at night, thousands crossing in organized chaos, LED billboards illuminating. Camera directly overhead, slowly zooming in. Neon-drenched, rain-slicked streets reflecting lights. Documentary style, 4K, time-lapse hybrid.",
+      "new_york": "Drone shot of Manhattan Central Park at golden hour, surrounded by skyscrapers casting long shadows. Camera tracking south along the park. Warm autumn colors. Documentary style, 4K, anamorphic lens flare.",
+      "paris": "Aerial view of Paris Eiffel Tower at dusk, Seine reflecting warm sky. Smooth orbital camera around the tower. Romantic golden-pink twilight. Documentary style, 4K, gentle lens flare.",
+      "dubai": "Drone shot of Dubai Palm Jumeirah at midday, turquoise Gulf contrasting with white sand. Camera pulls back to reveal palm shape. Harsh desert sunlight. Documentary style, 4K, vibrant saturated colors."
+    }
+  },
+  "notes": "所有 Prompt 共用风格锚短语保证一致性；每段含明确运镜。"
+}

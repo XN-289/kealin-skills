@@ -1,0 +1,14 @@
+{
+  "input": "多轮对话客服系统，需查询订单、处理退款、转人工，要求生产级稳定",
+  "analysis": {
+    "needs": ["复杂状态管理", "人机协作", "会话恢复", "生产就绪"],
+    "decision_path": "生产部署且复杂状态 -> LangGraph"
+  },
+  "output": {
+    "primary_framework": "LangGraph",
+    "reason": "状态图管理多轮对话流，检查点支持会话恢复，生产就绪度优秀",
+    "alternatives": ["CrewAI（流水线更简洁但不适合复杂状态）", "AutoGen（偏多 Agent 对话，客服场景过重）"],
+    "key_features_used": ["StateGraph 条件分支", "checkpoint 会话恢复", "streaming 降低首字延迟"],
+    "risk_note": "学习曲线高，团队需 1-2 周上手"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "scenario": "准备某大厂高级产品经理面试",
+  "input": { "company": "某大厂", "role": "高级产品经理" },
+  "output_summary": {
+    "intro_versions": ["1分钟", "3分钟", "5分钟"],
+    "star_stories_count": 9,
+    "story_dimensions": ["领导力", "协作", "挑战", "创新"],
+    "quantified_results": true,
+    "reverse_questions_depth": true
+  }
+}

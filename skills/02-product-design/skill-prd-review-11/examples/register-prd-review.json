@@ -1,0 +1,12 @@
+{
+  "scenario": "评审用户注册功能 PRD",
+  "input": { "prd": "用户注册功能 PRD" },
+  "output_summary": {
+    "dimensions_checked": ["完整性", "一致性", "可执行性", "风险"],
+    "issues": [
+      { "severity": "Major", "location": "验收标准", "issue": "用户能成功注册不可测", "fix": "改为 Given/When/Then" }
+    ],
+    "conclusion": "有条件通过",
+    "every_issue_has_fix": true
+  }
+}

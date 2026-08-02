@@ -1,0 +1,35 @@
+{
+  "input": "预算5万元，做家居用品，目标淘宝，帮我分析选品方向。",
+  "output": {
+    "data_note": "以下市场数据为示例占位，正式输出须由用户填入真实来源数字；agent 不替用户编造。",
+    "candidates": [
+      {
+        "product": "桌面收纳盒",
+        "blue_ocean_index": 8.5,
+        "competition": "低",
+        "grade": "A"
+      },
+      {
+        "product": "创意挂钩",
+        "blue_ocean_index": 6.2,
+        "competition": "中低",
+        "grade": "B"
+      }
+    ],
+    "recommended": {
+      "product": "桌面收纳盒",
+      "target": "办公白领",
+      "price_band": "29-59元",
+      "expected_monthly_sales": "200-500件（预估，须实测验证）"
+    },
+    "score_card": {
+      "market": 24,
+      "competition": 22,
+      "profit": 21,
+      "supply_chain": 16,
+      "total": 83,
+      "grade": "A"
+    }
+  },
+  "notes": "所有数字标注来源与时效；销量为预估值已声明；蓝海指数可复算。"
+}

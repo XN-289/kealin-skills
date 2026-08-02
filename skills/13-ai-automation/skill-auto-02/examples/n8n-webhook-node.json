@@ -1,0 +1,23 @@
+{
+  "name": "客户询盘接收",
+  "type": "n8n-nodes-base.webhook",
+  "typeVersion": 2,
+  "position": [250, 300],
+  "id": "webhook-001",
+  "parameters": {
+    "httpMethod": "POST",
+    "path": "customer-inquiry",
+    "authentication": "headerAuth",
+    "responseMode": "lastNode",
+    "options": {
+      "responseHeaders": {
+        "entries": [
+          {"name": "Content-Type", "value": "application/json"},
+          {"name": "X-Request-Id", "value": "={{ .requestId }}"}
+        ]
+      }
+    }
+  },
+  "webhookId": "wh-customer-inquiry",
+  "_notes": "authentication=headerAuth 引用预先配置的 header 凭证；responseMode=lastNode 用最后一个节点输出作为HTTP响应；长任务改用 responseMode=onReceived 先返回202再异步处理"
+}

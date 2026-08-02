@@ -1,0 +1,40 @@
+{
+  "input": "高数下学期，距期末 10 天，每天 4 小时，目标 80 分，有近 3 年真题。",
+  "output": {
+    "total_budget_hours": 40,
+    "quadrant": [
+      {
+        "priority": "P0",
+        "point": "多元函数偏导数与全微分",
+        "freq": "高频",
+        "score": "高",
+        "require": "能算"
+      },
+      {
+        "priority": "P0",
+        "point": "二重积分计算",
+        "freq": "高频",
+        "score": "高",
+        "require": "能算"
+      },
+      {
+        "priority": "P1",
+        "point": "格林公式",
+        "freq": "中频",
+        "score": "中",
+        "require": "能算且能述"
+      }
+    ],
+    "must_memorize": [
+      "偏导数链式法则",
+      "极坐标变换公式 dxdy=rdrdθ"
+    ],
+    "plan": {
+      "day1-6": "P0 全覆盖加手算练习",
+      "day7-8": "P1 与低频高分(级数)",
+      "day9-10": "2 套真题全真模拟"
+    },
+    "disclaimer": "不保证押题命中率，仅为基于历年频率的复习侧重建议。"
+  },
+  "notes": "40 小时优先保 P0 计算题。"
+}

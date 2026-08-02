@@ -1,0 +1,28 @@
+{
+  "input": "给一个计算折扣的函数 applyDiscount(price, rate) 生成测试。",
+  "output": {
+    "contract": "applyDiscount(price>=0, 0<=rate<=1) -> price*(1-rate)；非法输入抛错",
+    "cases": {
+      "normal": [
+        "原价 100 打 0.2 → 80",
+        "原价 50 打 0 → 50",
+        "原价 100 打 1 → 0"
+      ],
+      "boundary": [
+        "price=0 → 0",
+        "rate=0 → 原价",
+        "rate=1 → 0"
+      ],
+      "exception": [
+        "price<0 抛错",
+        "rate<0 抛错",
+        "rate>1 抛错",
+        "非数字输入抛错"
+      ]
+    },
+    "data_strategy": "用工厂函数生成确定性价格，不依赖随机；无外部依赖无需 mock",
+    "validity_check": "把实现里 *(1-rate) 改成 *(1+rate) → 4 个用例变红 → 测试有效",
+    "coverage": "语句覆盖 100%，分支覆盖 100%"
+  },
+  "notes": "覆盖边界异常；确定性数据；改坏验证有效性；测契约不测实现。"
+}

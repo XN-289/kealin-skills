@@ -1,0 +1,16 @@
+{
+  "scoring_model": {
+    "weights": {"business_impact": 0.30, "feasibility": 0.25, "data_readiness": 0.20, "time_to_value": 0.15, "risk_level": 0.10},
+    "recommendation": {">=8": "强烈推荐-高价值低风险", ">=6.5": "推荐-需关注风险", ">=5": "可选-条件成熟后启动", "<5": "不推荐-风险过高"}
+  },
+  "example_manufacturing": {
+    "candidate_1": {"name": "视觉质检系统", "score": 8.2, "recommendation": "强烈推荐",
+      "business_value": "漏检率3%→0.5%，年省900万", "feasibility": "CV成熟开源丰富",
+      "data_ready": "已有缺陷图5000张", "cost": "150万", "duration": "16周",
+      "roi_year1": "成本180万，收益720万(风险调整)，ROI 300%，回收期3个月"},
+    "candidate_2": {"name": "预测性维护", "score": 7.5, "recommendation": "推荐",
+      "business_value": "减少非计划停机40%，年省800万", "cost": "200万", "duration": "20周"}
+  },
+  "phases": {"prep": "2-3周(数据质量>90%)", "dev": "4-6周(准确率>基线)", "trial": "4-6周(使用率>70%)", "eval": "2周(ROI>0)"},
+  "_notes": "业务价值驱动；加权评分筛选；首试点高价值低风险快见效；ROI风险调整"
+}

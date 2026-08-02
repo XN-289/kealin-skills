@@ -1,0 +1,11 @@
+{
+  "input": "保温杯淘宝主图，要白底+卖点角标，给生图提示词。",
+  "output": {
+    "platform_size": "800×800，1:1，安全边距40px（以平台最新规则为准）",
+    "visual_plan": "白底居中展示保温杯45度角，右上角卖点角标「24H保温」，左下品牌LOGO",
+    "prompt_positive": "product photo of a stainless steel thermos, 316 interior, matte finish, centered, 45-degree angle, pure white background, studio softbox lighting, high detail, ecommerce main image, 1:1",
+    "prompt_negative": "text, watermark, blurry, distorted, extra objects, hands",
+    "compliance": "效果图为真实拍摄；卖点角标内容须有测试依据"
+  },
+  "notes": "提示词可复现；未夸大效果；角标卖点需有依据。"
+}

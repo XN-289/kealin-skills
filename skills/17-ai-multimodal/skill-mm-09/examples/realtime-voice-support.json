@@ -1,0 +1,12 @@
+{
+  "input": "实时语音客服，用户语音询问订单状态，需支持中途打断和追问",
+  "architecture": {
+    "transport": "WebSocket 长连接",
+    "pipeline": "服务端 VAD -> 流式 ASR -> 流式 LLM -> 流式 TTS",
+    "latency_target": "用户说完到 AI 出声小于 800ms",
+    "interruption": "检测用户开口立即 response.cancel 停止 AI 输出",
+    "context": "保留最近 5 轮对话支持指代消解"
+  },
+  "quality_metrics": {"asr_accuracy": 0.96, "avg_latency_ms": 620, "interruption_success_rate": 0.94},
+  "degradation": "弱网时降音频采样率到 8kHz 保基本可用"
+}

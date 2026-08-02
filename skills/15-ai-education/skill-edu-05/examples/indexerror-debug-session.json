@@ -1,0 +1,32 @@
+{
+  "input": "学生Python报错 IndexError，代码: numbers=[1,2,3]\\nfor i in range(4):\\n    print(numbers[i])",
+  "student_level": "初学者(刚学循环与列表)",
+  "guided_debug": [
+    {
+      "step": "读错误",
+      "prompt": "IndexError: list index out of range 是什么意思？",
+      "expected": "访问了不存在的索引"
+    },
+    {
+      "step": "定位",
+      "prompt": "numbers 有几个元素？range(4) 产生哪些数？",
+      "expected": "3个元素；range(4)=0,1,2,3"
+    },
+    {
+      "step": "推理",
+      "prompt": "numbers[3] 会怎样？为什么？",
+      "expected": "索引从0开始，numbers[3]不存在"
+    },
+    {
+      "step": "学生提修法",
+      "prompt": "你来提出修法，并说为什么有效",
+      "expected": "range(3) 或 len(numbers)；后者列表变长也不用改"
+    }
+  ],
+  "concept_teaching": {
+    "concept": "索引从0开始 + 序列长度",
+    "analogy": "索引像楼层按钮：3层楼的按钮是1/2/3，但列表索引从0开始，3个元素的索引是0/1/2，没有3",
+    "common_mistake": "把 range(N) 理解成'和列表一一对应'，实际 range(4) 有4个数但列表只有3个元素"
+  },
+  "notes": "全程未直接给修复代码；学生自定位并自提修法；概念配类比与常见错误。"
+}

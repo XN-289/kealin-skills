@@ -1,0 +1,24 @@
+{
+  "pipeline": "电商商品数据ETL",
+  "extract": {
+    "tool": "Playwright(动态渲染) + BeautifulSoup(解析)",
+    "anti_scraping": {"user_agent_rotation": true, "proxy_pool": true, "request_interval_ms": 2000, "respect_robots_txt": true},
+    "selectors": {"title": "h1.product-title", "price": ".price-current", "reviews": ".review-count"}
+  },
+  "ai_extract": {
+    "model": "gpt-4o-mini",
+    "fields": ["product_category", "key_features", "sentiment"],
+    "output_format": "json",
+    "confidence_threshold": 0.8,
+    "human_review": "低于阈值标记人工校验"
+  },
+  "transform": {
+    "dedup_key": "product_url",
+    "standardize": ["date", "price", "currency"],
+    "validate": ["required_fields", "format", "range"]
+  },
+  "load": {"target": "PostgreSQL", "mode": "upsert_by_business_key"},
+  "resilience": {"checkpoint": true, "resume_from_breakpoint": true, "idempotent": true},
+  "monitoring": {"quality_score_threshold": 0.95, "alert_on_low_quality": true},
+  "_notes": "动态渲染用Playwright；AI提取设置信度阈值；幂等upsert防重复；检查点支持断点续传"
+}

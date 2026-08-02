@@ -1,0 +1,8 @@
+{
+  "twitter": {"name": "Twitter/X", "max_length": 280, "hashtag_style": "少而精1-3个", "tone": "casual", "media": ["image","video","gif","poll"], "best_time_hours": [8,12,17,20]},
+  "linkedin": {"name": "LinkedIn", "max_length": 3000, "hashtag_style": "专业3-5个", "tone": "professional", "media": ["image","video","document","article"], "best_time_hours": [8,10,12,17]},
+  "instagram": {"name": "Instagram", "max_length": 2200, "hashtag_style": "多10-15个", "tone": "casual", "media": ["image","video","reel","story","carousel"], "best_time_hours": [11,13,17,19]},
+  "facebook": {"name": "Facebook", "max_length": 63206, "hashtag_style": "少或无", "tone": "casual", "media": ["image","video","link","event"], "best_time_hours": [9,13,15]},
+  "telegram": {"name": "Telegram", "max_length": 4096, "hashtag_style": "频道式", "tone": "casual", "media": ["image","video","document","poll"], "best_time_hours": [10,14,18,21]},
+  "wechat": {"name": "微信公众号", "max_length": 20000, "hashtag_style": "无", "tone": "formal", "media": ["图文","video"], "best_time_hours": [8,12,20], "note": "需审核不能完全自动"}
+}

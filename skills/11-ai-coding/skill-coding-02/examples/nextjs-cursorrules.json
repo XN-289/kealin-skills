@@ -1,0 +1,14 @@
+{
+  "input": "Cursor 项目是 Next.js + Prisma + Tailwind，生成代码风格不统一，怎么配 .cursorrules？",
+  "output": {
+    "cursorrules": [
+      "技术栈：Next.js 14 App Router、TypeScript strict、Prisma、Tailwind CSS",
+      "命名：组件 PascalCase，工具函数 camelCase，类型用 type 而非 interface",
+      "测试：Vitest + Testing Library",
+      "禁止：不用 any、不用默认导出、不用内联样式"
+    ],
+    "context_strategy": "改登录逻辑时 @file app/login/page.tsx 与 @file lib/auth.ts；不要 @folder 整个 app",
+    "privacy": "企业代码：确认 Settings → Privacy Mode 已开启，代码不用于训练"
+  },
+  "notes": "规则具体可验证；引用精确到文件；隐私模式显式确认。"
+}

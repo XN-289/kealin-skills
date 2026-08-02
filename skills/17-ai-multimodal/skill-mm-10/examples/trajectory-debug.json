@@ -1,0 +1,12 @@
+{
+  "input": "数据分析 Agent 执行 查询上月销售TOP10并生成图表 时失败，需定位根因",
+  "trajectory_replay": {
+    "step_1": "thinking: 理解任务，规划 SQL 查询",
+    "step_2": "tool_call: 执行 SQL 查询上月销售",
+    "step_3": "tool_result: 返回空结果集（异常）",
+    "step_4": "response: 报告无数据"
+  },
+  "root_cause": "Agent 生成的 SQL 日期范围用了当月而非上月（日期计算错误）",
+  "fix_suggestion": "系统提示词增加日期计算的 few-shot 示例，明确 上月 的 SQL 写法",
+  "verification": "修复后重跑该用例及 10 个相似日期任务，全部通过"
+}

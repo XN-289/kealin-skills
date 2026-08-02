@@ -1,0 +1,67 @@
+{
+  "input": "我英语大概B1水平，想练餐厅点餐场景",
+  "session": {
+    "learner_level": "B1",
+    "scenario": "餐厅点餐"
+  },
+  "dialogue": [
+    {
+      "role": "AI",
+      "content": "Good evening! Welcome to La Maison. Do you have a reservation?"
+    },
+    {
+      "role": "learner",
+      "content": "Yes, I want a table for two."
+    },
+    {
+      "role": "AI",
+      "content": "Right this way. Would you like to see the menu?"
+    },
+    {
+      "role": "learner",
+      "content": "I want a beef steak, medium rare please."
+    }
+  ],
+  "corrections": [
+    {
+      "original": "I want a table for two.",
+      "corrected": "I'd like a table for two, please.",
+      "error_type": "表达不地道",
+      "rule": "点餐/请求用 I'd like 比 I want 更礼貌",
+      "examples": [
+        "I'd like to order now.",
+        "Could I have the menu?"
+      ]
+    },
+    {
+      "original": "I want a beef steak, medium rare please.",
+      "corrected": "I'll have the beef steak, medium rare, please.",
+      "error_type": "表达不地道",
+      "rule": "餐厅点单用 I'll have 比 I want 地道",
+      "examples": [
+        "I'll have the salmon.",
+        "I'll go with the pasta."
+      ]
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "medium rare",
+      "meaning": "三分熟(牛排)",
+      "collocations": [
+        "medium rare steak",
+        "cooked medium rare"
+      ],
+      "examples": [
+        "I'd like my steak medium rare.",
+        "Is medium rare okay for you?"
+      ]
+    }
+  ],
+  "review_schedule": {
+    "day1": "填空: I'd ___ a table for two.",
+    "day3": "造句: 用 I'll have 点一道菜",
+    "day7": "口语: 完整点餐对话"
+  },
+  "notes": "全程未打断纠错；表达不地道项均附规则与地道替代；复习形式递进。"
+}

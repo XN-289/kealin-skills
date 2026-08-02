@@ -1,0 +1,1 @@
+{"input":"做一个暴露本地文件搜索工具的 MCP server，给 Claude Code 用","output":{"transport":"stdio","tool":{"name":"search_files","description":"在指定目录按名称搜索文件。需要找本地文件时用。","inputSchema":{"dir":"string","pattern":"string"}},"note":"业务日志走stderr避免污染stdio协议"}}

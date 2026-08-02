@@ -1,0 +1,12 @@
+{
+  "input": "把一段 30 分钟的播客录像自动剪成 3 分钟高光集锦，加字幕和 BGM。",
+  "output": {
+    "style": "highlight",
+    "cut_strategy": {"signals": ["音频峰值", "人脸出现", "运动评分"], "threshold": "scene_diff>0.3 + audio_peak", "tool": "auto-editor + OpenCV"},
+    "subtitle": "Whisper 转录+时间轴对齐，专有名词词表纠错后烧录",
+    "bgm": "按情绪(起伏激昂)从 Epidemic Sound 选授权曲，卡点对齐",
+    "color": "先白平衡统一多机位色差，再上电影 LUT",
+    "review": "剪辑点人工复核后再导出"
+  },
+  "notes": "自动剪辑是辅助，关键决策需人工复核。"
+}

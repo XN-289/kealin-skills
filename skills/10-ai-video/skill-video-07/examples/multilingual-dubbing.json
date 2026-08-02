@@ -1,0 +1,10 @@
+{
+  "input": "把一个 2 分钟中文产品讲解视频本地化为英文和日文，要口型同步。",
+  "output": {
+    "workflow": ["翻译(保留时间轴) -> en/ja", "TTS: ElevenLabs(英文)+CosyVoice(日文)", "口型重同步: LivePortrait", "音画对齐: 调语速匹配原镜头时长"],
+    "tts_config": {"en": "ElevenLabs 多语言专业男声", "ja": "CosyVoice 日文女声", "emotion": "professional, confident", "speed": "match original shot duration"},
+    "lip_sync": "LivePortrait 每段重新对齐唇形",
+    "notes": "三步本地化：重译+重配音+重口型，避免假同步。"
+  },
+  "notes": "口型同步是独立环节；多语言必须重做口型。"
+}

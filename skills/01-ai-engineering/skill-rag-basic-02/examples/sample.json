@@ -1,0 +1,9 @@
+{
+  "input": "用产品手册 PDF 搭建客服问答，中文，文档有大量表格参数",
+  "output": {
+    "chunking": {"strategy":"semantic","chunk_size":400,"overlap":40,"keep_tables_whole":true},
+    "embedding":"bge-m3",
+    "retrieval":{"top_k":4},
+    "note":"表格整体保留避免参数被切碎；中文选 bge-m3 多语言模型"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "scenario": "评估进入在线学习市场的机会",
+  "input": { "market": "职场人在线学习", "region": "中国" },
+  "output_summary": {
+    "tam_sam_som": { "TAM": "5000亿", "SAM": "2000亿", "SOM": "500亿" },
+    "assumptions_sourced": true,
+    "concentration": "CR5=35%",
+    "barriers": ["内容壁垒", "获客成本", "品牌"],
+    "conclusion": "可进入，聚焦细分"
+  }
+}

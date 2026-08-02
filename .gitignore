@@ -1,0 +1,5 @@
+﻿__pycache__/
+*.pyc
+.tmp_scripts/
+_*.py
+_*.txt

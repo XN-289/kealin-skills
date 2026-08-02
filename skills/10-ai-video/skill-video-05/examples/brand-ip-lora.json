@@ -1,0 +1,21 @@
+{
+  "input": "为品牌卡通 IP 吉祥物做系列短视频，要求高度一致可识别。",
+  "output": {
+    "solution": "角色 LoRA 训练",
+    "training_config": {
+      "training_images": "10张多角度多表情IP形象图",
+      "base_model": "SDXL",
+      "lora_rank": 8,
+      "steps": 1500,
+      "learning_rate": "5e-5"
+    },
+    "inference_config": {
+      "lora_path": "./lora_output/brand_ip/pytorch_lora_weights.safetensors",
+      "weight": 0.85,
+      "trigger_word": "brand_ip_character"
+    },
+    "expected_consistency": "95%+",
+    "notes": "训完后所有镜头 Prompt 含触发词 + 固定种子，保证系列一致。"
+  },
+  "notes": "系列 IP 值得训 LoRA；偶发角色用 IP-Adapter 即可。"
+}

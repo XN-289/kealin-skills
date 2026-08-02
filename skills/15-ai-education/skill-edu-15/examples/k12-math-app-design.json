@@ -1,0 +1,53 @@
+{
+  "input": "为小学生设计一款数学练习App",
+  "user_research": {
+    "persona": "8-10岁学生，家长付费，注意力短，需即时反馈",
+    "journey": "家长认知(朋友推荐)→孩子试用→每日练习→家长续费",
+    "real_pain": "纸质练习无反馈、家长没空批改、孩子觉得枯燥"
+  },
+  "lx_core_path": {
+    "diagnose": "入学测定位薄弱知识点",
+    "learn": "动画讲解(≤3分钟)",
+    "practice": "自适应出题(匹配ZPD)",
+    "feedback": "即时对错+错因解析",
+    "review": "间隔重复调度错题"
+  },
+  "feature_priority": [
+    {
+      "feature": "自适应练习+即时反馈",
+      "learning_value": "高",
+      "frequency": "每日",
+      "priority": "P0"
+    },
+    {
+      "feature": "错题本+间隔重复",
+      "learning_value": "高",
+      "frequency": "每日",
+      "priority": "P0"
+    },
+    {
+      "feature": "动画讲解",
+      "learning_value": "中",
+      "frequency": "按需",
+      "priority": "P1"
+    },
+    {
+      "feature": "炫酷3D特效",
+      "learning_value": "低",
+      "frequency": "偶尔",
+      "priority": "砍"
+    }
+  ],
+  "non_goals": [
+    "不做社交排行(避免低龄攀比)",
+    "不做开放社区(安全风险)"
+  ],
+  "accessibility": [
+    "大字号高对比(儿童视力)",
+    "语音读题(识字少的低年级)",
+    "离线模式(弱网)",
+    "家长锁(防沉迷)"
+  ],
+  "effect_validation": "指标:单元测验正确率+4周留存。对照:使用App组 vs 纸质练习组，8周后比较掌握度。",
+  "notes": "LX核心路径闭环学习成效；无障碍作底线；用对照验证效果；适龄设计(语音读题/防沉迷)。"
+}

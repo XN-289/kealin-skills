@@ -1,0 +1,18 @@
+{
+  "app_type": "Chatflow",
+  "nodes": [
+    {"id": "start", "type": "start", "variables": [
+      {"variable": "user_query", "type": "string", "required": true, "max_length": 2000}
+    ]},
+    {"id": "classifier", "type": "question-classifier", "model": {"name": "gpt-4o-mini", "temperature": 0.1}},
+    {"id": "retrieval", "type": "knowledge-retrieval", "dataset_id": "kb-xxx", "top_k": 5},
+    {"id": "llm", "type": "llm", "model": {"name": "gpt-4o", "temperature": 0.3},
+      "prompt": "基于检索结果回答，必须引用来源，不确定时回答'未找到相关资料'"}
+  ],
+  "api_call": {
+    "method": "POST",
+    "url": "https://api.dify.ai/v1/chat-messages",
+    "body": {"query": "如何申请报销？", "response_mode": "blocking", "user": "employee_001"},
+    "_note": "流式用 response_mode=streaming 需客户端支持SSE"
+  }
+}

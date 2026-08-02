@@ -1,0 +1,12 @@
+{
+  "input": "我用 Suno 免费版生成了一首歌,想放到 YouTube 频道(有广告收益)当片尾曲,可以吗?",
+  "output": {
+    "verdict": "不可以(当前状态下违规)",
+    "reason": "Suno 免费版生成内容不可商用;有广告收益的 YouTube 属于商用",
+    "solution": "升级到 Suno Pro($10/月)及以上 -> 重新生成或确认该作品在付费期生成 -> 保留订阅记录与 prompt 存档",
+    "compliance_check": ["订阅等级达 Pro+", "生成时账号为付费状态", "prompt 未指定具体歌手名", "存档生成记录"],
+    "distribution": "YouTube 有广告=商用,需商用许可;注意 Content ID 可能对近似作品主张版权",
+    "risk": "免费版内容商用可能被 Suno 追溯或被 Content ID 标记"
+  },
+  "notes": "本报告给合规要点,非法律意见;大规模商用建议咨询知识产权律师。"
+}

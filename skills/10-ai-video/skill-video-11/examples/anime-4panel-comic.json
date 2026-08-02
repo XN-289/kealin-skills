@@ -1,0 +1,17 @@
+{
+  "input": "做一个 4 格动漫风格连载漫画，主角是固定少女角色。",
+  "output": {
+    "type": "4格连载漫画",
+    "tool": "SDXL + 角色LoRA + 固定风格短语",
+    "character_consistency": "少女角色LoRA(weight 0.85) + 固定种子42",
+    "style_anchor": "anime style, Studio Ghibli inspired, cel shaded, warm pastel palette",
+    "panels": [
+      {"panel": 1, "beat": "建立", "shot": "wide", "visual": "少女在樱花树下的校园"},
+      {"panel": 2, "beat": "冲突", "shot": "close-up", "visual": "发现忘带作业的惊讶表情"},
+      {"panel": 3, "beat": "高潮", "shot": "medium", "visual": "奔跑追赶放学的朋友"},
+      {"panel": 4, "beat": "反应", "shot": "close-up", "visual": "两人相视而笑的温馨"}
+    ],
+    "notes": "4格按建立-冲突-高潮-反应；跨格同LoRA+种子+风格短语保证一致。"
+  },
+  "notes": "漫画靠分格叙事；一致性靠 LoRA+种子+风格锚。"
+}

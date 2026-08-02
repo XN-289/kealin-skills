@@ -1,0 +1,14 @@
+{
+  "input": "我有两组数据：实验组(n=35)与对照组(n=33)的焦虑量表得分，想看有无差异。",
+  "output": {
+    "question": "实验干预是否显著降低焦虑得分？",
+    "data_type": "焦虑量表得分=连续；自变量=二分(实验/对照)",
+    "descriptive": {"experimental": {"mean": 12.3, "sd": 3.1}, "control": {"mean": 15.8, "sd": 3.4}},
+    "assumptions": {"normality": "Shapiro-Wilk 两组 p>0.05 满足", "homogeneity": "Levene p=0.42 满足"},
+    "method": "独立样本 t 检验(前提满足)",
+    "result": {"statistic": "t=-4.52, df=66", "p": "<0.001", "effect_size": "Cohen d=1.07(大)", "ci95": "均值差 [-5.0, -1.9]"},
+    "interpretation": "前提满足；支持假设；效应量大(d>0.8)；但非随机分组，仅相关非因果，不可做因果声明；样本量有限需复制",
+    "caution": "区分显著(p)与效应量(d)：此处两者一致为改善，但不可只报 p"
+  },
+  "notes": "按数据类型选法；前提已检验；同时报 p/效应量/CI；未把相关当因果；解读审慎。"
+}

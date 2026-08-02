@@ -1,0 +1,17 @@
+{
+  "input": "明天下午3点和Google团队有产品评审会，但好像有冲突，帮我协调",
+  "analysis": {
+    "module": "calendar",
+    "steps": ["查明天下午时段", "检测15:00-16:00与内部周会冲突", "查所有参会者空闲", "发现16:00-17:00全空闲"]
+  },
+  "output": {
+    "conflict_detected": true,
+    "original_slot": "15:00-16:00",
+    "conflicting_event": "内部周会",
+    "suggested_alternatives": [
+      {"time": "16:00-17:00", "availability": "全部参会者空闲", "score": 0.95},
+      {"time": "次日10:00-11:00", "availability": "4/5参会者空闲", "score": 0.80}
+    ],
+    "auto_action": "已草拟会议改期通知邮件，待确认后发送（未自动发送）"
+  }
+}

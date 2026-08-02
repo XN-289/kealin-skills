@@ -1,0 +1,14 @@
+{
+  "workflow": "线索评分与分配自动化",
+  "platform": "n8n + HubSpot",
+  "steps": [
+    {"step": 1, "node": "Webhook接收新线索", "source": "网站表单"},
+    {"step": 2, "node": "Code节点评分", "logic": "按lead-scoring-rules.yaml计算0-100分"},
+    {"step": 3, "node": "条件路由", "hot": "立即Slack通知销售", "warm": "加入优先队列", "cool": "触发培育序列"},
+    {"step": 4, "node": "HubSpot创建/更新联系人", "fields": {"ai_lead_score": "{{score}}", "ai_classification": "{{level}}"},
+      "rate_limit": "100次/10秒，需队列限速"}
+  ],
+  "human_in_loop": {"trigger": "score>=80 且 amount>10000", "action": "销售经理人工审核后分配"},
+  "email_compliance": {"unsubscribe": true, "spf_dkim_dmarc": "已配置", "best_send_time": "按收件人时区9-11点"},
+  "_notes": "评分前校验数据质量；高价值线索保留人工；HubSpot限流需队列"
+}

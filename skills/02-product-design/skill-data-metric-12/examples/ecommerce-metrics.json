@@ -1,0 +1,12 @@
+{
+  "scenario": "为电商 App 设计数据指标体系",
+  "input": { "product": "电商 App" },
+  "output_summary": {
+    "north_star": "月活跃购买用户数 = 当月有购买的去重用户数",
+    "aarrr_complete": true,
+    "core_metric_count": 5,
+    "auxiliary_diagnostics": true,
+    "tracking_defined": ["page_view", "add_to_cart", "purchase"],
+    "alert_threshold": "日环比下降>20%"
+  }
+}

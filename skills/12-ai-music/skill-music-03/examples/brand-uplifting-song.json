@@ -1,0 +1,10 @@
+{
+  "input": "写一首品牌励志歌曲,主题'突破自我',中文,流行 VCVC 结构,3 分钟左右。",
+  "output": {
+    "meta": {"theme": "突破自我", "mood": "励志/ uplifting", "structure": "VCVCBC", "language": "中文"},
+    "lyrics_suno": "[Verse 1]\n曾以为这就是终点\n困在熟悉的圈里面\n[Chorus]\n我要越过那道线\n把光带进黑夜间\n[Verse 2]\n跌倒也再站一遍\n汗水是成长的语言\n[Chorus]\n我要越过那道线\n把光带进黑夜间\n[Bridge]\n不再等谁的许可\n[Outro]\n向前,向前",
+    "rhyme": "an 韵组(点/面/线/间/遍/言),AABB 偏交叉",
+    "hook": "我要越过那道线 / 把光带进黑夜间",
+    "notes": "副歌两句记忆点;Verse 音节 8-9 对齐;Bridge 做情绪顶点"
+  }
+}

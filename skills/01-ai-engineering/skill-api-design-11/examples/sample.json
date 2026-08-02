@@ -1,0 +1,1 @@
+{"input":"设计电商订单接口","output":{"resources":["orders","orders/{id}/items"],"conventions":"cursor分页、统一错误{code,message}、ISO8601时间","version":"/v1","doc":"OpenAPI含每接口请求响应示例"}}
