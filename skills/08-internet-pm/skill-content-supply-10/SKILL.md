@@ -49,6 +49,9 @@ metadata:
 
 ## 输出格式
 
+交付时复制并填充以下结构（完整可复用模板见 `assets/content-supply-planning-table.md`）：
+
+
 ````markdown
 # AIGC 内容供给弹性分析
 

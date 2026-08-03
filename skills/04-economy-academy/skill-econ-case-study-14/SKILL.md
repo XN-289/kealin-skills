@@ -114,6 +114,8 @@ metadata:
 
 ## 输出格式
 
+交付案例分析，可复用模板见 `assets/case-study-template.md`（复制即用、逐节填写）：
+
 ```markdown
 # 案例分析：[案例名]
 

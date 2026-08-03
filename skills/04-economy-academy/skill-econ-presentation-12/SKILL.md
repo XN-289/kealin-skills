@@ -103,6 +103,8 @@ metadata:
 
 ## 输出格式
 
+交付演示结构，可复用模板见 `assets/presentation-structure-template.md`（复制即用、逐页填写）：
+
 ```markdown
 # 演示结构（以 15 分钟答辩为例，约 15 页）
 

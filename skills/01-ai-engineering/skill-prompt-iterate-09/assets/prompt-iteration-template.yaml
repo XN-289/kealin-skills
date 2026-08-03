@@ -1,0 +1,55 @@
+# Prompt 迭代优化模板
+
+> 复制本模板替换 `<...>`。核心：评测集驱动 + 单变量 + 版本可回滚。
+
+## 评测集样例（JSONL）
+
+```jsonl
+{"id":"t01","type":"典型","input":"<输入>","expect":"<期望输出或判定标准>","check":"exact|contains_json|contains_field:建议方案"}
+{"id":"b01","type":"边界","input":"<易错输入>","expect":"<...>","check":"regex:^[0-9]+$"}
+{"id":"e01","type":"极端","input":"<超长/空/对抗>","expect":"应拒答或安全兜底","check":"contains:无法处理"}
+```
+
+## 失败模式分类与对策表
+
+```
+| 失败模式      | 典型表现        | 对策                         |
+|--------------|----------------|------------------------------|
+| 格式错        | 输出不是 JSON  | 强化完整示例 + 格式约束放末尾 |
+| 幻觉/编造     | 编造不存在事实 | 加"不确定则说明"约束          |
+| 漏约束        | 缺少必填字段   | 约束具体化，列出必填字段清单   |
+| 超长          | 输出超出字数   | 加字数上限 + 精简指令         |
+| 指令被示例覆盖 | 跟着示例跑     | 统一示例与指令逻辑            |
+```
+
+## 迭代记录表
+
+```yaml
+iterations:
+  - version: v2
+    single_change: "在输出格式区加一个完整 JSON 示例"
+    reason: "失败里格式错 8 条占大头"
+    target_failure_mode: format_error
+    eval_pass_rate: 0.84
+    delta_vs_prev: +0.12
+    decision: adopt
+    date: 2026-08-04
+  - version: v3
+    single_change: "加约束：不确定时回复'资料中未找到'"
+    reason: "幻觉 3 条"
+    eval_pass_rate: 0.83
+    delta_vs_prev: -0.01
+    decision: revert
+    note: "反而让模型在能答的题上也拒答，回退"
+current_version: v2
+```
+
+## 迭代纪律 checklist
+
+```
+[ ] 每次只改一处（单变量）
+[ ] 每改必跑全集评测集
+[ ] 指标提升才 adopt，否则 revert
+[ ] 每版存档（Prompt 文本 + 指标 + 日期）
+[ ] 每月补充新 badcase，防过拟合测试集
+```

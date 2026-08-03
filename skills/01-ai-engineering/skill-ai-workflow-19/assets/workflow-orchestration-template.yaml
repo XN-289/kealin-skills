@@ -1,0 +1,73 @@
+# AI 工作流编排模板
+
+> 复制本模板替换 `<...>`。先确认流程确定性，再画 DAG。
+
+## 第 1 步：工作流 vs Agent 判断
+
+```
+问：每个步骤的执行顺序是否可预先确定？
+  是 → 工作流（DAG）
+  否（某步需"根据中间结果动态决定下一步"）→ 该环节用 Agent（见 agent-architecture-design）
+别把确定流程硬塞进 Agent，增加不确定性。
+```
+
+## 第 2 步：平台选型
+
+```
+| 场景                  | 推荐              |
+|----------------------|-------------------|
+| 轻量可视化，多集成     | n8n               |
+| AI 应用导向，自带 LLM  | Dify / 扣子        |
+| 复杂定制，大规模       | Airflow / Prefect |
+```
+
+## 第 3 步：节点与 schema 定义
+
+```yaml
+nodes:
+  - id: fetch
+    type: source
+    output_schema:
+      raw_data: {type: array, items: {url: string, content: string}}
+    retry: 3
+    timeout: 60s
+  - id: clean
+    type: transform
+    input: raw_data
+    output_schema:
+      clean_data: {type: array, items: {content: string, meta: object}}
+    retry: 3
+  - id: summarize
+    type: llm
+    input: clean_data
+    output_schema:
+      summary: {type: string}
+    timeout: 60s
+    retry: 2
+    on_fail: "降级为抽取式摘要"
+```
+
+## 第 4 步：调度、重试、死信
+
+```yaml
+schedule: "0 9 * * *"           # cron / event / webhook
+retry:
+  max: 3
+  backoff: exponential
+  on_exhaust: dead_letter       # 重试耗尽进死信，不静默丢
+checkpoint:
+  enabled: true                 # 每节点产物落地
+  resume_from: failed_node      # 断点续跑，不从头
+alert:
+  on_fail: ops_channel
+```
+
+## 第 5 步：可观测
+
+```yaml
+monitoring:
+  per_node: [duration, success_rate, data_volume]
+  per_run: [total_duration, status, cost]
+  trace: 每步输入输出可回放
+  alert: {fail_rate>5%, duration_p99>阈值}
+```

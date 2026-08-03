@@ -70,6 +70,8 @@ metadata:
 
 ## 输出格式
 
+见 `assets/literature-review-template.md`，核心结构：
+
 ```markdown
 ## 一、综述类型与研究问题
 

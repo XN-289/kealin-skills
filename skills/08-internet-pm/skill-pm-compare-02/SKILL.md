@@ -50,6 +50,9 @@ AI 赛道变化快，设定竞品监控节奏（周/月），关注模型升级�
 
 ## 输出格式
 
+交付时复制并填充以下结构（完整可复用模板见 `assets/competitor-positioning-matrix.md`）：
+
+
 ````markdown
 # 竞品策略与定位报告
 

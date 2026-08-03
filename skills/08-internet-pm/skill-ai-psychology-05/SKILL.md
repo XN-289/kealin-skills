@@ -50,6 +50,9 @@ metadata:
 
 ## 输出格式
 
+交付时复制并填充以下结构（完整可复用模板见 `assets/ai-psychology-analysis-template.md`）：
+
+
 ````markdown
 # AI 产品心理学分析
 

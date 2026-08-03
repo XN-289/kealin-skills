@@ -1,0 +1,64 @@
+# 微调方案设计模板
+
+> 复制本模板替换 `<...>`。决策顺序：先论证必要性 → 选方法 → 定超参 → 评估防退化。
+
+## 第 1 步：论证是否真需要微调
+
+```
+基线指标记录：
+  Prompt only:        <准确率/F1>
+  + Few-shot:         <...>
+  + RAG:              <...>
+判断：微调预期增益是否 > 工程成本（数据+算力+维护+回归测试）？
+  否 → 继续用 Prompt 工程（见 prompt-engineering-foundation）
+  是 → 进入选型
+```
+
+## 第 2 步：方法选型决策树
+
+```
+预算/单卡？
+  ├─ 小数据(<2k)/风格格式适配    → LoRA
+  ├─ 大模型 + 单卡显存有限        → QLoRA（4bit，性价比首选）
+  └─ 多卡 + 需大幅能力改变 + LoRA已不够 → 全参数
+默认从 LoRA/QLoRA 开始，不够再升级全参数。
+```
+
+## 第 3 步：超参起步值
+
+```yaml
+hyperparams:
+  # LoRA / QLoRA
+  lr: 2e-4                   # 范围 1e-4 ~ 5e-4
+  lora_rank: 8               # 8/16/32，任务越复杂越大
+  lora_alpha: 16             # 通常 = 2 * rank
+  # 全参数
+  # lr: 2e-5                 # 范围 1e-5 ~ 5e-5
+  epochs: 3                  # 2-3 起步
+  early_stop: true           # 评估集指标不升即停
+  warmup_ratio: 0.03
+  gradient_clipping: 1.0
+  batch_size: <按显存>
+```
+
+## 第 4 步：评估（不只看目标）
+
+```yaml
+eval:
+  target_eval_set: <独立，见 dataset-construction>
+  target_metric: <F1/准确率，与基线对比>
+  early_stop_on: target_eval_set
+  regression:                  # 防灾难性遗忘
+    general_benchmark: [mmlu, c-eval]   # 对比微调前后
+    safety_test: safety_eval.jsonl
+  accept_criteria:
+    target_metric > baseline + 0.05
+    general_benchmark_drop < 0.03
+```
+
+## 过拟合判断
+
+```
+训练 loss 持续降 + 评估集指标开始升 → 过拟合，立即早停
+解决：增数据 / 降 epoch / 降学习率 / 加正则 / 换 LoRA
+```

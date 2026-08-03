@@ -1,6 +1,6 @@
 ---
 name: model-finetuning-design
-description: 设计模型微调方案：SFT、LoRA/QLoRA、全参数微调选型。当用户要微调模型、做 Fine-tune、LoRA、QLoRA、SFT，或提到模型微调 / 训练方案 / 适配垂域时使用。覆盖方法选型、数据准备、超参、评估。不用于数据集构建（见 dataset-construction）或推理部署（见 model-deployment-strategy）。
+description: 设计模型微调方案：SFT、LoRA/QLoRA、全参数微调选型与超参。当用户要微调模型、做 Fine-tune、LoRA、QLoRA、SFT，或提到模型微调 / 训练方案 / 适配垂域 / 过拟合时使用。覆盖方法选型（LoRA/QLoRA/全参）、数据准备、超参范围、评估防退化。不用于数据集构建（见 dataset-construction）或推理部署（见 model-deployment-strategy）。
 license: MIT
 metadata:
   domain: 01-ai-engineering
@@ -15,55 +15,69 @@ metadata:
 
 ## 核心约束
 
-1. **先试 Prompt，再试微调。** Prompt + RAG + Few-shot 能解决的大多不需要微调；微调成本（数据/算力/维护）远高于 Prompt。
-2. **方法选型看预算与目标。** 小数据/小改 → LoRA；中量 → QLoRA；大算力+大改 → 全参数。
-3. **数据是微调成败关键。** 几百条高质量 > 几万条噪声。
-4. **必须留评估集防过拟合。** 没有独立评估集的微调是盲飞。
+1. **先试 Prompt，再试微调。** Prompt + RAG + Few-shot 能解决的大多不需要微调；微调成本（数据/算力/维护/回归测试）远高于 Prompt。基线打不过才微调。
+2. **方法选型看预算与目标。** 小数据/小改（风格、格式）→ LoRA；中量/大模型单卡 → QLoRA；大算力 + 大幅能力改变 → 全参数。不要无脑全参。
+3. **数据是微调成败关键。** 几百条高质量 > 几万条噪声；脏数据会把模型带偏且难恢复。
+4. **必须留独立评估集防过拟合。** 没有独立评估集的微调是盲飞；监控评估集指标，过拟合即停。
+5. **警惕灾难性遗忘。** 微调可能让模型在目标任务变好却在通用能力退化，必须用通用能力集做回归。
 
 ## 执行步骤
 
 ### 1. 论证是否需要微调
-基线（Prompt/RAG）打不过再微调，记录基线指标。
+记录基线（Prompt/RAG/Few-shot）指标，基线打不过且差距明显才微调；微差就用 Prompt 工程更划算。
 
 ### 2. 方法选型
-- LoRA：参数高效，单卡可跑，适合风格/格式适配。
-- QLoRA：显存更省，4bit 量化，适合大模型单卡。
-- 全参数：效果上限高但成本高，需多卡。
+- LoRA：参数高效，单卡可跑，适合风格/格式/轻量适配，几百到几千条数据。
+- QLoRA：显存更省（4bit 量化），适合大模型单卡，性价比首选。
+- 全参数：效果上限高但成本高、易过拟合、需多卡，仅当 LoRA 确实不够且算力充足时用。
 
 ### 3. 数据准备（见 dataset-construction）
-准备 SFT 数据，留出评估集。
+准备 SFT 数据，留出独立评估集；数据要高质量、分布覆盖目标场景。
 
 ### 4. 超参与训练
-- 学习率：LoRA 通常 1e-4 ~ 5e-4；全参数 1e-5 ~ 5e-5。
-- epoch：2-3 起步，看评估集早停。
-- 监控 loss 与评估集指标，过拟合即停。
+- 学习率：LoRA 通常 1e-4 ~ 5e-4；全参数 1e-5 ~ 5e-5；太大不稳太小不收敛。
+- epoch：2-3 起步，按评估集早停；训练集 loss 持续降但评估集升 = 过拟合，立即停。
+- 监控训练 loss 与评估集指标，记录每个 checkpoint 的评估结果。
 
-### 5. 评估
-独立评估集 + 真实任务指标，与基线对比。评估是否引入退化和安全风险。
+### 5. 评估（不只看目标任务）
+- 独立评估集 + 真实任务指标，与基线对比。
+- 通用能力回归：跑通用 benchmark，确认没有灾难性遗忘。
+- 评估是否引入安全风险或有害输出退化。
 
 ## 高频踩坑点
 
 | 问题 | 原因 | 解决方案 |
 |------|------|----------|
-| 过拟合，泛化崩 | 数据少/epoch 多 | 增数据，早停，降学习率 |
-| 灾难性遗忘 | 全参数微调冲掉通用能力 | 用 LoRA；混入通用数据 |
-| 效果不如 Prompt | 数据质量差或任务本不需微调 | 回到 Prompt，提数据质量 |
-| 显存爆 | 没用量化 | 用 QLoRA 4bit + 梯度累积 |
+| 过拟合，泛化崩 | 数据少或 epoch 多 | 增数据，评估集早停，降学习率 |
+| 灾难性遗忘 | 全参数微调破坏通用能力 | 优先 LoRA；评估通用 benchmark；混入通用数据 |
+| 没提升 | 基线已够好或数据差 | 先确认基线差距，再提数据质量 |
+| 训练发散 | 学习率过大 | 降学习率，用 warmup，梯度裁剪 |
+| 效果不稳定 | 数据量太少/分布偏 | 增数据，均衡分布，多 seed 验证 |
+| 上线后退步 | 没测真实分布 | 评估集要反映真实场景，不只看 held-out |
 
 ## 输出格式
 
 ```yaml
-baseline: {prompt_only_score: X}
-method: qlora  # lora / qlora / full
-base_model: <name>
-data: {train: N, eval: M, format: sharegpt}
-hyperparams: {lr: 2e-4, epochs: 3, lora_r: 16, early_stop: true}
-eval: {dataset: <name>, metrics: [<task>]}
+baseline: {prompt: 0.72, rag: 0.81}
+method: qlora               # lora / qlora / full
+reason: "大模型单卡，性价比首选"
+data: {train: 2000, eval: 300, source: dataset-construction}
+hyperparams:
+  lr: 2e-4
+  epochs: 3                 # 评估集早停
+  early_stop: true
+  warmup_ratio: 0.03
+eval:
+  target_metric: 0.88       # vs 基线 0.81
+  general_benchmark: mmlu   # 防遗忘回归
+  safety: passed
 ```
 
 ## 验收清单
 
-- [ ] 已论证优于 Prompt 基线
-- [ ] 有独立评估集
-- [ ] 方法选型与预算匹配
-- [ ] 评估了退化/安全风险
+- [ ] 已记录基线指标并证明微调有必要
+- [ ] 方法选型与预算/目标匹配（优先 LoRA/QLoRA）
+- [ ] 有独立评估集且用于早停
+- [ ] 目标任务指标显著优于基线
+- [ ] 通用能力回归测试无灾难性遗忘
+- [ ] 安全/有害输出无退化

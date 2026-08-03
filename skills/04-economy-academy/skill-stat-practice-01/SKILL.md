@@ -80,6 +80,8 @@ metadata:
 
 ## 输出格式
 
+交付时分步留痕，可用模板见 `assets/hypothesis-test-worksheet.md`（复制即用、逐项填写）：
+
 ```markdown
 # 统计题解答
 

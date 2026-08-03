@@ -1,0 +1,78 @@
+# Agent 工具定义模板
+
+> 复制本模板替换 `<...>`。description 是 Agent 选工具的唯一依据，务必写满四要素。
+
+## 工具定义骨架
+
+```json
+{
+  "name": "<动词_名词，如 search_web>",
+  "description": "<做什么>。当<何时用>时使用。<不何时用>时不要用本工具。边界：<限制>。",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "<param>": {
+        "type": "string|integer|...",
+        "description": "<参数含义>",
+        "enum": ["<可选值>"],
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    "required": ["<必填参数>"]
+  },
+  "returns": "<返回结构说明>",
+  "on_error": "返回 {ok:false, error:'<原因>'}，不抛异常"
+}
+```
+
+## description 四要素检查
+
+每个工具 description 必须包含：
+```
+[ ] 做什么：一句话说清工具能力
+[ ] 何时用：触发场景
+[ ] 不何时用：反向边界（防误选）
+[ ] 边界：限制/前置条件
+```
+
+示例（好）：
+```
+search_web：搜索互联网获取实时信息。当需要最新资讯、事实核查、或
+知识库外信息时使用。不需要实时信息或知识库已有答案时不要用。
+边界：单次最多返回 20 条。
+```
+
+示例（差，缺要素）：
+```
+search_web：搜索网页。   ← 做什么模糊、无何时用/不何时用/边界
+```
+
+## 防参数幻觉：description 内嵌 few-shot
+
+```json
+"description": "...。正确调用示例：query='天气 上海'。错误示例：query=123（必须是字符串）。"
+```
+
+## 错误处理模式
+
+```
+工具内部：
+  try:
+    result = do_work(params)
+    return {ok: true, data: result}
+  except ValidationError as e:
+    return {ok: false, error: f"参数无效: {e}"}
+  except Exception as e:
+    return {ok: false, error: f"内部错误: {e}"}
+Agent 收到 ok:false 可换工具或改参数重试，而不是整体崩溃。
+```
+
+## 工具选择准确率测试集
+
+```jsonl
+{"query": "今天上海天气", "expected_tool": "search_web", "expected_params": {"query": "上海 天气"}}
+{"query": "退货政策", "expected_tool": "search_kb", "note": "知识库内有，不应联网"}
+{"query": "帮我订明天机票", "expected_tool": "book_flight", "expected_params": {"date": "<明天>"}}
+```
+跑一批，统计选对率、参数填写正确率、误选率。

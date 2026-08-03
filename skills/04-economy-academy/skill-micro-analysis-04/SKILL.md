@@ -94,6 +94,8 @@ metadata:
 
 ## 输出格式
 
+交付微观分析，可复用模板见 `assets/micro-analysis-worksheet.md`（复制即用、逐项填写）：
+
 ```markdown
 # 微观经济分析
 

@@ -73,6 +73,8 @@ metadata:
 
 ## 输出格式
 
+见 `assets/statistics-analysis-template.md`，核心结构：
+
 ```markdown
 ## 一、分析问题与数据
 <问题/假设/变量类型/样本>

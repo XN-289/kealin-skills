@@ -92,6 +92,8 @@ metadata:
 
 ## 输出格式
 
+交付模型推导，可复用模板见 `assets/macro-model-derivation-template.md`（复制即用、逐节填写）：
+
 ```markdown
 # 宏观模型分析：[模型名]
 

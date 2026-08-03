@@ -87,6 +87,8 @@ metadata:
 
 ## 输出格式
 
+交付计量分析报告，可复用模板与设定检验清单见 `assets/econometrics-report-and-test-checklist.md`（复制即用、逐项填写）：
+
 ```markdown
 # 计量分析报告
 

@@ -95,6 +95,8 @@ metadata:
 
 ## 输出格式
 
+交付政策效应分析，可复用清单见 `assets/policy-assessment-checklist.md`（复制即用、逐项核查）：
+
 ```markdown
 # 政策效应分析：[政策名]
 

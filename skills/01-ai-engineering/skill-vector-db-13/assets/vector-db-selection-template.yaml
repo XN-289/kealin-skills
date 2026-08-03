@@ -1,0 +1,75 @@
+# 向量数据库选型与索引调参模板
+
+> 复制本模板替换 `<...>`。先量化需求再选型，避免过度工程或后期迁移。
+
+## 第 1 步：需求量化
+
+```yaml
+requirements:
+  vector_count: <万 / 百万 / 亿>
+  qps: <峰值查询数>
+  latency_slo: {p99: "<如 50ms>"}
+  metadata_filter: true|false     # RAG 通常必需
+  self_hosted: true|false         # 是否能/愿自托管运维
+  budget: "<预算约束>"
+  ops_capacity: "<运维能力>"
+```
+
+## 第 2 步：选型决策表
+
+```
+| 场景                          | 推荐               |
+|------------------------------|--------------------|
+| 原型/小项目，零配置            | Chroma             |
+| 已有 Postgres，小中规模        | PG-Vector          |
+| 自托管中大规模，过滤强         | Qdrant             |
+| 自托管亿级分布式               | Milvus             |
+| 免运维，预算充足               | Pinecone           |
+| 自托管，要内置混合检索         | Weaviate           |
+```
+
+## 第 3 步：索引参数与调参
+
+### HNSW
+```yaml
+index: hnsw
+params:
+  M: 16                # 图连接数，16-48，越大越准越占内存
+  efConstruction: 200  # 建图质量，100-400，越大建越慢质量越好
+  efSearch: 128        # 查询精度，越大越准越慢，运行时可调
+# 调参：固定数据集，扫 efSearch=[64,128,256]，测 Recall@10 与 p99
+```
+
+### IVF
+```yaml
+index: ivf
+params:
+  nlist: 1024          # 聚类数，向量数/396 是经验值起点
+  nprobe: 16           # 查询探测簇数，越大越准越慢
+# 内存敏感时用 IVF，牺牲少量精度换内存
+```
+
+## 第 4 步：存储层抽象（防绑死）
+
+```python
+class VectorStore:                    # 统一接口
+    def insert(self, ids, vectors, metadata): ...
+    def search(self, query_vec, top_k, filter=None): ...
+# 具体实现：QdrantStore / MilvusStore / ...
+# 上层只依赖 VectorStore，迁移只换实现
+```
+
+## 第 5 步：实测验收
+
+```yaml
+test:
+  dataset: <真实向量 + 标注正确近邻>
+  metrics:
+    recall@10: "<目标如 0.95>"
+    p99_latency: "<目标如 20ms>"
+  filter_perf: "<带过滤的查询延迟>"
+  result:
+    efSearch: 128
+    recall@10: 0.98
+    p99: 18ms
+```

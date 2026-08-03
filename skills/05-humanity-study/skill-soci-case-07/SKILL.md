@@ -72,6 +72,8 @@ metadata:
 
 ## 输出格式
 
+见 `assets/case-study-template.md`，核心结构：
+
 ```markdown
 ## 一、研究问题与案例选择
 <问题/案例类型与理论理由/可进入性与伦理>

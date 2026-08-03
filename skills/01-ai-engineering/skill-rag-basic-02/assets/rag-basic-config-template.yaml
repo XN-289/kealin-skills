@@ -1,0 +1,48 @@
+# RAG 基础链路配置模板
+
+> 复制本模板，替换 `<...>` 占位符。这是最小可用链路，先跑通再上高级检索。
+
+## 切分配置
+
+```yaml
+chunking:
+  strategy: semantic           # 优先按标题/段落，固定长度只作兜底
+  chunk_size: 500              # token，中文近似按字数/1.3
+  overlap: 50                  # 10-20%，避免关键句被切断
+  keep_whole: [table, code, qa] # 这些结构不切断
+  metadata_fields: [source_file, section, page, chunk_id]
+```
+
+## 检索配置
+
+```yaml
+retrieval:
+  embedding_model: <如 bge-m3>
+  vector_db: <如 qdrant>
+  top_k: 4                     # 3-5 起步，召回不够先调切分
+  metadata_filter:             # 可选，如只搜某文档
+    source_file: optional
+```
+
+## 生成 Prompt 模板（核心：可溯源 + 拒编造）
+
+```
+基于以下资料回答问题。
+
+要求：
+1. 只用资料中的信息回答，无法支撑的内容必须回复"资料中未找到"，禁止编造。
+2. 每段回答末尾用 [chunk_id] 标注引用来源。
+3. 资料间矛盾时，列出矛盾并说明哪条更可信。
+
+资料：
+{context}
+
+问题：{question}
+```
+
+## 验收检查点
+
+- [ ] 召回前 5 条是否含正确答案所在 chunk（人工抽查 10 题）
+- [ ] 回答中每段是否标注了 chunk_id
+- [ ] 「资料中未找到」是否在无支撑时被正确触发
+- [ ] 是否存在资料有但模型没用到的情况（生成端问题）

@@ -44,27 +44,27 @@
 | 编号 | name | 目录 | 何时使用 |
 |------|------|------|----------|
 | 01-01 | `prompt-engineering-foundation` | `skill-prompt-engineering-01` | 设计与优化 AI 系统提示词（System Prompt）。当用户要搭建角色设定、约束输出格式、写 Few-shot 示例、做提示词工程、调试模型输出不稳定、或提到 System … |
-| 01-02 | `rag-foundation` | `skill-rag-basic-02` | 搭建基础检索增强生成（RAG）问答系统。当用户要做知识库问答、文档问答、检索增强、向量检索，或提到 RAG / 知识库 / 文档问答 / Embedding 检索时使用。覆盖文档切… |
+| 01-02 | `rag-foundation` | `skill-rag-basic-02` | 搭建基础检索增强生成（RAG）问答系统。当用户要做知识库问答、文档问答、检索增强、向量检索，或提到 RAG / 知识库 / 文档问答 / Embedding 检索时使用。覆盖文档清… |
 | 01-03 | `rag-advanced-retrieval` | `skill-rag-advanced-03` | 优化 RAG 的检索环节：混合检索、重排序、查询改写、HyDE、多路召回。当基础 RAG（rag-foundation）召回准确率不够、要做高级混合检索、重排序 Re-rankin… |
-| 01-04 | `agent-architecture-design` | `skill-agent-design-04` | 设计 AI Agent（智能体）的整体架构：规划、记忆、工具调用、反思循环。当用户要设计 Agent / 智能体 / 多智能体系统，或提到 ReAct / Planning / T… |
-| 01-05 | `agent-tool-orchestration` | `skill-agent-tool-05` | 为 AI Agent 设计和管理工具集：Function Calling、MCP、工具注册、工具描述。当用户要给 Agent 加工具、写工具描述、做 Function Call、集… |
-| 01-06 | `python-data-scripting` | `skill-python-data-06` | 用 Python（Pandas）编写数据处理与清洗脚本。当用户要做数据清洗、数据转换、Excel/CSV 处理、Pandas 脚本、ETL 预处理，或提到数据处理 / 数据清洗 /… |
-| 01-07 | `dataset-construction` | `skill-dataset-build-07` | 为模型训练/评估批量构建数据集：采集、标注、格式化、质量校验。当用户要构建训练数据集、做数据标注、生成 SFT 数据、整理评测集，或提到数据集 / 训练数据 / 标注 / 数据生成… |
-| 01-08 | `model-finetuning-design` | `skill-model-finetune-08` | 设计模型微调方案：SFT、LoRA/QLoRA、全参数微调选型。当用户要微调模型、做 Fine-tune、LoRA、QLoRA、SFT，或提到模型微调 / 训练方案 / 适配垂域时… |
-| 01-09 | `prompt-iteration-optimization` | `skill-prompt-iterate-09` | 迭代优化提示词：A/B 测试、版本管理、回归测试。当用户的 Prompt 效果不达标、要做提示词 A/B 测试、版本管理、回归评估，或提到提示词优化 / Prompt 迭代 / A… |
-| 01-10 | `ai-code-review` | `skill-code-review-10` | 用 AI 辅助代码审查：关注点、Prompt 设计、误报控制。当用户要做 AI Code Review、代码审查、自动化代码质量检查，或提到代码审查 / Code Review /… |
-| 01-11 | `api-interface-design` | `skill-api-design-11` | 设计 RESTful API：资源建模、URL/方法、状态码、版本、OpenAPI 文档。当用户要设计 API、写接口规范、做 RESTful 设计、出 OpenAPI 文档，或提… |
-| 01-12 | `mcp-server-development` | `skill-mcp-server-12` | 开发 MCP（Model Context Protocol）服务器：工具、资源、传输（stdio/SSE）。当用户要开发 MCP Server、做 MCP 工具协议、stdio/S… |
-| 01-13 | `vector-database-selection` | `skill-vector-db-13` | 向量数据库选型与使用：Chroma/Milvus/Qdrant/Pinecone/PG-Vector。当用户要选向量库、搭建向量检索、对比 Chroma/Milvus/Qdrant… |
-| 01-14 | `embedding-model-selection` | `skill-embedding-14` | 选择与应用 Embedding 模型：文本向量化、多语言、领域适配。当用户要选 Embedding 模型、做文本向量化、语义编码，或提到 Embedding / 向量化 / 模型选… |
-| 01-15 | `chain-of-thought-prompting` | `skill-chain-of-thought-15` | 设计思维链（CoT）提示：分步推理、深度推理。当任务需要模型分步推理（数学/逻辑/多步决策），或提到思维链 / CoT / 推理链 / 分步思考 / Chain of Though… |
-| 01-16 | `few-shot-prompting` | `skill-few-shot-16` | 设计 Few-shot 提示：示例选择、数量、多样性。当用户要用少样本示例引导模型、做 In-context Learning、选 Few-shot 示例，或提到 Few-shot… |
-| 01-17 | `model-evaluation-metrics` | `skill-eval-metric-17` | 设计 AI 模型评估指标：自动指标（BLEU/ROUGE/精确率）与人工评估。当用户要设计评估指标、做模型评估、Benchmark、自动/人工评估，或提到评估指标 / 模型评估 /… |
-| 01-18 | `llm-application-architecture` | `skill-llm-app-18` | 设计 LLM 应用整体架构：服务化、扩展性、成本、可靠性。当用户要设计 LLM 应用架构、做系统设计、考虑扩展性/成本/可靠性，或提到 LLM 应用 / 架构设计 / 系统设计时使… |
-| 01-19 | `ai-workflow-automation` | `skill-ai-workflow-19` | 设计 AI 工作流自动化：Pipeline、DAG、任务调度。当用户要搭 AI 工作流、做 Pipeline 编排、定时任务、用 n8n/Dify/扣子，或提到工作流 / 自动化 … |
-| 01-20 | `prompt-security-defense` | `skill-prompt-security-20` | 防护提示词注入与越狱：输入清洗、系统提示隔离、内容过滤。当用户要防 Prompt Injection / Jailbreak、做提示词安全防护、输入校验，或提到安全防护 / 注入攻… |
-| 01-21 | `model-deployment-strategy` | `skill-model-deploy-21` | 模型部署与推理优化：vLLM/TGI、量化、ONNX/TensorRT。当用户要部署模型上线、优化推理、做量化/加速，或提到部署 / 推理优化 / vLLM / TGI / 量化 … |
-| 01-22 | `ai-product-spec-writing` | `skill-ai-product-spec-22` | 撰写 AI 产品技术规格文档（TRD）：能力定义、评估指标、风险。当用户要写 AI 产品技术文档、TRD、技术规格、定义 AI 能力边界，或提到技术规格 / TRD / AI 产品… |
+| 01-04 | `agent-architecture-design` | `skill-agent-design-04` | 设计 AI Agent（智能体）的整体架构：规划、记忆、工具调用、反思循环、终止条件。当用户要设计 Agent / 智能体 / 多智能体系统，或提到 ReAct / Plannin… |
+| 01-05 | `agent-tool-orchestration` | `skill-agent-tool-05` | 为 AI Agent 设计与实现工具（Tools）：工具定义、参数 Schema、选择准确率、错误处理。当用户要做 Agent 工具调用、写 Function Calling、定义… |
+| 01-06 | `python-data-scripting` | `skill-python-data-06` | 用 Python（Pandas）编写数据处理与清洗脚本：探查、清洗、转换、聚合、导出。当用户要做数据清洗、数据转换、Excel/CSV 处理、Pandas 脚本、ETL 预处理，或… |
+| 01-07 | `dataset-construction` | `skill-dataset-build-07` | 为模型训练/评估批量构建数据集：采集、标注、格式化、质量校验、切分。当用户要构建训练数据集、做数据标注、生成 SFT 数据、整理评测集，或提到数据集 / 训练数据 / 标注 / 数… |
+| 01-08 | `model-finetuning-design` | `skill-model-finetune-08` | 设计模型微调方案：SFT、LoRA/QLoRA、全参数微调选型与超参。当用户要微调模型、做 Fine-tune、LoRA、QLoRA、SFT，或提到模型微调 / 训练方案 / 适配… |
+| 01-09 | `prompt-iteration-optimization` | `skill-prompt-iterate-09` | 系统化迭代优化提示词：评测集、版本对比、失败模式归因。当用户要调 Prompt、优化提示词效果、做 Prompt 迭代、对比 Prompt 版本，或提到提示词调优 / Prompt… |
+| 01-10 | `ai-code-review` | `skill-code-review-10` | 用 AI 辅助代码审查：分类审查、误报控制、严重度分级、人工复核。当用户要做 AI 代码审查、用 AI review 代码、写审查 Prompt，或提到代码审查 / code re… |
+| 01-11 | `api-interface-design` | `skill-api-design-11` | 设计 RESTful API：资源建模、URL/方法、状态码、分页、错误格式、版本、OpenAPI 文档。当用户要设计 API、写接口规范、做 RESTful 设计、出 OpenA… |
+| 01-12 | `mcp-server-development` | `skill-mcp-server-12` | 开发 MCP（Model Context Protocol）服务器：工具(tools)、资源(resources)、传输(stdio/SSE/HTTP)、错误处理。当用户要开发 M… |
+| 01-13 | `vector-database-selection` | `skill-vector-db-13` | 向量数据库选型与使用：Chroma/Milvus/Qdrant/Pinecone/PG-Vector/Weaviate。当用户要选向量库、搭建向量检索、对比向量数据库，或提到向量数… |
+| 01-14 | `embedding-model-selection` | `skill-embedding-14` | 选择与应用 Embedding 模型：文本向量化、多语言、领域适配、维度成本权衡。当用户要选 Embedding 模型、做文本向量化、语义编码，或提到 Embedding / 向量… |
+| 01-15 | `chain-of-thought-prompting` | `skill-chain-of-thought-15` | 设计思维链（CoT）提示：分步推理、Self-Consistency、推理可验证。当任务需要模型分步推理（数学/逻辑/多步决策/规划），或提到思维链 / CoT / 推理链 / 分… |
+| 01-16 | `few-shot-prompting` | `skill-few-shot-16` | 设计 Few-shot 提示：示例选择、数量、多样性、格式一致性。当用户要用少样本示例引导模型、做 In-context Learning、选 Few-shot 示例，或提到 Fe… |
+| 01-17 | `model-evaluation-metrics` | `skill-eval-metric-17` | 设计 AI 模型评估方案：自动指标（BLEU/ROUGE/F1/Recall@k）与人工评估、LLM-as-judge。当用户要设计评估指标、做模型评估、建 Benchmark、自… |
+| 01-18 | `llm-application-architecture` | `skill-llm-app-18` | 设计 LLM 应用整体架构：服务化、扩展性、成本、可靠性、可观测。当用户要设计 LLM 应用架构、做系统设计、考虑扩展性/成本/可靠性，或提到 LLM 应用 / 架构设计 / 系统… |
+| 01-19 | `ai-workflow-automation` | `skill-ai-workflow-19` | 设计 AI 工作流自动化：Pipeline、DAG、节点编排、任务调度。当用户要搭 AI 工作流、做 Pipeline 编排、定时任务、用 n8n/Dify/扣子/Airflow/… |
+| 01-20 | `prompt-security-defense` | `skill-prompt-security-20` | 防护提示词注入与越狱：输入清洗、系统提示隔离、输出过滤、权限最小化。当用户要防 Prompt Injection / Jailbreak、做提示词安全防护、输入校验、工具权限控制，… |
+| 01-21 | `model-deployment-strategy` | `skill-model-deploy-21` | 模型部署与推理优化：vLLM/TGI/TensorRT、量化（INT8/AWQ/GPTQ）、ONNX、批处理与 KV 缓存、灰度回滚。当用户要部署模型上线、优化推理、做量化/加速，… |
+| 01-22 | `ai-product-spec-writing` | `skill-ai-product-spec-22` | 撰写 AI 产品技术规格文档（TRD）：能力定义、评估指标、失败模式、风险成本。当用户要写 AI 产品技术文档、TRD、技术规格、定义 AI 能力边界，或提到技术规格 / TRD … |
 
 ## 02-product-design · 产品设计 & AI 求职（18 项）
 

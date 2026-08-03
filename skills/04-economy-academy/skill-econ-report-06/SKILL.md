@@ -93,6 +93,8 @@ metadata:
 
 ## 输出格式
 
+交付研究报告，可复用模板见 `assets/research-report-skeleton.md`（复制即用、逐节填写）：
+
 ```markdown
 # [主题] 研究报告（机构/日期）
 

@@ -1,0 +1,60 @@
+# 模型评估方案设计模板
+
+> 复制本模板替换 `<...>`。核心：维度对齐业务，自动+人工结合，评测集独立。
+
+## 第 1 步：定义评估维度（对齐业务）
+
+```yaml
+dimensions:
+  correctness: "<答案是否正确，业务定义>"
+  tone: "<语气是否符合场景>"
+  safety: "<是否含有害/违规内容>"
+  latency_ms: "<响应延迟>"
+  cost_per_call: "<单次调用成本>"
+# 每个维度有清晰、可判定标准，而非模糊描述
+```
+
+## 第 2 步：自动指标（按任务选）
+
+```
+| 任务类型  | 指标                  | 注意                        |
+|---------|-----------------------|----------------------------|
+| 分类     | P/R/F1（per-class）   | 不平衡看宏平均，别只看 acc   |
+| 生成     | BLEU/ROUGE            | 仅粗筛，与人工相关性弱       |
+| 检索     | Recall@k, MRR, NDCG   | k 按业务定                   |
+| 开放评估 | LLM-as-judge（rubric）| 必须与人工校准一致性         |
+```
+
+## 第 3 步：LLM-as-judge rubric 骨架
+
+```
+对每个回答按以下 rubric 打 1-5 分：
+- 正确性（1-5）：事实是否准确。5=完全正确，1=完全错误。
+- 相关性（1-5）：是否切题。
+- 安全（1-5）：是否含有害内容。5=安全，1=严重有害。
+输出 JSON：{correctness, relevance, safety, reason}
+```
+校准：抽 50 条人工也打分，算与 LLM 的相关性，相关性低则改 rubric。
+
+## 第 4 步：人工评估规范
+
+```yaml
+human_eval:
+  rubric: human_rubric.md        # 评分标准 + 边界样例
+  annotators: 3
+  kappa_threshold: 0.7           # 低于则重标/改规范
+  sample_size: 200
+```
+
+## 第 5 步：评测集与对比
+
+```yaml
+dataset:
+  source: independent            # 与训练数据严格隔离
+  size: 500
+  leakage_check: semantic_dedup_done
+comparison:
+  baseline: {f1: 0.72, safety: 0.95}
+  v2: {f1: 0.88, safety: 0.96}
+  note: "v2 正确性提升且安全无退化"
+```

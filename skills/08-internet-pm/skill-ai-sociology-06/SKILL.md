@@ -49,6 +49,9 @@ AI 是否改变了原有协作关系、权力分配？是否让某群体被边�
 
 ## 输出格式
 
+交付时复制并填充以下结构（完整可复用模板见 `assets/ai-sociology-analysis-template.md`）：
+
+
 ````markdown
 # AI 产品社会学分析
 

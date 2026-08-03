@@ -109,6 +109,8 @@ metadata:
 
 ## 输出格式
 
+交付文献综述结构，可复用模板见 `assets/literature-review-template.md`（复制即用、逐节填写）：
+
 ```markdown
 # 文献综述：[主题]
 

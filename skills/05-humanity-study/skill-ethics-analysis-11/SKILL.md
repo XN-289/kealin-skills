@@ -69,6 +69,8 @@ metadata:
 
 ## 输出格式
 
+见 `assets/ethics-analysis-template.md`，核心结构：
+
 ```markdown
 ## 一、伦理问题识别
 <情境/利益相关方/冲突类型/描述vs规范>

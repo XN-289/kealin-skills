@@ -78,6 +78,8 @@ metadata:
 
 ## 输出格式
 
+见 `assets/presentation-design-template.md`，核心结构：
+
 ```markdown
 ## 一、听众与目的
 <听众/时长/目的>

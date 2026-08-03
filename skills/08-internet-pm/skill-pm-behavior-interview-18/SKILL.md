@@ -49,6 +49,9 @@ Situation 简洁背景；Task 你的目标；Action 你具体做了什么（重�
 
 ## 输出格式
 
+交付时复制并填充以下结构（完整可复用模板见 `assets/star-story-bank.md`）：
+
+
 ````markdown
 # AI PM 行为面试准备
 

@@ -49,6 +49,9 @@ metadata:
 
 ## 输出格式
 
+交付时复制并填充以下结构（完整可复用模板见 `assets/tech-concept-translation-map.md`）：
+
+
 ````markdown
 # AI 技术概念社科翻译手册
 

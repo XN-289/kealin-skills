@@ -79,6 +79,8 @@ metadata:
 
 ## 输出格式
 
+见 `assets/philosophical-thinking-template.md`，核心结构：
+
 ```markdown
 ## 概念澄清
 <定义/属加种差/边缘案例/过宽过窄检验>

@@ -73,6 +73,8 @@ metadata:
 
 ## 输出格式
 
+见 `assets/historical-analysis-template.md`，核心结构：
+
 ```markdown
 ## 一、分析对象与问题
 <事件/时期/要解释什么>

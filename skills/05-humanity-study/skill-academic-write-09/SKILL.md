@@ -71,6 +71,8 @@ metadata:
 
 ## 输出格式
 
+见 `assets/academic-paper-template.md`，核心结构：
+
 ```markdown
 ## 引言
 <问题/语境/论点陈述/结构预告>

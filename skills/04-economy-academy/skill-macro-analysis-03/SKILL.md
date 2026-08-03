@@ -80,6 +80,8 @@ metadata:
 
 ## 输出格式
 
+交付形势研判，可复用模板见 `assets/macro-assessment-template.md`（复制即用、逐节填写）：
+
 ```markdown
 # 宏观经济形势研判
 

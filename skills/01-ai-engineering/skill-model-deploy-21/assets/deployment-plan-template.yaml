@@ -1,0 +1,72 @@
+# 模型部署与推理优化模板
+
+> 复制本模板替换 `<...>`。先定 SLO，再选方案；量化必评估精度损失；上线必灰度。
+
+## 第 1 步：定 SLO（决定一切选型）
+
+```yaml
+slo:
+  p99_latency: 2s            # 用户可接受延迟
+  qps: 100                   # 峰值吞吐
+  availability: 99.9%
+  budget: "<月预算>"
+  quality: "推理质量不低于基线 X%"
+```
+
+## 第 2 步：推理方案选型
+
+```
+| 场景           | 方案                | 特点                     |
+|---------------|---------------------|--------------------------|
+| 快速上线       | 商用 API             | 零运维                   |
+| 自托管高吞吐   | vLLM / TGI           | 连续批处理 + PagedAttention |
+| 极致延迟       | TensorRT-LLM         | 编译优化                 |
+| 端侧/边缘      | ONNX / llama.cpp     | 量化，资源受限           |
+```
+
+## 第 3 步：优化配置
+
+```yaml
+optimization:
+  quantization:
+    method: awq               # awq / gptq / int8 / int4
+    bits: 4
+    quality_eval:             # 必须评估精度损失
+      dataset: eval.jsonl
+      drop: 1.2%              # 可接受才上线
+  batching: continuous
+  kv_cache: paged_attention
+  speculative_decoding: optional  # 有 draft model 时可开
+```
+
+## 第 4 步：部署与扩缩容
+
+```yaml
+deployment:
+  replicas: {min: 2, max: 8}
+  load_balancer: true
+  health_check: /health
+  autoscaling:
+    metric: gpu_utilization
+    scale_up: >70%
+    scale_down: <30%
+  monitoring:
+    - latency_p50_p99
+    - qps
+    - gpu_utilization
+    - error_rate
+    - vram_usage
+```
+
+## 第 5 步：灰度与回滚
+
+```yaml
+rollout:
+  strategy: canary
+  steps: [10%, 50%, 100%]
+  observe_at_each: [latency_p99, error_rate, quality_metric]
+  auto_rollback:
+    triggers: [slo_breach, quality_drop > 2%]
+    to: previous_version
+    window: 10min
+```

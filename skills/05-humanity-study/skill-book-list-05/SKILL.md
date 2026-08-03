@@ -68,6 +68,8 @@ metadata:
 
 ## 输出格式
 
+见 `assets/reading-list-template.md`，核心结构：
+
 ```markdown
 ## 一、读者画像与目的
 <学科方向/基础/目的/需求类型>

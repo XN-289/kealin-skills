@@ -78,6 +78,8 @@ metadata:
 
 ## 输出格式
 
+交付完整预测报告，可复用模板见 `assets/forecast-report-template.md`（复制即用、逐节填写）：
+
 ```markdown
 # 经济数据推演报告
 

@@ -49,6 +49,9 @@ Prompt 工程、工作流编排、质量评估体系、AI 数据闭环、跨职�
 
 ## 输出格式
 
+交付时复制并填充以下结构（完整可复用模板见 `assets/content-pm-transition-roadmap.md`）：
+
+
 ````markdown
 # 内容 PM AI 转型方案
 

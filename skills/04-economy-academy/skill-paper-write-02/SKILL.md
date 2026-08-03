@@ -89,6 +89,8 @@ metadata:
 
 ## 输出格式
 
+论文骨架（可按节裁剪），可复用模板见 `assets/econ-paper-skeleton.md`（复制即用、逐节填写）：
+
 论文骨架（可按节裁剪）：
 
 ```markdown

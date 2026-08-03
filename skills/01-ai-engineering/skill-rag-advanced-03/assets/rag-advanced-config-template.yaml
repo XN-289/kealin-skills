@@ -1,0 +1,55 @@
+# RAG 高级检索配置模板
+
+> 复制本模板替换 `<...>`。前提：基础 RAG 已跑通且诊断确认瓶颈在检索。
+
+## 第 1 步：错误分类诊断（上高级前必做）
+
+把 badcase 标注为三类，只对前两类上检索优化：
+```
+A. 召回未命中正确 chunk     → 优化召回（混合检索/查询改写）
+B. 命中但排序靠后            → 优化重排序
+C. 命中且靠前但生成没用上    → 生成端问题，别动检索
+```
+
+## 混合检索配置（RRF 融合）
+
+```yaml
+retrieval:
+  vector:
+    model: <如 bge-m3>
+    top_k: 20
+  bm25:
+    top_k: 20                 # 专名/编号多的语料不可省
+  fusion:
+    method: rrf               # Reciprocal Rank Fusion
+    weights: {vector: 1.0, bm25: 1.0}  # 先 1:1 再按 badcase 微调
+```
+
+## 查询改写配置（按需）
+
+```yaml
+query_transform:
+  mode: multi-query           # multi-query / hyde / none
+  sub_queries: 3              # 多查询：3 个角度；子查询并行
+  note: "生成端必须用原始问题，改写仅用于检索"
+# HyDE 适用：问题与答案措辞差异大（如口语 vs 书面政策）
+# HyDE 慎用：事实性/数值查询（假设答案方向可能错）
+```
+
+## 重排序配置
+
+```yaml
+rerank:
+  model: bge-reranker-v2-m3   # 必须匹配语种
+  top_k_in: 20                # 只在候选池上重排，不全量
+  top_k_out: 4                # 取 top-4 喂生成
+```
+
+## 逐项验证记录表
+
+```
+| 优化项      | Recall@20 前 | 后 | 增益 | 决策 |
+|------------|-------------|-----|------|------|
+| +BM25      | 0.72        | 0.81| +9% | 保留 |
+| +Rerank    | 0.81        | 0.80| -1% | 回退 |
+```

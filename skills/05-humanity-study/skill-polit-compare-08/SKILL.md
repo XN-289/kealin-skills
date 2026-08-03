@@ -69,6 +69,8 @@ metadata:
 
 ## 输出格式
 
+见 `assets/system-comparison-template.md`，核心结构：
+
 ```markdown
 ## 一、比较对象与问题
 <案例/制度类型/被解释后果>

@@ -105,6 +105,8 @@ metadata:
 
 ## 输出格式
 
+交付备考计划与知识点梳理，可复用模板见 `assets/exam-prep-plan-template.md`（复制即用、逐项填写）：
+
 ```markdown
 # [考试名] 备考提纲
 

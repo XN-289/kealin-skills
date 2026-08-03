@@ -78,6 +78,8 @@ metadata:
 
 ## 输出格式
 
+见 `assets/critical-writing-template.md`，核心结构：
+
 ```markdown
 ## 论点陈述
 <可证伪的一句主张 + 反对对象 + 理由预告>

@@ -49,6 +49,9 @@ metadata:
 
 ## 输出格式
 
+交付时复制并填充以下结构（完整可复用模板见 `assets/jd-analysis-worksheet.md`）：
+
+
 ````markdown
 # AI PM JD 分析
 

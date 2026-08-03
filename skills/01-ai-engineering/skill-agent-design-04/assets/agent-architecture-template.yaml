@@ -1,0 +1,66 @@
+# Agent 架构设计模板
+
+> 复制本模板替换 `<...>`。最易遗漏的是终止条件，务必填满 loop 区块。
+
+## 决策：是否真需要 Agent
+
+```
+问1: 固定步骤能解决吗？  → 能 → 用工作流（见 ai-workflow-automation）
+问2: 一次 LLM 调用 + Few-shot 能解决吗？ → 能 → 用 prompt-engineering
+问3: 需要按中间结果动态决定下一步吗？ → 是 → 用 Agent
+```
+
+## 循环设计（ReAct）
+
+```yaml
+pattern: react
+loop:
+  max_steps: 10              # 必填，硬编码防死循环
+  reflection_each_step: true
+  stop_conditions:
+    goal_reached: "<可验证的成功条件，如输出含 final_answer 字段>"
+    repeated_action: "连续2次相同工具调用即停"
+    error_threshold: "连续3次工具错误即停"
+  on_stop:
+    goal_reached: return final_answer
+    others: "返回当前状态 + 失败原因，转人工或兜底"
+```
+
+## 工具与记忆
+
+```yaml
+tools:                       # 每个工具见 agent-tool-orchestration
+  - search_kb
+  - query_db
+  - ask_user
+max_tools_exposed: 15        # 太多需分层/检索，别一次性全暴露
+memory:
+  short_term:
+    strategy: summarize      # none / summarize / sliding_window
+    trigger: over_2000_tokens
+  long_term:
+    store: vector_db
+    what: user_profile_and_history
+```
+
+## 单 Agent vs 多 Agent 决策
+
+```
+默认单 Agent + 多工具。
+仅当满足全部条件才上多 Agent：
+  - 各子任务职责边界清晰且互不依赖同一上下文
+  - 子任务可并行
+  - 有明确 orchestrator 做分派与汇总
+否则多 Agent 的通信开销和失控风险 > 收益。
+```
+
+## 测试集要点
+
+```yaml
+eval_metrics:
+  - completion_rate          # 成功完成任务的比例
+  - avg_steps                # 平均轮次（过高说明在空转）
+  - tool_selection_accuracy  # 选对工具的比例
+  - avg_token_cost           # 单任务平均 token 成本
+  - fallback_triggered_rate  # 触发兜底的比例（过高说明设计有问题）
+```

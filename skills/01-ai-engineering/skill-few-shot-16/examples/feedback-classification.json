@@ -1,0 +1,15 @@
+{
+  "input": "把用户反馈分类为 bug/功能建议/咨询/投诉，要求输出 JSON。零样本时模型常漏字段或格式不稳。",
+  "decisions": {
+    "need_few_shot": true,
+    "reason": "结构化 JSON 输出 + 分类逻辑，零样本格式不稳定",
+    "pattern_to_demo": "输出格式 + 分类逻辑"
+  },
+  "examples_chosen": [
+    {"type": "典型", "input": "支付页面打不开", "category": "bug"},
+    {"type": "边界", "input": "希望能加夜间模式，现在晚上太刺眼", "category": "功能建议", "note": "虽提到'刺眼'像体验问题，但核心是新功能诉求"},
+    {"type": "典型", "input": "怎么修改收货地址", "category": "咨询"}
+  ],
+  "layout": "布局A，3个示例，强调JSON字段完整",
+  "pitfall_addressed": "只给正面示例时边界case分类错；加入边界示例后准确率显著提升"
+}

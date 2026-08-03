@@ -1,0 +1,66 @@
+# Embedding 模型选型模板
+
+> 复制本模板替换 `<...>`。关键：语言匹配第一，自有数据评估为最终依据。
+
+## 第 1 步：语言/领域画像
+
+```yaml
+profile:
+  language: zh|en|zh+en      # 必须先定，错配召回必差
+  domain: general|legal|medical|code|finance
+  mixed_terms: true|false    # 是否大量专业术语
+```
+
+## 第 2 步：候选池（按 MTEB + 领域）
+
+```
+| 语言/领域       | 候选                              |
+|----------------|-----------------------------------|
+| 中文/多语言     | bge-m3, m3e, bge-large-zh         |
+| 英文            | e5-large, gte-large, bge-large-en |
+| 商用            | OpenAI text-embedding-3, Voyage   |
+| 领域(代码等)    | 领域微调版或加术语映射             |
+```
+
+## 第 3 步：自有数据评估（最终依据）
+
+```yaml
+eval:
+  dataset: embedding_eval.jsonl   # {query, positive_doc_id, negative_doc_ids?}
+  metric: recall@10
+  candidates: [bge-m3, m3e, e5]   # 至少对比 2-3 个
+  results:
+    - {model: bge-m3, recall@10: 0.93, dim: 1024}
+    - {model: m3e, recall@10: 0.89, dim: 768}
+  selected: bge-m3
+  reason: "recall 最高，dim 可接受"
+```
+
+## 第 4 步：统一入口与版本管理
+
+```python
+class Embedder:
+    def __init__(self, model_name, version):
+        self.model_name = model_name
+        self.version = version
+    def embed(self, texts): ...
+# 入库时每个向量记录 model_name + version
+# 换模型 → 全量重新向量化，禁止新旧向量混用
+```
+
+```yaml
+deploy:
+  model: bge-m3
+  version: v1
+  runtime: local_gpu          # 或 api
+  max_input_tokens: 8192      # 超长 chunk 向量化前截断/再切
+  dim: 1024
+```
+
+## 评估集构建要点
+
+```
+- 20-50 个真实 query，每个标注正确文档/chunk
+- 含边界 query（措辞与文档差异大的）
+- 评估时固定 query 和库，只换模型对比 recall@k
+```

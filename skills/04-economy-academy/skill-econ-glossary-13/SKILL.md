@@ -107,6 +107,8 @@ metadata:
 
 ## 输出格式
 
+交付术语条目，可复用模板见 `assets/glossary-entry-template.md`（复制即用、逐条填写）：
+
 ```markdown
 ## [中文术语] / [English term]
 

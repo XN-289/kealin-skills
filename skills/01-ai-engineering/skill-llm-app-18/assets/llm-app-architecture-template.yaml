@@ -1,0 +1,80 @@
+# LLM 应用架构设计模板
+
+> 复制本模板替换 `<...>`。生产上线必须覆盖：成本、可靠、可观测、抽象、安全。
+
+## 请求链路
+
+```yaml
+pipeline:
+  - id: preprocess
+    do: "清洗/脱敏/注入防护"
+    fail: "拒绝非法输入"
+  - id: retrieve
+    do: "RAG 检索（如需）"
+    fail: "无检索结果则走参数记忆并标注"
+  - id: llm_call
+    do: "调用模型"
+    fail: "超时/错误则重试或降级兜底"
+  - id: postprocess
+    do: "输出过滤/格式校验"
+    fail: "不合规则拦截兜底"
+```
+
+## 成本与延迟优化
+
+```yaml
+optimization:
+  cache:
+    exact: true                 # 完全相同请求
+    semantic: true              # 语义相似请求（注意误命中）
+    ttl: 3600
+  router:
+    rule: "分类/简单任务走小模型，复杂推理走大模型"
+    small_model: <如 gpt-4o-mini>
+    large_model: <如 gpt-4o>
+  streaming:
+    enabled: true               # 长输出流式，降首字延迟
+```
+
+## 可靠性
+
+```yaml
+reliability:
+  rate_limit: {per_user: 60/min, global: 1000/min}
+  timeout: 30s
+  retry: {max: 3, backoff: exponential}
+  circuit_breaker:
+    trip: "错误率>10% 或连续失败>20"
+    fallback: "返回兜底响应，不裸奔"
+  multi_provider:
+    primary: <providerA>
+    fallback: <providerB>       # 主故障自动切
+```
+
+## 可观测
+
+```yaml
+observability:
+  log_fields: [prompt, completion, latency_ms, cost, error, model, cache_hit]
+  metrics: [qps, error_rate, p99_latency, cost_per_hour, cache_hit_rate]
+  tracing: true                 # 全链路 trace，定位慢在哪步
+  alert: {error_rate>5%, p99>3s, cost>预算阈值}
+```
+
+## 模型层抽象（防绑死）
+
+```python
+class ModelGateway:                      # 上层只调这个
+    def complete(self, prompt, **kw): ...
+# 实现：OpenAIProvider / AnthropicProvider / LocalProvider
+# 支持路由、缓存、重试、切换，业务代码无感
+```
+
+## 安全（见 prompt-security-defense）
+
+```yaml
+security:
+  input: {max_length, strip_control_chars, injection_filter}
+  output: {content_filter, pii_mask}
+  tools: {least_privilege, high_risk_confirm}
+```

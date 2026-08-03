@@ -79,6 +79,8 @@ metadata:
 
 ## 输出格式
 
+见 `assets/defense-preparation-template.md`，核心结构：
+
 ```markdown
 ## 一、答辩要求与论文核心
 <类型/时长/流程/研究问题-方法-发现-创新-局限>
