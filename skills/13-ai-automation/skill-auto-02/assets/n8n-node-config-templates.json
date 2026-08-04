@@ -1,0 +1,51 @@
+{
+  "_doc": "n8n 常用节点配置模板。复制对应节点，替换 <...> 占位符，导入 n8n 即用。",
+  "webhook_trigger": {
+    "type": "n8n-nodes-base.webhook",
+    "typeVersion": 2,
+    "parameters": {
+      "httpMethod": "POST",
+      "path": "<your-path>",
+      "responseMode": "onReceived",
+      "responseData": "noData",
+      "options": {}
+    },
+    "authentication": "headerAuth",
+    "_notes": "长任务改 responseMode=lastNode 并先返回 202；认证用 headerAuth 绑定凭证，勿在 path 放密钥"
+  },
+  "ai_classify_node": {
+    "type": "@n8n/n8n-nodes-langchain.openAi",
+    "typeVersion": "<锁定如 1.6>",
+    "parameters": {
+      "model": "gpt-4o-mini",
+      "options": { "temperature": 0.1, "responseFormat": { "type": "json_object" } },
+      "messages": {
+        "messageValues": [
+          { "role": "system", "content": "你是分类器，只输出 JSON：{\"category\": \"<类别>\", \"confidence\": <0-1>}" },
+          { "role": "user", "content": "={{ $json.body.text }}" }
+        ]
+      }
+    },
+    "_notes": "分类/路由一律 mini+低温度+强制 JSON；生产环境锁定 typeVersion"
+  },
+  "split_in_batches": {
+    "type": "n8n-nodes-base.splitInBatches",
+    "typeVersion": 3,
+    "parameters": { "batchSize": 1000, "options": {} },
+    "_notes": "数组 >10000 必须分批；每批 <=1000 控制内存"
+  },
+  "code_node_aggregate": {
+    "type": "n8n-nodes-base.code",
+    "typeVersion": 2,
+    "parameters": {
+      "jsCode": "const items = $input.all();\nreturn items.map(i => ({ json: { id: i.json.id, total: items.length } }));"
+    },
+    "_notes": "复杂表达式移到 Code 节点（默认 128MB），避免在表达式里做 reduce/filter 撑爆性能"
+  },
+  "error_trigger": {
+    "type": "n8n-nodes-base.errorTrigger",
+    "typeVersion": 1,
+    "parameters": {},
+    "_notes": "挂在工作流开头，捕获任意节点失败，接 Slack/邮件告警节点"
+  }
+}

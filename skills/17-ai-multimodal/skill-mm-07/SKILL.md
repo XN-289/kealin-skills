@@ -12,7 +12,7 @@ metadata:
 
 # AI 多 Agent 协作设计
 
-目标是让多个 Agent 协同完成单 Agent 难搞定的复杂任务。核心原则：任务驱动拓扑，能用 1 个 Agent 解决的不用 2 个——多 Agent 成本是单 Agent 的 N 倍，调试也难得多。
+目标是让多个 Agent 协同完成单 Agent 难搞定的复杂任务。核心原则：任务驱动拓扑，能用 1 个 Agent 解决的不用 2 个——多 Agent 成本是单 Agent 的 N 倍，调试也难得多。（五种拓扑选型表与冲突解决规则见 `assets/multi-agent-topology-templates.md`）
 
 ## 核心约束
 
@@ -63,6 +63,8 @@ metadata:
 | 简单任务套复杂拓扑 | 为了用多 Agent 而拆 | 先评估单 Agent 加工具是否够用 |
 
 ## 输出格式
+
+> 完整可复用模板见 `assets/multi-agent-topology-templates.md`，复制后按项目场景填充。
 
 `json
 {

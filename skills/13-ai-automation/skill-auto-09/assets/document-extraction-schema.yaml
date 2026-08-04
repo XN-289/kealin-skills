@@ -1,0 +1,42 @@
+# 文档处理：分层提取策略 + 字段定义 + 置信度路由 + 安全
+layered_strategy:
+  invoice: "模板匹配 + OCR（固定格式，快且准）"
+  contract: "LLM 理解（多样格式，需语义提取）"
+  table: "Camelot lattice 专用提取器"
+  unknown: "LLM 兜底 + 标记人工"
+
+fields:
+  invoice:
+    - {name: 发票号, type: string, required: true, validation: "正则 ^\\d{8,20}$"}
+    - {name: 金额, type: number, required: true, validation: "范围 0-10000000"}
+    - {name: 税额, type: number, required: true}
+    - {name: 税号, type: string, required: true, validation: "格式校验"}
+    - {name: 开票日期, type: date, required: true, format: "YYYY-MM-DD"}
+    - {name: 商品明细, type: array}
+  contract:
+    - {name: 甲方, type: string, required: true}
+    - {name: 乙方, type: string, required: true}
+    - {name: 合同金额, type: number, required: true, validation: "范围校验"}
+    - {name: 期限, type: string, required: true}
+    - {name: 关键条款, type: array}
+
+confidence_routing:
+  auto_process: {threshold: ">0.85", action: "直接入库，无需人工"}
+  human_review: {threshold: "0.70-0.85", action: "进审核队列，人工抽检"}
+  failed: {threshold: "<0.70", action: "标记失败，重新处理或人工介入"}
+
+critical_field_validation:
+  cross_check: "金额 == 小计 + 税额"
+  range_check: "金额在合理业务范围内"
+  duplicate_check: "发票号去重，防止重复入账"
+
+security:
+  transit: "HTTPS/TLS 1.3 加密传输"
+  storage: "AES-256 静态加密"
+  temp_cleanup: "处理完成后立即清除临时文件"
+  access: "RBAC，仅授权角色可访问敏感字段"
+  pii: "税号/银行账号脱敏存储或加密字段"
+
+incremental_learning:
+  source: "人工校正数据回流训练集"
+  cadence: "每月微调 OCR 模型与 LLM 提示词"

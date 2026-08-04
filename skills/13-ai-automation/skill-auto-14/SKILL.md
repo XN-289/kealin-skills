@@ -12,7 +12,7 @@ metadata:
 
 # AI 工作流监控与优化
 
-目标是建立工作流可观测性体系，做到故障快速定位、性能持续优化、成本可控。
+目标是建立工作流可观测性体系，做到故障快速定位、性能持续优化、成本可控。没有监控的 AI 工作流就是黑盒——出问题时只能瞎猜。
 
 ## 核心约束
 
@@ -25,7 +25,7 @@ metadata:
 ## 执行步骤
 
 ### 1. 指标体系设计
-三层指标见 ssets/monitoring-metrics.yaml：
+三层指标见 `assets/monitoring-metrics.yaml`：
 - **技术指标**：工作流成功率、执行时长 P95、节点失败率
 - **AI 指标**：Token 消耗、响应延迟（首 token + 生成）、错误率（429/500/timeout）、成本（input×价格+output×价格）
 - **业务指标**：端到端转化率、处理量、数据质量分数
@@ -36,13 +36,13 @@ metadata:
 - 追踪：Jaeger / OpenTelemetry（错误 100% 采样/正常 10%/保留 7 天）
 
 ### 3. 结构化执行日志
-每个节点记录：node_id、status、duration_ms、input/output 摘要、error。AI 调用记录：model、tokens、latency、cost、cached。日志配置见 examples/monitoring-setup.json。
+每个节点记录：node_id、status、duration_ms、input/output 摘要、error。AI 调用记录：model、tokens、latency、cost、cached。日志配置见 `examples/monitoring-setup.json`。
 
 ### 4. 瓶颈识别与优化
-用 P95 延迟 + 追踪定位最慢节点。常见优化：缓存高频 AI 调用、小模型替代大模型分类、批量 API 替代循环、减少不必要节点。
+用 P95 延迟 + 追踪定位最慢节点。常见优化：缓存高频 AI 调用、小模型替代大模型做分类、批量 API 替代循环、减少不必要节点。每次优化 A/B 对比验证。
 
 ### 5. 成本优化
-按维度拆分成本，识别高消耗工作流。优化：分类用 mini 模型、设 token 预算告警（日成本>预算 80% / 单次>.50）、缓存复用。
+按维度拆分成本，识别高消耗工作流。优化：分类用 mini 模型、设 token 预算告警（日成本>预算 80% / 单次>$0.50）、缓存复用。
 
 ## 高频踩坑点
 
@@ -61,7 +61,7 @@ metadata:
 - 安全审计会增加延迟，需平衡。
 
 ## 输出格式
-交付：指标体系配置、可观测性部署方案、告警规则、成本追踪维度、优化建议。样例见 ssets/monitoring-metrics.yaml、examples/monitoring-setup.json。
+交付：指标体系配置、可观测性部署方案、告警规则、成本追踪维度、优化建议。指标体系见 `assets/monitoring-metrics.yaml`，部署方案见 `examples/monitoring-setup.json`。
 
 ## 验收清单
 - [ ] 三支柱完整（指标+日志+追踪）

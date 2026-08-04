@@ -15,7 +15,7 @@
 | 13-03 | `dify-ai-app-building` | `skill-auto-03` | 使用 Dify 搭建 LLM AI 应用（知识库 RAG、Chatflow、Agent、API 发布）。当用户要用 Dify 创建 AI 应用、配置知识库、做 … |
 | 13-04 | `coze-botpress-agent-building` | `skill-auto-04` | 使用 Coze 或 Botpress 搭建 AI 智能体/聊天机器人。当用户要创建 Bot、设计智能体对话流程、配置插件/工具调用、做多渠道部署（微信/Tele… |
 | 13-05 | `make-integromat-advanced` | `skill-auto-05` | 使用 Make（原 Integromat）构建复杂自动化场景。当用户要用 Make 做批量数据处理、配置 Iterator/Aggregator/Router、… |
-| 13-06 | `ai-crm-automation` | `skill-auto-06` | 构建 AI 驱动的 CRM 自动化（线索评分、客户细分、邮件序列、销售预测）。当用户要做线索评分、自动化客户分配、行为触发邮件序列、客户流失预警、或提到 CRM… |
+| 13-06 | `ai-crm-automation` | `skill-auto-06` | 构建 AI 驱动的 CRM 销售自动化（线索评分、自动分配、邮件序列、客户旅程）。当用户要做线索自动评分与分配、销售跟进序列自动化、客户分群与培育、或提到 CR… |
 | 13-07 | `ai-data-collection-cleaning` | `skill-auto-07` | 构建 AI 数据采集与清洗自动化管道（ETL、Web Scraping、去重、数据验证）。当用户要做网页数据采集、构建 ETL 管道、批量数据清洗去重、用 AI… |
 | 13-08 | `ai-customer-service-automation` | `skill-auto-08` | 构建 AI 智能客服自动化方案（聊天机器人、知识库 RAG、工单路由、满意度提升）。当用户要搭建智能客服、做客服知识库问答、工单自动分类与路由、多语言客服、或提… |
 | 13-09 | `ai-document-processing` | `skill-auto-09` | 构建 AI 文档处理自动化（PDF 提取、发票/合同解析、OCR、结构化数据提取）。当用户要批量处理发票/合同/收据、从 PDF 提取结构化数据、做 OCR 识… |

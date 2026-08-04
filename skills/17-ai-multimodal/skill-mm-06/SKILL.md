@@ -12,7 +12,7 @@ metadata:
 
 # AI Agent 记忆与状态管理
 
-目标是让 Agent 跨多轮/多会话保持连贯记忆，而不是把所有历史塞进上下文。核心是分层管理：不同生命周期的数据用不同存储策略，按需检索而非全量入上下文。
+目标是让 Agent 跨多轮/多会话保持连贯记忆，而不是把所有历史塞进上下文。核心是分层管理：不同生命周期的数据用不同存储策略，按需检索而非全量入上下文。（三层记忆架构、core_memory 模板、裁剪策略见 `assets/agent-memory-architecture-template.md`）
 
 ## 核心约束
 
@@ -78,6 +78,8 @@ checkpoint 存 core_memory、working_memory、conversation_summary，带时间�
 | 存储成本上涨 | 记忆只增不减 | 定期清理低价值/过时记忆，设保留上限 |
 
 ## 输出格式
+
+> 完整可复用模板见 `assets/agent-memory-architecture-template.md`，复制后按项目场景填充。
 
 `json
 {

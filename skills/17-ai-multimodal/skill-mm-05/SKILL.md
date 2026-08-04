@@ -39,7 +39,7 @@ metadata:
 
 ### 2. 选型决策树
 
-按关键决策因素依次判断：
+按关键决策因素依次判断：（完整能力矩阵、决策树、迁移成本评估见 `assets/agent-platform-comparison-matrix.md`）
 
 1. 是否生产部署且需复杂状态 -> 是 -> LangGraph
 2. 是否多 Agent 协作 -> 是 -> 需代码执行 -> AutoGen；否则 -> CrewAI
@@ -70,6 +70,8 @@ metadata:
 | 选了实验性框架上不了生产 | Swarm 等尚不成熟 | 生产场景只选 LangGraph/AutoGen/CrewAI |
 
 ## 输出格式
+
+> 完整可复用模板见 `assets/agent-platform-comparison-matrix.md`，复制后按项目场景填充。
 
 `json
 {

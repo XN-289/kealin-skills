@@ -12,7 +12,7 @@ metadata:
 
 # AI 报告自动生成
 
-目标是自动化从多数据源到可阅读报告的全流程，关键数字从原始数据计算，AI 只写叙述。
+目标是自动化从多数据源到可阅读报告的全流程，关键数字从原始数据计算，AI 只写叙述。让 AI 自己算数字，迟早编造出离谱的指标。
 
 ## 核心约束
 
@@ -25,16 +25,16 @@ metadata:
 ## 执行步骤
 
 ### 1. 多源数据聚合
-配置数据源（数据库/API/文件），支持缓存和增量刷新。按指标配置聚合规则（sum/mean/count）。聚合配置见 examples/report-generation-config.json。
+配置数据源（数据库/API/文件），支持缓存和增量刷新。按指标配置聚合规则（sum/mean/count）。聚合配置见 `examples/report-generation-config.json`。
 
 ### 2. 指标计算与对比
-计算核心指标 + 环比/同比 + 异常检测（基于 4 周基线）。指标必须从原始数据 SQL/代码计算，非 AI 生成。
+计算核心指标 + 环比/同比 + 异常检测（基于 4 周基线）。**指标必须从原始数据 SQL/代码计算，非 AI 生成。** 这一步是防幻觉的关键红线。
 
 ### 3. AI 洞察生成
-LLM 基于计算好的指标撰写叙述性分析（趋势解读、异常原因假设、建议）。关键：喂给 AI 的是已计算数字，不让 AI 自己算。
+LLM 基于计算好的指标撰写叙述性分析（趋势解读、异常原因假设、建议）。关键：喂给 AI 的是已计算数字，不让 AI 自己算。Prompt 要求引用具体数字，禁止编造新数值。
 
 ### 4. 可视化与模板渲染
-图表用 Matplotlib/Plotly（跨平台用 Web 字体）。HTML 模板用 Jinja2 渲染，转 PDF 用 WeasyPrint。
+图表用 Matplotlib/Plotly（跨平台用 Web 字体防字体不一致）。HTML 模板用 Jinja2 渲染（模板见 `assets/report-template.md`），转 PDF 用 WeasyPrint。
 
 ### 5. 定时调度与分发
 APScheduler/Cron 定时触发。按渠道分发（邮件/Slack/飞书）。敏感报告脱敏后分发。
@@ -49,15 +49,14 @@ APScheduler/Cron 定时触发。按渠道分发（邮件/Slack/飞书）。敏�
 | 跨时区混乱 | 时区不统一 | 统一基准时区 + 报告标注 |
 | 敏感信息泄露 | 报告未脱敏 | 分发前脱敏 + 访问控制 |
 | 图表跨平台字体不一 | 系统字体差异 | 用 Web 字体或嵌入式字体 |
-| LLM 成本失控 | 大规模重复生成 | 缓存相同数据叙述，预估调用量 |
 
 ## 限制速查
 - 趋势/异常分析需 ≥4 周历史数据。
-- 大规模报告（每日数百份）LLM 成本需预估 + 缓存。
+- 大规模报告（每日数百份）LLM 成本需预估 + 缓存相同数据叙述。
 - 模板需版本管理，避免随意修改导致格式混乱。
 
 ## 输出格式
-交付：数据源与聚合配置、指标计算规则、AI 洞察 Prompt、报告模板、调度与分发配置。样例见 examples/report-generation-config.json、ssets/report-template.md。
+交付：数据源与聚合配置、指标计算规则、AI 洞察 Prompt、报告模板、调度与分发配置。报告模板见 `assets/report-template.md`，配置见 `examples/report-generation-config.json`。
 
 ## 验收清单
 - [ ] 关键数字从原始数据计算（非 AI 生成）

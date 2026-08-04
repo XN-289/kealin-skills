@@ -30,7 +30,7 @@ metadata:
 
 ### 2. RAG 检索增强问答
 
-四步管线：
+四步管线：（分块策略、权限过滤规则、防幻觉清单见 `assets/enterprise-rag-pipeline-template.md`）
 1. 查询改写：用 LLM 改写用户问题提升检索质量。
 2. 混合检索：向量加关键词（BM25），按 access_level 和 department 过滤。
 3. 重排序：用 rerank 模型对 top-10 重排取 top-5。
@@ -60,6 +60,8 @@ metadata:
 | 多语言检索差 | 嵌入模型偏单语 | 用多语嵌入模型，中英混合场景验证 |
 
 ## 输出格式
+
+> 完整可复用模板见 `assets/enterprise-rag-pipeline-template.md`，复制后按项目场景填充。
 
 `json
 {

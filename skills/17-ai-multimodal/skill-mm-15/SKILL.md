@@ -26,7 +26,7 @@ metadata:
 
 ### 1. 自主决策分级框架
 
-五级自治：
+五级自治：（自治分级表、操作-自治决策矩阵、偏见指标见 `assets/ethics-governance-matrix.md`）
 - Level 0 纯建议：AI 仅建议，人类执行。
 - Level 1 人类审批：AI 制定方案，人类批准后执行。
 - Level 2 人类监督：AI 自动执行，人类实时监控可干预。
@@ -63,6 +63,8 @@ metadata:
 | 对抗性绕过 | 恶意用户试探护栏 | 持续红队测试，防护机制迭代 |
 
 ## 输出格式
+
+> 完整可复用模板见 `assets/ethics-governance-matrix.md`，复制后按项目场景填充。
 
 `json
 {

@@ -26,7 +26,7 @@ metadata:
 
 ### 1. Agent 轨迹记录与结构化
 
-每步记录 step_type（thinking/tool_call/tool_result/response/error）、时间戳、内容、token_usage、latency_ms、tool_name、tool_params、error。轨迹序列化为 JSON 便于回放和分析。
+每步记录 step_type（thinking/tool_call/tool_result/response/error）、时间戳、内容、token_usage、latency_ms、tool_name、tool_params、error。轨迹序列化为 JSON 便于回放和分析。（多维评估指标、任务分层、回归流程见 `assets/agent-evaluation-checklist.md`）
 
 ### 2. 工具调用调试
 
@@ -56,6 +56,8 @@ metadata:
 | 单指标优化翻车 | 只盯成功率 | 质量/延迟/成本/安全多维同评 |
 
 ## 输出格式
+
+> 完整可复用模板见 `assets/agent-evaluation-checklist.md`，复制后按项目场景填充。
 
 `json
 {

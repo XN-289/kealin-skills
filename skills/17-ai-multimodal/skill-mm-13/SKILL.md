@@ -26,7 +26,7 @@ metadata:
 
 ### 1. 用户意图解析与模块路由
 
-用 LLM 把用户请求分类到模块并提取参数。模块映射：calendar（会议安排/时间查询/冲突检测）、email（分类/摘要/回复建议）、task（创建/进度/提醒/拆解）、research（搜索/综述/竞品分析）。返回 module + intent + params。
+用 LLM 把用户请求分类到模块并提取参数。模块映射：calendar（会议安排/时间查询/冲突检测）、email（分类/摘要/回复建议）、task（创建/进度/提醒/拆解）、research（搜索/综述/竞品分析）。返回 module + intent + params。（模块映射表、时区处理、邮件分级见 `assets/personal-assistant-intent-router-template.md`）
 
 ### 2. 日历管理引擎
 
@@ -58,6 +58,8 @@ metadata:
 | 意图分类错误 | 模块边界模糊 | 明确模块职责，低置信度时反问澄清 |
 
 ## 输出格式
+
+> 完整可复用模板见 `assets/personal-assistant-intent-router-template.md`，复制后按项目场景填充。
 
 `json
 {

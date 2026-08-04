@@ -12,7 +12,7 @@ metadata:
 
 # AI 自动化安全与合规
 
-目标是构建覆盖网络、应用、数据、AI 模型四层的纵深防御，实现合规且不阻碍创新。
+目标是构建覆盖网络、应用、数据、AI 模型四层的纵深防御，实现合规且不阻碍创新。密钥硬编码进代码，是 AI 自动化项目最常见、后果最严重的安全事故。
 
 ## 核心约束
 
@@ -25,20 +25,20 @@ metadata:
 ## 执行步骤
 
 ### 1. 四层纵深防御设计
-- **网络层**：TLS 加密传输、VPC 隔离、WAF、零信任网络。
+- **网络层**：TLS 加密传输、VPC 隔离、WAF、零信任网络（分阶段推进）。
 - **应用层**：输入验证、RBAC+ABAC、API 鉴权、速率限制。
 - **数据层**：静态加密（AES-256）、动态脱敏、数据分类分级、备份。
 - **AI 层**：Prompt 注入检测、输出过滤、工具调用权限、模型访问控制。
-架构见 ssets/security-architecture.yaml。
+架构见 `assets/security-architecture.yaml`。
 
 ### 2. 访问控制（RBAC+ABAC）
-默认角色：viewer（只读脱敏）/ operator（执行）/ developer（读写）/ admin（全权限）。ABAC 策略按资源+条件覆盖。配置见 examples/access-control-config.json。
+默认角色：viewer（只读脱敏）/ operator（执行）/ developer（读写）/ admin（全权限）。ABAC 策略按资源+条件覆盖（如仅工作时间+办公 IP 可访问敏感数据）。配置见 `examples/access-control-config.json`。遵循最小权限原则，角色权限过粗必然越权。
 
 ### 3. 密钥管理
-HashiCorp Vault：动态密钥生成、自动轮换、租约管理、全量审计。CI/CD 用 gitleaks 扫描密钥泄露。
+HashiCorp Vault：动态密钥生成、自动轮换、租约管理、全量审计。CI/CD 用 gitleaks 扫描密钥泄露。**绝不硬编码**——哪怕「临时测试」也不要写进代码。
 
 ### 4. 审计日志
-记录所有敏感操作：谁、何时、做了什么、结果。高 QPS 系统每天 GB 级日志，需归档策略。
+记录所有敏感操作：谁、何时、做了什么、结果。高 QPS 系统每天 GB 级日志，需归档策略（冷热分层）。
 
 ### 5. 合规框架适配
 GDPR（欧盟）/ PIPL（中国）/ SOC 2 / 等保三级，按业务范围选择适用框架。PII 检测用 Presidio 脱敏。
@@ -56,7 +56,6 @@ GDPR（欧盟）/ PIPL（中国）/ SOC 2 / 等保三级，按业务范围选择
 | 加密影响功能 | 加密后无法模糊搜索 | 加密前评估功能影响（搜索/分析）|
 | 合规认证耗时 | 等保三级需 3-6 月 | 提前规划，分阶段认证 |
 | RBAC 过粗越权 | 角色权限过大 | 最小权限原则 + ABAC 细粒度覆盖 |
-| 零信任改造大 | 一步到位 | 分阶段推进零信任 |
 
 ## 限制速查
 - 安全措施（加密/审计）增加延迟，需平衡。
@@ -65,7 +64,7 @@ GDPR（欧盟）/ PIPL（中国）/ SOC 2 / 等保三级，按业务范围选择
 - 等保三级认证通常需 3-6 个月。
 
 ## 输出格式
-交付：四层防御架构图、RBAC+ABAC 角色策略、密钥管理方案、审计日志策略、合规适配清单、AI 防护配置。样例见 ssets/security-architecture.yaml、examples/access-control-config.json。
+交付：四层防御架构图、RBAC+ABAC 角色策略、密钥管理方案、审计日志策略、合规适配清单、AI 防护配置。架构见 `assets/security-architecture.yaml`，访问控制见 `examples/access-control-config.json`。
 
 ## 验收清单
 - [ ] 四层纵深防御（网络/应用/数据/AI）

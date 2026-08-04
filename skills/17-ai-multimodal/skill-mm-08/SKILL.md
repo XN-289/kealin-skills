@@ -26,7 +26,7 @@ metadata:
 
 ### 1. RBAC 权限模型
 
-每个工具定义 permission_level（read/write/execute/admin）、risk_level（low/medium/high/critical）、requires_approval、rate_limit、allowed_params（参数白名单）。Agent 安全画像绑定一组工具权限加会话调用上限加域名黑白名单。
+每个工具定义 permission_level（read/write/execute/admin）、risk_level（low/medium/high/critical）、requires_approval、rate_limit、allowed_params（参数白名单）。Agent 安全画像绑定一组工具权限加会话调用上限加域名黑白名单。（工具权限字段、风险分级、沙箱配置见 `assets/agent-security-profile-template.md`）
 
 示例：客服 Agent 配置——查订单/知识库（read/low 自动执行）、建工单（write/medium 自动）、退款（execute/high 需审批）、改账户（critical 完全禁止）。
 
@@ -60,6 +60,8 @@ metadata:
 | 审计日志缺关键信息 | 只记结果不记决策链 | 记完整决策链路含 params 和审批状态 |
 
 ## 输出格式
+
+> 完整可复用模板见 `assets/agent-security-profile-template.md`，复制后按项目场景填充。
 
 `json
 {

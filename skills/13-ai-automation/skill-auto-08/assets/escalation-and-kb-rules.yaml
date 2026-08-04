@@ -1,0 +1,50 @@
+# AI 客服：升级规则 + 知识库分块 + 满意度监控配置
+escalation_rules:
+  - condition: "nlu_confidence < 0.7"
+    action: "转人工"
+    reason: "意图识别不确定，避免答非所问"
+  - condition: "连续未解决次数 >= 2"
+    action: "转人工"
+    reason: "重复提问说明自助失败"
+  - condition: "关键词命中 [投诉, 紧急, 退款, 起诉, 媒体]"
+    action: "立即转人工"
+    reason: "高风险/敏感场景必须人工兜底"
+  - condition: "用户主动要求人工"
+    action: "转人工"
+    reason: "尊重用户选择"
+  - condition: "对话轮数 > 8 仍未解决"
+    action: "转人工"
+    reason: "防止死循环消耗体验"
+
+knowledge_base_chunking:
+  faq:
+    chunk_size: "200-300 token"
+    overlap: "30-50"
+    rationale: "小块高精度，FAQ 答案短，需精准命中"
+  product_doc:
+    chunk_size: "400-600 token"
+    overlap: "50-80"
+    rationale: "标准平衡，保留上下文连贯"
+  search:
+    method: "hybrid_search"               # 语义+关键词
+    reranking: true
+    top_k: 5
+    score_threshold: 0.5
+    require_citation: true                # 系统提示词强制引用来源，防编造
+
+ticket_routing:
+  auto_classify: true
+  categories: [技术, 账务, 投诉, 咨询, 售后]
+  priority:
+    urgent: "立即通知值班"
+    complaint: "24 小时内响应"
+    normal: "按技能组队列"
+  skill_groups: [技术支持, 账务, 售后]
+
+satisfaction_monitoring:
+  collect: "每次对话后收集 1-5 星评分"
+  low_score_threshold: 2                  # <=2 星触发分析
+  feedback_loop: "低分对话与高频未答问题反哺知识库"
+  sla:
+    response_latency_p95: "<=2 秒"        # 分类用 mini 模型 + 缓存高频 FAQ
+    first_token: "<=1 秒"

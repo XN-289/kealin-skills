@@ -16,7 +16,7 @@ metadata:
 
 ## 核心约束
 
-1. **API First**：Agent 能力通过标准化 API 暴露，支持多客户端接入。
+1. **API First**：Agent 能力通过标准化 API 暴露，支持多客户端接入。（API 契约、限流熔断、灰度发布流程见 `assets/production-deployment-runbook.md`）
 2. **防御性编程**：LLM API、工具服务都可能失败，每层都要降级和重试。
 3. **成本可见可熔断**：每次调用成本可追踪，设日/月预算上限，超额自动熔断。
 4. **渐进发布**：新版本先灰度小流量（5%）观察，达标再全量，异常即回滚。
@@ -57,6 +57,8 @@ metadata:
 | 多区域合规问题 | 跨境数据传输 | 按合规要求分区部署（GDPR 等） |
 
 ## 输出格式
+
+> 完整可复用模板见 `assets/production-deployment-runbook.md`，复制后按项目场景填充。
 
 `json
 {

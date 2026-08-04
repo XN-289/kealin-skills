@@ -1,0 +1,58 @@
+# Make 场景蓝图模板（复制后替换 <...>）
+scenario:
+  name: "<场景名>"
+  data_flow: "<输入源> -> <转换> -> <输出>"   # 必须在一句话内讲清数据流
+
+modules:
+  trigger:
+    type: gateway:CustomWebHook          # 优先 Webhook，避免轮询消耗操作数
+    note: "不要用轮询触发器，每次轮询都计操作数"
+
+  iterator:
+    builtin: BasicIterator
+    batch_limit: 1000                     # 超 1000 Bundle 必须分页，否则触发超时
+
+  router:
+    builtin: Router
+    routes:
+      - label: "<分支A>"
+        filter: "{{1.body.<field>}} === <value>"
+      - label: "默认兜底"
+        fallback: true                    # 最后一个路由必须 fallback=true
+
+  http:
+    handleErrors: true
+    maxRetries: 3
+    break_on_ratelimit:                   # 用 Break 指令处理 429
+      retry_interval: 60
+      max_attempts: 5
+
+  error_handler:
+    route_to: "<通知模块: Slack/邮件>"
+
+data_store:
+  name: "<idempotency_store>"
+  purpose: "幂等去重：记录已处理记录 ID，处理前先查存在"
+  max_record_size_kb: 10                  # Data Store 单条上限 10KB，大数据入数据库
+  schema:
+    - field: processed_id
+      type: text
+      key: true
+    - field: processed_at
+      type: date
+    - field: result_ref
+      type: text                          # 指向外部数据库的结果 ID
+
+operation_budget:
+  estimated_ops_per_run: "<估算>"
+  optimizations:
+    - "尽早 Filter 过滤，减少后续模块执行"
+    - "Webhook 触发替代轮询"
+    - "批量 API 替代循环内逐条调用"
+
+checks:
+  - [ ] 数据流一句话讲清（输入->转换->输出）
+  - [ ] Router 最后分支为 fallback 兜底
+  - [ ] 关键路径有错误处理 + 重试 + 通知
+  - [ ] 幂等性保障（Data Store 先查后写）
+  - [ ] 操作数已估算并优化

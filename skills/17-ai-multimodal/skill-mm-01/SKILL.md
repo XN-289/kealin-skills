@@ -78,7 +78,7 @@ def extract_frames(video_path, fps=1, max_frames=20):
 
 ### 5. 构建能力矩阵并按任务路由
 
-把子任务映射到模型，配合成本预算给出推荐组合。示例路由规则：中文 OCR -> qwen-vl-max；图表/通用 VQA -> gpt-4o-mini（低成本）；代码截图 -> claude-3.5-sonnet；长视频 -> gemini-2.0-flash；实时音频 -> gpt-4o-audio。
+把子任务映射到模型，配合成本预算给出推荐组合。示例路由规则：中文 OCR -> qwen-vl-max；图表/通用 VQA -> gpt-4o-mini（低成本）；代码截图 -> claude-3.5-sonnet；长视频 -> gemini-2.0-flash；实时音频 -> gpt-4o-audio。（能力矩阵与成本路由模板见 `assets/multimodal-capability-matrix.md`）
 
 ## 高频踩坑点
 
@@ -91,6 +91,8 @@ def extract_frames(video_path, fps=1, max_frames=20):
 | 批量调用成本失控 | 高分辨率图 token 消耗大 | 实现 token 预算管理，低价值任务路由小模型 |
 
 ## 输出格式
+
+> 完整可复用模板见 `assets/multimodal-capability-matrix.md`，复制后按项目场景填充。
 
 ```json
 {

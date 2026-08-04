@@ -12,7 +12,7 @@ metadata:
 
 # Dify AI 应用搭建
 
-目标是快速搭建基于大语言模型的 AI 应用，重点在知识库 RAG 质量和 Prompt 编排，而非从零写代码。
+目标是快速搭建基于大语言模型的 AI 应用，重点在知识库 RAG 质量和 Prompt 编排，而非从零写代码。RAG 答非所问，九成是分块没做好。
 
 ## 核心约束
 
@@ -25,7 +25,7 @@ metadata:
 ## 执行步骤
 
 ### 1. 知识库构建与分块
-配置分段策略（见 ssets/knowledge-base-config.json）。分块策略对比：
+配置分段策略（见 `assets/knowledge-base-config.json`）。分块策略对比：
 
 | 策略 | chunk_size | overlap | 适用场景 | 精度 | 成本 |
 |------|-----------|---------|----------|------|------|
@@ -40,10 +40,10 @@ metadata:
 Chatflow/Workflow 节点类型：Start（定义输入变量）→ Question Classifier（意图识别，用小模型）→ Knowledge Retrieval（检索）→ LLM（生成）→ Answer。复杂流程建议不超过 30 个节点，超出拆子工作流。
 
 ### 3. 多模型协作
-前置分类节点用 gpt-4o-mini（temperature 0.1），最终生成用 gpt-4o。知识库 top_k=3-5 避免浪费 token。
+前置分类节点用 gpt-4o-mini（temperature 0.1），最终生成用 gpt-4o。知识库 top_k=3-5 避免浪费 token。非英文知识库必须用多语言 Embedding + 多语言 reranking 模型。
 
 ### 4. API 发布
-通过 /v1/chat-messages（流式 SSE）或 /v1/chat-messages?response_mode=blocking 发布。需客户端支持 SSE。API 配置见 examples/dify-rag-chatflow.json。
+通过 `/v1/chat-messages`（流式 SSE）或 `?response_mode=blocking` 发布。需客户端支持 SSE；不支持则用 blocking 模式。API 配置见 `examples/dify-rag-chatflow.json`。
 
 ### 5. 反馈驱动迭代
 收集点赞/点踩，高频未答问题加入知识库。每周分析反馈，每月更新知识库。
@@ -52,21 +52,19 @@ Chatflow/Workflow 节点类型：Start（定义输入变量）→ Question Class
 
 | 问题 | 原因 | 解决方案 |
 |------|------|----------|
-| RAG 召回不准 | 分块太大/太小或无 reranking | 调 chunk_size 400-600 + 启用混合搜索+重排序 |
-| 模型幻觉 | 未要求引用来源 | 系统提示词强制引用 + score_threshold 过滤低质片段 |
+| RAG 召回不准 | 分块太大/太小或无 reranking | 调 chunk_size 400-600 + 混合搜索+重排序 |
+| 模型幻觉 | 未要求引用来源 | 系统提示词强制引用 + score_threshold 过滤 |
 | Token 成本暴涨 | top_k 太大或全用大模型 | top_k=3-5；分类用 mini 模型 |
-| 非英文检索差 | 用了英文 Embedding | 换多语言 Embedding + 多语言 reranking 模型 |
-| 检索延迟高 | 混合搜索+重排序耗时 200-500ms | 延迟敏感场景权衡，可缓存高频问题 |
+| 非英文检索差 | 用了英文 Embedding | 换多语言 Embedding + 多语言 reranking |
+| 检索延迟高 | 混合搜索+重排序耗时 200-500ms | 延迟敏感场景缓存高频问题 |
 | 上下文超限 | 检索结果+提示词+历史超窗口 | 控制 top_k + 历史轮数截断 |
-| 流式响应失败 | 客户端不支持 SSE | 换 blocking 模式或升级 HTTP 客户端 |
 
 ## 限制速查
 - 单文档上传上限 15MB；Dify Cloud 免费版知识库容量有限。
-- 单工作流建议不超过 30 节点。
-- Dify 目前不支持应用版本回滚，重要变更前备份配置。
+- 单工作流建议不超过 30 节点；Dify 不支持应用版本回滚，变更前备份配置。
 
 ## 输出格式
-交付：知识库配置（分段+检索策略）、Chatflow/Workflow 定义、API 调用示例。配置样例见 ssets/knowledge-base-config.json、examples/dify-rag-chatflow.json。
+交付：知识库配置（分段+检索策略）、Chatflow/Workflow 定义、API 调用示例。配置见 `assets/knowledge-base-config.json`、`examples/dify-rag-chatflow.json`。
 
 ## 验收清单
 - [ ] 分块策略匹配文档类型（非默认一刀切）
@@ -74,4 +72,4 @@ Chatflow/Workflow 节点类型：Start（定义输入变量）→ Question Class
 - [ ] 分类用小模型、生成用大模型
 - [ ] 系统提示词禁止编造 + 要求引用
 - [ ] API 发布并提供调用示例
-- [ ] top_k ≤ 5 控制成本
+- [ ] top_k ≤ 5 控制成本；非英文用多语言 Embedding

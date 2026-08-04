@@ -26,7 +26,7 @@ metadata:
 
 ### 1. 文件类型识别与路由
 
-按文件头判断：百分号PDF 开头走 pdf，PK 开头走 office，PNG 头走 image，其余降级为 text。同时用 mimetypes 兜底。路由层要识别加密 PDF 并提前提示，而非静默失败。
+按文件头判断：百分号PDF 开头走 pdf，PK 开头走 office，PNG 头走 image，其余降级为 text。同时用 mimetypes 兜底。路由层要识别加密 PDF 并提前提示，而非静默失败。（格式路由表与降级链模板见 `assets/file-router-template.md`）
 
 ### 2. PDF 综合处理管线
 
@@ -57,6 +57,8 @@ pandas 读取，自动识别表头行、清洗空行、类型推断。多 sheet 
 | 老格式 doc 或 xls 报错 | 新库不兼容 | 先用 libreoffice 转 docx 或 xlsx 再处理 |
 
 ## 输出格式
+
+> 完整可复用模板见 `assets/file-router-template.md`，复制后按项目场景填充。
 
 `json
 {
